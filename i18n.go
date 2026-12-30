@@ -12,8 +12,23 @@ import (
 	"golang.org/x/text/language"
 )
 
-// Languages offered in the UI; adding one means dropping locales/<code>.toml in place.
-var languages = []struct{ Code, Name string }{{"en", "English"}, {"nl", "Nederlands"}, {"pl", "Polski"}}
+// Languages offered in the UI and for notifications, each with locales/<code>.toml.
+// The code must be the BCP 47 tag that file resolves to (see TestLanguagesResolve).
+var languages = []struct{ Code, Name string }{
+	{"en", "English"},
+	{"de", "Deutsch"},
+	{"es", "Español"},
+	{"fr", "Français"},
+	{"it", "Italiano"},
+	{"nl", "Nederlands"},
+	{"pl", "Polski"},
+	{"pt-BR", "Português (Brasil)"},
+	{"tr", "Türkçe"},
+	{"ru", "Русский"},
+	{"ja", "日本語"},
+	{"ko", "한국어"},
+	{"zh-Hans", "简体中文"},
+}
 
 func loadBundle(fsys fs.FS) (*i18n.Bundle, error) {
 	b := i18n.NewBundle(language.English)
@@ -29,6 +44,33 @@ func loadBundle(fsys fs.FS) (*i18n.Bundle, error) {
 
 func (a *App) localizer(langs ...string) *i18n.Localizer {
 	return i18n.NewLocalizer(a.bundle, langs...)
+}
+
+// uiLocalizer picks the UI language: the switcher's cookie first, then the browser's
+// Accept-Language, limited to languages we have (see acceptLanguages).
+func (a *App) uiLocalizer(cookie, acceptLanguage string) *i18n.Localizer {
+	return a.localizer(append([]string{cookie}, acceptLanguages(acceptLanguage)...)...)
+}
+
+// acceptLanguages keeps the Accept-Language entries whose base language we have, in the
+// browser's order. Left to itself the matcher serves a related language instead, such as
+// Russian to someone who asked for Ukrainian; English is the better fallback.
+func acceptLanguages(header string) []string {
+	tags, _, err := language.ParseAcceptLanguage(header)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, t := range tags {
+		b, _ := t.Base()
+		for _, l := range languages {
+			if lb, _ := language.Make(l.Code).Base(); lb == b {
+				out = append(out, t.String())
+				break
+			}
+		}
+	}
+	return out
 }
 
 func tr(l *i18n.Localizer, id string, data map[string]any) string {

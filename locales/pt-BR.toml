@@ -1,0 +1,316 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "Dispositivos"
+activity = "Atividade"
+notifications = "Alertas"
+settings = "Ajustes"
+
+[common]
+save = "Salvar"
+
+[flash]
+saved = "Salvo."
+removed = "Dispositivo removido. Os backups continuam no disco."
+paired = "Arquivo de emparelhamento adicionado. O dispositivo aparece quando estiver na mesma rede Wi-Fi."
+encrypted = "Criptografia ativada. Guarde bem essa senha."
+channel_added = "Canal de notificação adicionado. Envie um teste para garantir."
+channel_deleted = "Canal apagado."
+test_sent = "Notificação de teste enviada."
+
+[status]
+usb = "USB"
+wifi = "Wi-Fi"
+offline = "Offline"
+encrypted = "Criptografado"
+not_encrypted = "Sem criptografia"
+
+[phase]
+queued = "Aguardando início…"
+snapshot = "Salvando a versão anterior…"
+connecting = "Conectando ao dispositivo…"
+passcode = "Desbloqueie o iPhone ou iPad e digite o código"
+transfer = "Fazendo backup…"
+done = "Concluído"
+
+[device]
+last_backup = "Último backup: {{.Ago}}"
+never_backed_up = "Nenhum backup feito"
+last_nopasscode = "Última tentativa: o código não foi digitado a tempo."
+last_failed = "A última tentativa falhou. Abra o dispositivo para ver os detalhes."
+backup_now = "Fazer backup agora"
+backup_hint = "Depois, desbloqueie o iPhone ou iPad e digite o código em até um minuto."
+offline_hint = "O iPhone ou iPad precisa estar na mesma rede Wi-Fi (ou conectado por cabo) para fazer backup."
+about = "Sobre"
+model = "Modelo"
+last_seen = "Visto por último"
+danger = "Remover"
+remove = "Remover dispositivo"
+remove_confirm = "Remover este dispositivo? O emparelhamento será apagado; os backups continuam no disco."
+remove_hint = "Os backups que já estão no disco são mantidos. Você pode emparelhar o dispositivo de novo depois."
+
+[devices]
+add = "Adicionar"
+muxer_down = "O serviço de dispositivos (netmuxd) não está em execução. Não é possível alcançar iPhones e iPads agora."
+usb_detected = "iPhone ou iPad conectado por USB"
+usb_detected_hint = "Toque para emparelhá-lo com este servidor."
+empty_title = "Nenhum dispositivo ainda"
+empty_text = "Emparelhe seu iPhone ou iPad uma vez, com um cabo ou um arquivo de emparelhamento. Depois disso, os backups são feitos pelo Wi-Fi."
+add_first = "Adicione seu iPhone ou iPad"
+
+[encryption]
+title = "Criptografia"
+on = "Os backups são criptografados"
+on_hint = "Sem a senha do backup, não é possível restaurá-los. O iowncloud nunca a armazena."
+off = "Os backups não são criptografados"
+off_hint = "Backups sem criptografia não incluem senhas, dados do app Saúde nem ajustes de Wi-Fi. Escolha uma senha para ativar a criptografia. O iowncloud nunca a armazena."
+password = "Senha do backup"
+password2 = "Repita a senha"
+saved = "Salvei esta senha no meu gerenciador de senhas"
+passcode_hint = "O dispositivo pedirá o código para confirmar. O próximo backup será completo."
+enable = "Ativar criptografia"
+unknown = "Conecte o dispositivo para verificar a criptografia."
+err_short = "A senha precisa ter pelo menos 8 caracteres."
+err_mismatch = "As senhas não coincidem."
+err_saved = "Salve a senha primeiro. Sem ela, os backups não servem para nada."
+err_busy = "Aguarde o backup em andamento terminar."
+
+[schedule]
+title = "Lembretes"
+interval = "Fazer backup a cada"
+days = "dias"
+window = "Lembrar entre"
+window_hint = "Quando um backup estiver pendente e o dispositivo estiver em casa, você recebe um lembrete por dia neste horário."
+from = "De"
+to = "Até"
+keep = "Versões anteriores a manter"
+no_reflink = "Requer um disco de backup Btrfs ou XFS."
+
+[versions]
+title = "Versões"
+latest = "Mais recente"
+snapshot = "Versão"
+path = "Pasta"
+none = "Nenhum backup ainda."
+how_restore = "Como restaurar"
+path_hint = "Os caminhos são de dentro do contêiner; no seu NAS, eles ficam na pasta que você montou como {{.Dir}}."
+
+[activity]
+recent = "Backups recentes"
+empty = "Nenhum backup ainda."
+
+[job]
+title = "Backup"
+device = "Dispositivo"
+status_label = "Status"
+trigger_label = "Iniciado por"
+started = "Início"
+duration = "Duração"
+files_label = "Arquivos recebidos"
+size = "Tamanho do backup"
+snapshot = "Versão anterior salva em"
+error = "O que aconteceu"
+nopasscode_explain = "O dispositivo pediu o código, mas ninguém o digitou em cerca de um minuto. Comece de novo com o dispositivo em mãos."
+log = "Registro"
+
+[job.status]
+queued = "Na fila"
+running = "Em andamento"
+ok = "Backup feito"
+failed = "Falhou"
+nopasscode = "Sem código"
+
+[job.trigger]
+manual = "Você, no app"
+link = "Link da notificação"
+telegram = "Botão do Telegram"
+
+[job.files]
+one = "{{.Count}} arquivo"
+many = "{{.Count}} arquivos"
+other = "{{.Count}} arquivos"
+
+[add]
+title = "Adicionar iPhone ou iPad"
+intro = "O iPhone ou iPad precisa confiar neste servidor uma vez. Escolha o jeito mais fácil para você."
+usb_title = "Com um cabo USB"
+usb_step1 = "Conecte o iPhone ou iPad a uma porta USB do seu servidor."
+usb_step2 = "Desbloqueie-o e deixe-o na Tela de Início."
+usb_step3 = "Toque em Emparelhar abaixo e depois em Confiar no dispositivo."
+usb_unavailable = "Este contêiner não tem acesso USB. Inicie-o com estas opções do Docker ou use um arquivo de emparelhamento:"
+usb_waiting = "Aguardando um iPhone ou iPad via USB…"
+usb_found = "Dispositivo encontrado"
+pair = "Emparelhar"
+pair_ok = "Emparelhado!"
+pair_ok_hint = "Você já pode desconectar o cabo. Agora os backups são feitos pelo Wi-Fi."
+open_device = "Abrir dispositivo"
+pair_trust = "Verifique o dispositivo"
+pair_trust_hint = "Toque em Confiar e digite o código. Depois, toque em Continuar."
+pair_continue = "Continuar"
+pair_error = "Falha no emparelhamento"
+pair_retry = "Tentar novamente"
+upload_title = "Com um arquivo de emparelhamento"
+upload_intro = "Já sincronizou este iPhone ou iPad com um Mac ou PC? Envie o arquivo de emparelhamento criado nele."
+mac_step1 = "Conecte o iPhone ou iPad, abra-o no Finder e marque “Mostrar este iPhone (ou iPad) quando estiver em Wi-Fi”. Clique em Aplicar."
+mac_step2 = "Copie os arquivos de emparelhamento para a Mesa com o Terminal:"
+mac_step3 = "Envie o arquivo que tem o UDID do dispositivo como nome (não o SystemConfiguration.plist)."
+mac_hint = "Para ver o UDID no Finder, clique no texto abaixo do nome do dispositivo."
+win_step1 = "Sincronize o iPhone ou iPad uma vez com o iTunes ou o app Dispositivos Apple e ative a sincronização por Wi-Fi."
+win_step2 = "Envie desta pasta o arquivo .plist que tem o UDID como nome:"
+upload_file = "Arquivo de emparelhamento"
+upload_button = "Enviar"
+upload_err_missing = "Escolha um arquivo primeiro."
+upload_err_name = "O nome do arquivo deve ser o UDID do dispositivo, como 00008110-000A1C263410401E.plist."
+upload_err_invalid = "Isso não parece um arquivo de emparelhamento."
+
+[notifications]
+intro = "Lembretes, resultados e avisos vão para todos os canais abaixo. Os lembretes têm um botão que inicia o backup."
+test_failed = "A notificação de teste falhou."
+test = "Testar"
+enabled = "Ativo"
+on_success = "Backups concluídos também"
+on_success_hint = "Desativado: só lembretes e problemas."
+delete = "Apagar canal"
+delete_confirm = "Apagar este canal?"
+none = "Nenhum canal ainda. Adicione um para receber lembretes de backup."
+add = "Adicionar canal"
+service = "Serviço"
+choose = "Escolher…"
+name = "Nome (opcional)"
+name_placeholder = "ex.: Meu celular"
+raw = "Ou cole uma URL do shoutrrr"
+raw_hint = "Qualquer serviço compatível com o shoutrrr, ex.: telegram://token@telegram?chats=123."
+save = "Adicionar canal"
+links_hint = "Os botões nas notificações abrem {{.URL}}. Seu celular precisa alcançar esse endereço, então esteja no Wi-Fi de casa ou na VPN."
+more_options = "Mais opções"
+
+[hint]
+ntfy = "Instale o app gratuito ntfy, assine um tópico e digite o mesmo tópico aqui. Os lembretes ganham um botão “Fazer backup agora” que funciona sem abrir nada."
+telegram = "Crie um bot com o @BotFather e cole o token dele. Envie uma mensagem ao bot e depois digite seu ID de chat (ex.: pelo @userinfobot). Os lembretes ganham um botão direto no chat. Use um bot só para o iowncloud."
+
+[settings]
+links = "Links nas notificações"
+base_url = "Endereço do servidor"
+base_url_hint = "Como seu celular alcança este servidor, ex.: http://192.168.1.10:8080."
+use_origin = "Usar {{.URL}}"
+alerts = "Alertas"
+stale_days = "Avisar após ficar sem backup por"
+stale_days_hint = "Dias. Um alerta mais forte que o lembrete diário."
+notify_lang = "Idioma das notificações"
+ui_lang = "Idioma do app"
+system = "Sistema"
+muxer = "Serviço de dispositivos"
+disabled = "Desativado"
+running = "Em execução"
+stopped = "Parado"
+usb = "Acesso USB"
+available = "Disponível"
+unavailable = "Indisponível"
+versions = "Versões anteriores"
+reflink_hint = "O disco de backup não suporta copy-on-write (Btrfs, XFS); uma cópia por dispositivo."
+supported = "Compatível"
+unsupported = "Não compatível"
+free = "Espaço livre"
+version = "Versão"
+logout = "Sair"
+
+[settings.restarts]
+one = "{{.Count}} reinício"
+many = "{{.Count}} reinícios"
+other = "{{.Count}} reinícios"
+
+[restore]
+title = "Restaurar um backup"
+intro = "Os backups ficam no mesmo formato do Finder e do iTunes, então a restauração usa as próprias ferramentas da Apple."
+step_copy = "Copie a pasta do backup do seu NAS (veja Versões na página do dispositivo)."
+mac_paste = "Cole-a nesta pasta (no Finder: Ir → Ir para a Pasta):"
+mac_finder = "Conecte o iPhone ou iPad, abra-o no Finder e clique em Restaurar Backup."
+win_paste = "Cole-a em:"
+win_store = "O app Dispositivos Apple ou o iTunes da Microsoft Store usam:"
+win_itunes = "Conecte o iPhone ou iPad e escolha Restaurar Backup."
+notes = "Bom saber"
+note_password = "Backups criptografados exigem a senha que você escolheu. Ninguém consegue recuperá-la."
+note_new_phone = "Configurando um iPhone ou iPad novo? Escolha “Restaurar do Mac ou PC”."
+note_folder = "O nome da pasta não importa, só o conteúdo."
+
+[login]
+title = "Entrar"
+error = "Senha incorreta."
+password = "Senha"
+submit = "Entrar"
+
+[setup]
+title = "Boas-vindas"
+intro = "Escolha uma senha para este app. Você vai precisar dela em cada dispositivo em que entrar."
+error = "Use pelo menos 8 caracteres e digite igual nas duas vezes."
+password = "Nova senha"
+password2 = "Repita a senha"
+submit = "Começar"
+
+[action]
+title = "Fazer backup"
+starting = "Iniciando backup…"
+started = "Digite seu código"
+started_hint = "Desbloqueie o iPhone ou iPad e digite o código quando for solicitado. Você pode fechar esta página."
+expired = "Este link não funciona mais"
+expired_hint = "Ele já foi usado ou tem mais de 12 horas."
+open_app = "Abrir o iowncloud"
+
+[notify]
+button = "Fazer backup agora"
+
+[notify.reminder]
+title = "📱 Hora de fazer backup de {{.Device}}"
+body = "Último backup: {{.Ago}}. Toque no botão e depois digite o código em {{.Device}}."
+
+[notify.ok]
+title = "✅ Backup de {{.Device}} concluído"
+body = "{{.Files}} arquivos em {{.Duration}}, {{.Size}} no total."
+
+[notify.failed]
+title = "❌ Falha no backup de {{.Device}}"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 Código não digitado"
+body = "O backup de {{.Device}} precisa do código do dispositivo. Tente de novo com o dispositivo em mãos."
+
+[notify.stale]
+title = "⚠️ Dias sem backup de {{.Device}}: {{.Detail}}"
+body = "Último backup concluído: {{.Ago}}."
+
+[notify.muxer]
+title = "⚠️ Serviço de dispositivos reiniciado"
+body = "O netmuxd parou ({{.Detail}}) e foi reiniciado."
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "As notificações funcionam."
+
+[tg]
+started = "Backup iniciado. Digite o código no dispositivo."
+expired = "Este botão não funciona mais."
+
+[time]
+never = "nunca"
+just_now = "agora mesmo"
+
+[time.minutes_ago]
+one = "há {{.Count}} minuto"
+many = "há {{.Count}} minutos"
+other = "há {{.Count}} minutos"
+
+[time.hours_ago]
+one = "há {{.Count}} hora"
+many = "há {{.Count}} horas"
+other = "há {{.Count}} horas"
+
+[time.days_ago]
+one = "há {{.Count}} dia"
+many = "há {{.Count}} dias"
+other = "há {{.Count}} dias"
+
+[update]
+latest = "Atualizado"
+available = "{{.Version}} disponível"

@@ -1,0 +1,316 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "Appareils"
+activity = "Activité"
+notifications = "Alertes"
+settings = "Réglages"
+
+[common]
+save = "Enregistrer"
+
+[flash]
+saved = "Enregistré."
+removed = "Appareil supprimé. Ses sauvegardes restent sur le disque."
+paired = "Fichier de jumelage ajouté. L’appareil apparaîtra dès qu’il sera sur le même réseau Wi-Fi."
+encrypted = "Le chiffrement est activé. Conservez ce mot de passe en lieu sûr."
+channel_added = "Canal de notification ajouté. Envoyez un test pour vérifier."
+channel_deleted = "Canal supprimé."
+test_sent = "Notification de test envoyée."
+
+[status]
+usb = "USB"
+wifi = "Wi-Fi"
+offline = "Hors ligne"
+encrypted = "Chiffré"
+not_encrypted = "Non chiffré"
+
+[phase]
+queued = "En attente de démarrage…"
+snapshot = "Conservation de la version précédente…"
+connecting = "Connexion à l’appareil…"
+passcode = "Déverrouillez l’iPhone ou l’iPad et saisissez le code"
+transfer = "Sauvegarde en cours…"
+done = "Terminé"
+
+[device]
+last_backup = "Dernière sauvegarde : {{.Ago}}"
+never_backed_up = "Jamais sauvegardé"
+last_nopasscode = "Dernière tentative : le code n’a pas été saisi à temps."
+last_failed = "Échec de la dernière tentative. Ouvrez l’appareil pour en savoir plus."
+backup_now = "Sauvegarder maintenant"
+backup_hint = "Déverrouillez ensuite l’iPhone ou l’iPad et saisissez le code dans la minute."
+offline_hint = "L’iPhone ou l’iPad doit être sur le même réseau Wi-Fi (ou branché) pour être sauvegardé."
+about = "Informations"
+model = "Modèle"
+last_seen = "Dernière connexion"
+danger = "Supprimer"
+remove = "Supprimer l’appareil"
+remove_confirm = "Supprimer cet appareil ? Son jumelage est effacé ; les sauvegardes restent sur le disque."
+remove_hint = "Les sauvegardes déjà sur le disque sont conservées. Vous pourrez jumeler l’appareil à nouveau plus tard."
+
+[devices]
+add = "Ajouter"
+muxer_down = "Le service des appareils (netmuxd) ne fonctionne pas. Les iPhone et iPad sont injoignables pour le moment."
+usb_detected = "iPhone ou iPad connecté en USB"
+usb_detected_hint = "Touchez pour le jumeler avec ce serveur."
+empty_title = "Aucun appareil"
+empty_text = "Jumelez votre iPhone ou iPad une fois, avec un câble ou un fichier de jumelage. Ensuite, les sauvegardes se font en Wi-Fi."
+add_first = "Ajoutez votre iPhone ou iPad"
+
+[encryption]
+title = "Chiffrement"
+on = "Les sauvegardes sont chiffrées"
+on_hint = "Sans votre mot de passe de sauvegarde, elles ne peuvent pas être restaurées. iowncloud ne l’enregistre jamais."
+off = "Les sauvegardes ne sont pas chiffrées"
+off_hint = "Les sauvegardes non chiffrées n’incluent ni les mots de passe, ni les données Santé, ni les réglages Wi-Fi. Choisissez un mot de passe pour activer le chiffrement. iowncloud ne l’enregistre jamais."
+password = "Mot de passe de sauvegarde"
+password2 = "Confirmer le mot de passe"
+saved = "J’ai enregistré ce mot de passe dans mon gestionnaire de mots de passe"
+passcode_hint = "L’appareil demandera son code pour confirmer. La prochaine sauvegarde sera complète."
+enable = "Activer le chiffrement"
+unknown = "Connectez l’appareil pour vérifier le chiffrement."
+err_short = "Le mot de passe doit comporter au moins 8 caractères."
+err_mismatch = "Les mots de passe ne correspondent pas."
+err_saved = "Enregistrez d’abord le mot de passe. Sans lui, les sauvegardes sont inutilisables."
+err_busy = "Attendez la fin de la sauvegarde en cours."
+
+[schedule]
+title = "Rappels"
+interval = "Sauvegarder tous les"
+days = "jours"
+window = "Me rappeler entre"
+window_hint = "Quand une sauvegarde est due et que l’appareil est à la maison, vous recevez un rappel par jour dans cette plage horaire."
+from = "De"
+to = "À"
+keep = "Versions précédentes à conserver"
+no_reflink = "Nécessite un disque de sauvegarde Btrfs ou XFS."
+
+[versions]
+title = "Versions"
+latest = "Dernière"
+snapshot = "Version"
+path = "Dossier"
+none = "Aucune sauvegarde pour l’instant."
+how_restore = "Comment restaurer"
+path_hint = "Les chemins sont ceux du conteneur ; sur votre NAS, ils se trouvent dans le dossier monté en tant que {{.Dir}}."
+
+[activity]
+recent = "Sauvegardes récentes"
+empty = "Aucune sauvegarde pour l’instant."
+
+[job]
+title = "Sauvegarde"
+device = "Appareil"
+status_label = "État"
+trigger_label = "Lancée par"
+started = "Début"
+duration = "Durée"
+files_label = "Fichiers reçus"
+size = "Taille de la sauvegarde"
+snapshot = "Version précédente conservée dans"
+error = "Ce qui s’est passé"
+nopasscode_explain = "L’appareil a demandé son code, mais personne ne l’a saisi en une minute environ. Recommencez avec l’appareil en main."
+log = "Journal"
+
+[job.status]
+queued = "En attente"
+running = "En cours"
+ok = "Réussie"
+failed = "Échec"
+nopasscode = "Code non saisi"
+
+[job.trigger]
+manual = "Vous, dans l’app"
+link = "Lien de notification"
+telegram = "Bouton Telegram"
+
+[job.files]
+one = "{{.Count}} fichier"
+many = "{{.Count}} fichiers"
+other = "{{.Count}} fichiers"
+
+[add]
+title = "Ajouter un iPhone ou iPad"
+intro = "L’iPhone ou l’iPad doit se fier une fois à ce serveur. Choisissez la méthode la plus simple pour vous."
+usb_title = "Avec un câble USB"
+usb_step1 = "Branchez l’iPhone ou l’iPad sur un port USB de votre serveur."
+usb_step2 = "Déverrouillez-le et laissez l’écran d’accueil affiché."
+usb_step3 = "Touchez Jumeler ci-dessous, puis Se fier sur l’appareil."
+usb_unavailable = "Ce conteneur n’a pas accès à l’USB. Démarrez-le avec ces options Docker, ou utilisez plutôt un fichier de jumelage :"
+usb_waiting = "En attente d’un iPhone ou iPad en USB…"
+usb_found = "Appareil trouvé"
+pair = "Jumeler"
+pair_ok = "Jumelé !"
+pair_ok_hint = "Vous pouvez débrancher le câble. Les sauvegardes se font désormais en Wi-Fi."
+open_device = "Ouvrir l’appareil"
+pair_trust = "Regardez l’appareil"
+pair_trust_hint = "Touchez Se fier et saisissez le code, puis appuyez sur Continuer."
+pair_continue = "Continuer"
+pair_error = "Échec du jumelage"
+pair_retry = "Réessayer"
+upload_title = "Avec un fichier de jumelage"
+upload_intro = "Vous avez déjà synchronisé cet iPhone ou iPad avec un Mac ou un PC ? Importez le fichier de jumelage créé à ce moment-là."
+mac_step1 = "Connectez l’iPhone ou l’iPad, ouvrez-le dans le Finder et cochez « Afficher cet iPhone (ou iPad) en Wi-Fi ». Cliquez sur Appliquer."
+mac_step2 = "Copiez les fichiers de jumelage sur votre Bureau avec Terminal :"
+mac_step3 = "Importez le fichier nommé d’après l’UDID de l’appareil (pas SystemConfiguration.plist)."
+mac_hint = "Pour trouver l’UDID dans le Finder, cliquez sur le texte sous le nom de l’appareil."
+win_step1 = "Synchronisez une fois l’iPhone ou l’iPad avec iTunes ou Appareils Apple et activez la synchronisation Wi-Fi."
+win_step2 = "Importez le fichier .plist nommé d’après l’UDID depuis ce dossier :"
+upload_file = "Fichier de jumelage"
+upload_button = "Importer"
+upload_err_missing = "Choisissez d’abord un fichier."
+upload_err_name = "Le nom du fichier doit être l’UDID de l’appareil, par exemple 00008110-000A1C263410401E.plist."
+upload_err_invalid = "Ce fichier ne ressemble pas à un fichier de jumelage."
+
+[notifications]
+intro = "Les rappels, résultats et avertissements sont envoyés à tous les canaux ci-dessous. Les rappels comportent un bouton qui lance la sauvegarde."
+test_failed = "La notification de test a échoué."
+test = "Tester"
+enabled = "Actif"
+on_success = "Sauvegardes réussies aussi"
+on_success_hint = "Désactivé : rappels et problèmes uniquement."
+delete = "Supprimer le canal"
+delete_confirm = "Supprimer ce canal ?"
+none = "Aucun canal pour l’instant. Ajoutez-en un pour recevoir les rappels de sauvegarde."
+add = "Ajouter un canal"
+service = "Service"
+choose = "Choisir…"
+name = "Nom (facultatif)"
+name_placeholder = "ex. Mon téléphone"
+raw = "Coller plutôt une URL shoutrrr"
+raw_hint = "Tout service pris en charge par shoutrrr, par exemple telegram://token@telegram?chats=123."
+save = "Ajouter le canal"
+links_hint = "Les boutons des notifications ouvrent {{.URL}}. Votre téléphone doit pouvoir joindre cette adresse : soyez sur le Wi-Fi de la maison ou en VPN."
+more_options = "Plus d’options"
+
+[hint]
+ntfy = "Installez l’app gratuite ntfy, abonnez-vous à un sujet et saisissez le même sujet ici. Les rappels comportent un bouton « Sauvegarder maintenant » qui fonctionne sans rien ouvrir."
+telegram = "Créez un bot avec @BotFather et collez son jeton. Envoyez un message au bot, puis saisissez votre identifiant de chat (par exemple via @userinfobot). Les rappels comportent un bouton directement dans la discussion. Utilisez un bot dédié à iowncloud."
+
+[settings]
+links = "Liens dans les notifications"
+base_url = "Adresse du serveur"
+base_url_hint = "L’adresse à laquelle votre téléphone joint ce serveur, par exemple http://192.168.1.10:8080."
+use_origin = "Utiliser {{.URL}}"
+alerts = "Alertes"
+stale_days = "Avertir si aucune sauvegarde depuis"
+stale_days_hint = "Jours. Une alerte plus visible que le rappel quotidien."
+notify_lang = "Langue des notifications"
+ui_lang = "Langue de l’app"
+system = "Système"
+muxer = "Service des appareils"
+disabled = "Désactivé"
+running = "Actif"
+stopped = "Arrêté"
+usb = "Accès USB"
+available = "Disponible"
+unavailable = "Indisponible"
+versions = "Versions précédentes"
+reflink_hint = "Le disque de sauvegarde ne prend pas en charge le copy-on-write (Btrfs, XFS) ; une seule copie par appareil."
+supported = "Pris en charge"
+unsupported = "Non pris en charge"
+free = "Espace libre"
+version = "Version"
+logout = "Se déconnecter"
+
+[settings.restarts]
+one = "{{.Count}} redémarrage"
+many = "{{.Count}} redémarrages"
+other = "{{.Count}} redémarrages"
+
+[restore]
+title = "Restaurer une sauvegarde"
+intro = "Les sauvegardes sont stockées au même format que dans le Finder et iTunes, vous pouvez donc les restaurer avec les outils d’Apple."
+step_copy = "Copiez le dossier de sauvegarde depuis votre NAS (voir Versions sur la page de l’appareil)."
+mac_paste = "Collez-le dans ce dossier (dans le Finder : Aller → Aller au dossier) :"
+mac_finder = "Connectez l’iPhone ou l’iPad, ouvrez-le dans le Finder et cliquez sur Restaurer la sauvegarde."
+win_paste = "Collez-le dans :"
+win_store = "Avec Appareils Apple ou iTunes du Microsoft Store :"
+win_itunes = "Connectez l’iPhone ou l’iPad et choisissez Restaurer la sauvegarde."
+notes = "Bon à savoir"
+note_password = "Les sauvegardes chiffrées nécessitent le mot de passe que vous avez choisi. Personne ne peut le récupérer."
+note_new_phone = "Vous configurez un nouvel iPhone ou iPad ? Choisissez « Depuis un Mac ou un PC »."
+note_folder = "Le nom du dossier n’a pas d’importance, seul son contenu compte."
+
+[login]
+title = "Connexion"
+error = "Mot de passe incorrect."
+password = "Mot de passe"
+submit = "Se connecter"
+
+[setup]
+title = "Bienvenue"
+intro = "Choisissez un mot de passe pour cette app. Il vous sera demandé sur chaque appareil depuis lequel vous vous connectez."
+error = "Utilisez au moins 8 caractères et saisissez-les deux fois à l’identique."
+password = "Nouveau mot de passe"
+password2 = "Confirmer le mot de passe"
+submit = "Commencer"
+
+[action]
+title = "Sauvegarder"
+starting = "Lancement de la sauvegarde…"
+started = "Saisissez votre code"
+started_hint = "Déverrouillez l’iPhone ou l’iPad et saisissez son code lorsqu’il vous est demandé. Vous pouvez fermer cette page."
+expired = "Ce lien ne fonctionne plus"
+expired_hint = "Il a déjà été utilisé ou date de plus de 12 heures."
+open_app = "Ouvrir iowncloud"
+
+[notify]
+button = "Sauvegarder maintenant"
+
+[notify.reminder]
+title = "📱 Il est temps de sauvegarder {{.Device}}"
+body = "Dernière sauvegarde : {{.Ago}}. Touchez le bouton, puis saisissez le code sur {{.Device}}."
+
+[notify.ok]
+title = "✅ Sauvegarde de {{.Device}} réussie"
+body = "{{.Files}} fichiers en {{.Duration}}, {{.Size}} au total."
+
+[notify.failed]
+title = "❌ Échec de la sauvegarde de {{.Device}}"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 Code non saisi"
+body = "La sauvegarde de {{.Device}} nécessite son code. Réessayez avec l’appareil en main."
+
+[notify.stale]
+title = "⚠️ Aucune sauvegarde de {{.Device}} depuis {{.Detail}} j"
+body = "Dernière sauvegarde réussie : {{.Ago}}."
+
+[notify.muxer]
+title = "⚠️ Service des appareils redémarré"
+body = "netmuxd s’est arrêté ({{.Detail}}) et a été redémarré."
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "Les notifications fonctionnent."
+
+[tg]
+started = "Sauvegarde lancée. Saisissez le code sur l’appareil."
+expired = "Ce bouton ne fonctionne plus."
+
+[time]
+never = "jamais"
+just_now = "à l’instant"
+
+[time.minutes_ago]
+one = "il y a {{.Count}} minute"
+many = "il y a {{.Count}} minutes"
+other = "il y a {{.Count}} minutes"
+
+[time.hours_ago]
+one = "il y a {{.Count}} heure"
+many = "il y a {{.Count}} heures"
+other = "il y a {{.Count}} heures"
+
+[time.days_ago]
+one = "il y a {{.Count}} jour"
+many = "il y a {{.Count}} jours"
+other = "il y a {{.Count}} jours"
+
+[update]
+latest = "À jour"
+available = "{{.Version}} disponible"

@@ -1,0 +1,311 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "Aygıtlar"
+activity = "Etkinlik"
+notifications = "Bildirimler"
+settings = "Ayarlar"
+
+[common]
+save = "Kaydet"
+
+[flash]
+saved = "Kaydedildi."
+removed = "Aygıt kaldırıldı. Yedekleri diskte kalır."
+paired = "Eşleştirme dosyası eklendi. Aygıt aynı Wi-Fi ağına bağlandığında görünür."
+encrypted = "Şifreleme açık. Bu şifreyi güvenli bir yerde saklayın."
+channel_added = "Bildirim kanalı eklendi. Emin olmak için bir test gönderin."
+channel_deleted = "Kanal silindi."
+test_sent = "Test bildirimi gönderildi."
+
+[status]
+usb = "USB"
+wifi = "Wi-Fi"
+offline = "Çevrim dışı"
+encrypted = "Şifreli"
+not_encrypted = "Şifrelenmemiş"
+
+[phase]
+queued = "Başlaması bekleniyor…"
+snapshot = "Önceki sürüm kaydediliyor…"
+connecting = "Aygıta bağlanılıyor…"
+passcode = "iPhone veya iPad'in kilidini açın ve parolayı girin"
+transfer = "Yedekleniyor…"
+done = "Bitti"
+
+[device]
+last_backup = "Son yedekleme: {{.Ago}}"
+never_backed_up = "Hiç yedeklenmedi"
+last_nopasscode = "Son deneme: parola zamanında girilmedi."
+last_failed = "Son deneme başarısız oldu. Ayrıntılar için aygıtı açın."
+backup_now = "Şimdi yedekle"
+backup_hint = "Ardından iPhone veya iPad'in kilidini açın ve bir dakika içinde parolayı girin."
+offline_hint = "Yedekleme için iPhone veya iPad aynı Wi-Fi ağında (ya da kabloyla bağlı) olmalıdır."
+about = "Hakkında"
+model = "Model"
+last_seen = "Son görülme"
+danger = "Kaldır"
+remove = "Aygıtı kaldır"
+remove_confirm = "Bu aygıt kaldırılsın mı? Eşleştirmesi silinir; yedekler diskte kalır."
+remove_hint = "Diskteki yedekler saklanır. Aygıtı daha sonra yeniden eşleştirebilirsiniz."
+
+[devices]
+add = "Ekle"
+muxer_down = "Aygıt hizmeti (netmuxd) çalışmıyor. iPhone'lara ve iPad'lere şu anda ulaşılamıyor."
+usb_detected = "iPhone veya iPad USB ile bağlandı"
+usb_detected_hint = "Bu sunucuyla eşleştirmek için dokunun."
+empty_title = "Henüz aygıt yok"
+empty_text = "iPhone veya iPad'inizi bir kez kabloyla ya da eşleştirme dosyasıyla eşleştirin. Sonrasında yedeklemeler Wi-Fi üzerinden yapılır."
+add_first = "iPhone veya iPad'inizi ekleyin"
+
+[encryption]
+title = "Şifreleme"
+on = "Yedekler şifreli"
+on_hint = "Yedekleme şifreniz olmadan geri yüklenemezler. iowncloud bu şifreyi asla saklamaz."
+off = "Yedekler şifreli değil"
+off_hint = "Şifrelenmemiş yedekler kayıtlı şifreleri, Sağlık verilerini ve Wi-Fi ayarlarını içermez. Şifrelemeyi açmak için bir şifre seçin. iowncloud bu şifreyi asla saklamaz."
+password = "Yedekleme şifresi"
+password2 = "Şifreyi tekrarlayın"
+saved = "Bu şifreyi şifre yöneticime kaydettim"
+passcode_hint = "Aygıt onay için parolasını isteyecek. Sonraki yedekleme tam yedekleme olacak."
+enable = "Şifrelemeyi aç"
+unknown = "Şifrelemeyi kontrol etmek için aygıtı bağlayın."
+err_short = "Şifre en az 8 karakter olmalıdır."
+err_mismatch = "Şifreler eşleşmiyor."
+err_saved = "Lütfen önce şifreyi kaydedin. Şifre olmadan yedekler işe yaramaz."
+err_busy = "Süren yedeklemenin bitmesini bekleyin."
+
+[schedule]
+title = "Hatırlatmalar"
+interval = "Yedekleme sıklığı: her"
+days = "günde bir"
+window = "Şu saatler arasında hatırlat"
+window_hint = "Yedekleme zamanı geldiğinde ve aygıt evdeyken bu saatler arasında günde bir hatırlatma alırsınız."
+from = "Başlangıç"
+to = "Bitiş"
+keep = "Saklanacak önceki sürüm sayısı"
+no_reflink = "Btrfs veya XFS yedekleme diski gerekir."
+
+[versions]
+title = "Sürümler"
+latest = "En yeni"
+snapshot = "Sürüm"
+path = "Klasör"
+none = "Henüz yedek yok."
+how_restore = "Nasıl geri yüklenir"
+path_hint = "Bu yollar konteynerin içindeki yollardır; NAS'ınızda {{.Dir}} olarak bağladığınız klasörün altında bulunurlar."
+
+[activity]
+recent = "Son yedeklemeler"
+empty = "Henüz yedekleme yok."
+
+[job]
+title = "Yedekleme"
+device = "Aygıt"
+status_label = "Durum"
+trigger_label = "Başlatan"
+started = "Başlangıç"
+duration = "Süre"
+files_label = "Alınan dosyalar"
+size = "Yedek boyutu"
+snapshot = "Önceki sürümün kaydedildiği yer"
+error = "Ne oldu"
+nopasscode_explain = "Aygıt parolasını istedi ama yaklaşık bir dakika içinde kimse girmedi. Aygıt elinizdeyken yeniden başlatın."
+log = "Günlük"
+
+[job.status]
+queued = "Sırada"
+running = "Sürüyor"
+ok = "Yedeklendi"
+failed = "Başarısız"
+nopasscode = "Parola girilmedi"
+
+[job.trigger]
+manual = "Siz, uygulamada"
+link = "Bildirim bağlantısı"
+telegram = "Telegram düğmesi"
+
+[job.files]
+one = "{{.Count}} dosya"
+other = "{{.Count}} dosya"
+
+[add]
+title = "iPhone veya iPad ekle"
+intro = "iPhone veya iPad'in bu sunucuya bir kez güvenmesi gerekir. Hangisi kolayınıza gelirse onu seçin."
+usb_title = "USB kablosuyla"
+usb_step1 = "iPhone veya iPad'i sunucunuzun bir USB bağlantı noktasına takın."
+usb_step2 = "Kilidini açın ve ana ekranda bırakın."
+usb_step3 = "Aşağıda Eşleştir'e, ardından aygıtta Güven'e dokunun."
+usb_unavailable = "Bu konteynerin USB erişimi yok. Konteyneri şu Docker seçenekleriyle başlatın ya da bunun yerine eşleştirme dosyası kullanın:"
+usb_waiting = "USB'de iPhone veya iPad bekleniyor…"
+usb_found = "Aygıt bulundu"
+pair = "Eşleştir"
+pair_ok = "Eşleştirildi!"
+pair_ok_hint = "Kabloyu çıkarabilirsiniz. Yedeklemeler artık Wi-Fi üzerinden yapılır."
+open_device = "Aygıtı aç"
+pair_trust = "Aygıta bakın"
+pair_trust_hint = "Güven'e dokunup parolayı girin, ardından Devam'a basın."
+pair_continue = "Devam"
+pair_error = "Eşleştirme başarısız oldu"
+pair_retry = "Yeniden dene"
+upload_title = "Eşleştirme dosyasıyla"
+upload_intro = "Bu iPhone veya iPad'i daha önce bir Mac veya PC ile eşzamanladınız mı? O sırada oluşturulan eşleştirme dosyasını yükleyin."
+mac_step1 = "iPhone veya iPad'i bağlayın, Finder'da açın ve “Wi-Fi'dayken bu iPhone'u (veya iPad'i) göster” seçeneğini işaretleyin. Uygula'yı tıklayın."
+mac_step2 = "Eşleştirme dosyalarını Terminal ile masaüstünüze kopyalayın:"
+mac_step3 = "Aygıtın UDID'siyle adlandırılmış dosyayı yükleyin (SystemConfiguration.plist dosyasını değil)."
+mac_hint = "UDID'yi Finder'da aygıtın adının altındaki metni tıklayarak bulabilirsiniz."
+win_step1 = "iPhone veya iPad'i iTunes ya da Apple Aygıtları ile bir kez eşzamanlayın ve Wi-Fi üzerinden eşzamanlamayı açın."
+win_step2 = "Bu klasördeki, UDID ile adlandırılmış .plist dosyasını yükleyin:"
+upload_file = "Eşleştirme dosyası"
+upload_button = "Yükle"
+upload_err_missing = "Önce bir dosya seçin."
+upload_err_name = "Dosya adı aygıtın UDID'si olmalıdır, örneğin 00008110-000A1C263410401E.plist."
+upload_err_invalid = "Bu bir eşleştirme dosyasına benzemiyor."
+
+[notifications]
+intro = "Hatırlatmalar, sonuçlar ve uyarılar aşağıdaki her kanala gönderilir. Hatırlatmalarda yedeklemeyi başlatan bir düğme bulunur."
+test_failed = "Test bildirimi başarısız oldu."
+test = "Test"
+enabled = "Etkin"
+on_success = "Başarılı yedeklemeler de"
+on_success_hint = "Kapalı: yalnızca hatırlatmalar ve sorunlar."
+delete = "Kanalı sil"
+delete_confirm = "Bu kanal silinsin mi?"
+none = "Henüz kanal yok. Yedekleme hatırlatmaları almak için bir kanal ekleyin."
+add = "Kanal ekle"
+service = "Hizmet"
+choose = "Seçin…"
+name = "Ad (isteğe bağlı)"
+name_placeholder = "örn. Telefonum"
+raw = "Bunun yerine shoutrrr URL'si yapıştırın"
+raw_hint = "shoutrrr tarafından desteklenen her hizmet, örn. telegram://token@telegram?chats=123."
+save = "Kanal ekle"
+links_hint = "Bildirimlerdeki düğmeler {{.URL}} adresini açar. Telefonunuzun bu adrese ulaşabilmesi gerekir; bu nedenle evdeki Wi-Fi'a veya VPN'e bağlı olun."
+more_options = "Diğer seçenekler"
+
+[hint]
+ntfy = "Ücretsiz ntfy uygulamasını yükleyin, bir konuya abone olun ve aynı konuyu buraya girin. Hatırlatmalarda hiçbir şey açmadan çalışan bir “Şimdi yedekle” düğmesi olur."
+telegram = "@BotFather ile bir bot oluşturun ve bot token'ını yapıştırın. Bota bir mesaj gönderin, ardından sohbet kimliğinizi girin (örn. @userinfobot ile öğrenebilirsiniz). Hatırlatmalarda düğme doğrudan sohbette görünür. Bu botu yalnızca iowncloud için kullanın."
+
+[settings]
+links = "Bildirimlerdeki bağlantılar"
+base_url = "Sunucu adresi"
+base_url_hint = "Telefonunuzun bu sunucuya ulaştığı adres, örn. http://192.168.1.10:8080."
+use_origin = "{{.URL}} adresini kullan"
+alerts = "Uyarılar"
+stale_days = "Şu süre yedekleme yapılmazsa uyar"
+stale_days_hint = "Gün cinsinden. Günlük hatırlatmadan daha belirgin bir uyarı."
+notify_lang = "Bildirim dili"
+ui_lang = "Uygulama dili"
+system = "Sistem"
+muxer = "Aygıt hizmeti"
+disabled = "Devre dışı"
+running = "Çalışıyor"
+stopped = "Durduruldu"
+usb = "USB erişimi"
+available = "Kullanılabilir"
+unavailable = "Kullanılamıyor"
+versions = "Önceki sürümler"
+reflink_hint = "Yedekleme diski copy-on-write (Btrfs, XFS) desteklemiyor; aygıt başına tek kopya."
+supported = "Destekleniyor"
+unsupported = "Desteklenmiyor"
+free = "Boş alan"
+version = "Sürüm"
+logout = "Çıkış yap"
+
+[settings.restarts]
+one = "{{.Count}} yeniden başlatma"
+other = "{{.Count}} yeniden başlatma"
+
+[restore]
+title = "Yedeği geri yükleme"
+intro = "Yedekler Finder ve iTunes ile aynı biçimde saklanır; bu yüzden geri yükleme Apple'ın kendi araçlarıyla yapılır."
+step_copy = "Yedek klasörünü NAS'ınızdan kopyalayın (aygıt sayfasındaki Sürümler bölümüne bakın)."
+mac_paste = "Bu klasöre yapıştırın (Finder'da: Git → Klasöre Git):"
+mac_finder = "iPhone veya iPad'i bağlayın, Finder'da açın ve Yedeği Geri Yükle'yi tıklayın."
+win_paste = "Şuraya yapıştırın:"
+win_store = "Microsoft Store'dan yüklenen Apple Aygıtları veya iTunes şunu kullanır:"
+win_itunes = "iPhone veya iPad'i bağlayın ve Yedeği Geri Yükle'yi seçin."
+notes = "Bilmenizde yarar var"
+note_password = "Şifreli yedekler için seçtiğiniz şifre gerekir. Bu şifreyi kimse kurtaramaz."
+note_new_phone = "Yeni bir iPhone veya iPad mi kuruyorsunuz? “Mac'ten veya PC'den Geri Yükle” seçeneğini belirleyin."
+note_folder = "Klasörün adı önemli değil, yalnızca içeriği önemlidir."
+
+[login]
+title = "Giriş yap"
+error = "Yanlış şifre."
+password = "Şifre"
+submit = "Giriş yap"
+
+[setup]
+title = "Hoş geldiniz"
+intro = "Bu uygulama için bir şifre seçin. Giriş yaptığınız her aygıtta bu şifre gerekecek."
+error = "En az 8 karakter kullanın ve iki kez aynı şekilde yazın."
+password = "Yeni şifre"
+password2 = "Şifreyi tekrarlayın"
+submit = "Başla"
+
+[action]
+title = "Yedekle"
+starting = "Yedekleme başlatılıyor…"
+started = "Parolanızı girin"
+started_hint = "iPhone veya iPad'in kilidini açın ve istendiğinde parolasını yazın. Bu sayfayı kapatabilirsiniz."
+expired = "Bu bağlantı artık çalışmıyor"
+expired_hint = "Daha önce kullanılmış ya da 12 saatten eski."
+open_app = "iowncloud'u aç"
+
+[notify]
+button = "Şimdi yedekle"
+
+[notify.reminder]
+title = "📱 {{.Device}} için yedekleme zamanı"
+body = "Son yedekleme: {{.Ago}}. Düğmeye dokunun, ardından {{.Device}} üzerinde parolayı girin."
+
+[notify.ok]
+title = "✅ {{.Device}} yedeklendi"
+body = "{{.Duration}} içinde {{.Files}} dosya, toplam {{.Size}}."
+
+[notify.failed]
+title = "❌ {{.Device}} yedeklenemedi"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 Parola girilmedi"
+body = "{{.Device}} yedeklemesi için aygıt parolası gerekiyor. Aygıt elinizdeyken yeniden deneyin."
+
+[notify.stale]
+title = "⚠️ {{.Device}}: {{.Detail}} gündür yedekleme yok"
+body = "Son başarılı yedekleme: {{.Ago}}."
+
+[notify.muxer]
+title = "⚠️ Aygıt hizmeti yeniden başlatıldı"
+body = "netmuxd durdu ({{.Detail}}) ve yeniden başlatıldı."
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "Bildirimler çalışıyor."
+
+[tg]
+started = "Yedekleme başladı. Aygıtta parolayı girin."
+expired = "Bu düğme artık çalışmıyor."
+
+[time]
+never = "hiçbir zaman"
+just_now = "az önce"
+
+[time.minutes_ago]
+one = "{{.Count}} dakika önce"
+other = "{{.Count}} dakika önce"
+
+[time.hours_ago]
+one = "{{.Count}} saat önce"
+other = "{{.Count}} saat önce"
+
+[time.days_ago]
+one = "{{.Count}} gün önce"
+other = "{{.Count}} gün önce"
+
+[update]
+latest = "Güncel"
+available = "{{.Version}} mevcut"

@@ -1,0 +1,306 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "设备"
+activity = "活动"
+notifications = "通知"
+settings = "设置"
+
+[common]
+save = "保存"
+
+[flash]
+saved = "已保存。"
+removed = "设备已移除。它的备份仍保留在磁盘上。"
+paired = "已添加配对文件。设备连接到同一无线局域网后就会显示。"
+encrypted = "加密已开启。请妥善保管备份密码。"
+channel_added = "已添加通知渠道。请发送一条测试通知确认。"
+channel_deleted = "渠道已删除。"
+test_sent = "测试通知已发送。"
+
+[status]
+usb = "USB"
+wifi = "无线局域网"
+offline = "离线"
+encrypted = "已加密"
+not_encrypted = "未加密"
+
+[phase]
+queued = "等待开始…"
+snapshot = "正在保存上一个版本…"
+connecting = "正在连接设备…"
+passcode = "请解锁 iPhone 或 iPad 并输入密码"
+transfer = "正在备份…"
+done = "完成"
+
+[device]
+last_backup = "上次备份：{{.Ago}}"
+never_backed_up = "从未备份"
+last_nopasscode = "上次尝试：未及时输入密码。"
+last_failed = "上次尝试失败。打开设备查看详细信息。"
+backup_now = "立即备份"
+backup_hint = "然后在一分钟内解锁 iPhone 或 iPad 并输入密码。"
+offline_hint = "iPhone 或 iPad 必须连接同一无线局域网（或通过连接线连接）才能备份。"
+about = "关于"
+model = "型号"
+last_seen = "上次在线"
+danger = "移除"
+remove = "移除设备"
+remove_confirm = "要移除此设备吗？配对信息将被删除；备份仍保留在磁盘上。"
+remove_hint = "已在磁盘上的备份会保留。你之后可以再次配对此设备。"
+
+[devices]
+add = "添加"
+muxer_down = "设备服务（netmuxd）未运行。目前无法连接 iPhone 和 iPad。"
+usb_detected = "已通过 USB 连接 iPhone 或 iPad"
+usb_detected_hint = "轻点以将其与此服务器配对。"
+empty_title = "还没有设备"
+empty_text = "用连接线或配对文件将你的 iPhone 或 iPad 配对一次。之后备份会通过无线局域网进行。"
+add_first = "添加你的 iPhone 或 iPad"
+
+[encryption]
+title = "加密"
+on = "备份已加密"
+on_hint = "没有备份密码就无法恢复这些备份。iowncloud 从不存储备份密码。"
+off = "备份未加密"
+off_hint = "未加密的备份不包含已存储的密码、“健康”数据和无线局域网设置。设定备份密码即可开启加密。iowncloud 从不存储备份密码。"
+password = "备份密码"
+password2 = "再次输入备份密码"
+saved = "我已将此备份密码保存到密码管理器中"
+passcode_hint = "设备会要求输入密码进行确认。下次备份将是完整备份。"
+enable = "开启加密"
+unknown = "连接设备以检查加密状态。"
+err_short = "备份密码至少需要 8 个字符。"
+err_mismatch = "两次输入的备份密码不一致。"
+err_saved = "请先保存备份密码。没有它，备份将无法使用。"
+err_busy = "请等待当前备份完成。"
+
+[schedule]
+title = "提醒"
+interval = "备份间隔"
+days = "天"
+window = "提醒时段"
+window_hint = "当需要备份且设备在家时，你会在此时段内每天收到一次提醒。"
+from = "从"
+to = "至"
+keep = "保留的旧版本数"
+no_reflink = "需要 Btrfs 或 XFS 格式的备份磁盘。"
+
+[versions]
+title = "版本"
+latest = "最新"
+snapshot = "版本"
+path = "文件夹"
+none = "还没有备份。"
+how_restore = "如何恢复"
+path_hint = "这些路径位于容器内；在你的 NAS 上，它们位于你挂载为 {{.Dir}} 的文件夹中。"
+
+[activity]
+recent = "最近的备份"
+empty = "还没有备份。"
+
+[job]
+title = "备份"
+device = "设备"
+status_label = "状态"
+trigger_label = "启动方式"
+started = "开始时间"
+duration = "耗时"
+files_label = "已接收文件"
+size = "备份大小"
+snapshot = "上一个版本保存在"
+error = "发生了什么"
+nopasscode_explain = "设备要求输入密码，但大约一分钟内没有人输入。请将设备拿在手中后重新开始。"
+log = "日志"
+
+[job.status]
+queued = "排队中"
+running = "进行中"
+ok = "已备份"
+failed = "失败"
+nopasscode = "未输入密码"
+
+[job.trigger]
+manual = "你，在 App 中"
+link = "通知链接"
+telegram = "Telegram 按钮"
+
+[job.files]
+other = "{{.Count}} 个文件"
+
+[add]
+title = "添加 iPhone 或 iPad"
+intro = "iPhone 或 iPad 需要信任此服务器一次。请选择更方便的方式。"
+usb_title = "使用 USB 连接线"
+usb_step1 = "将 iPhone 或 iPad 连接到服务器的 USB 端口。"
+usb_step2 = "解锁设备并停留在主屏幕。"
+usb_step3 = "轻点下方的“配对”，然后在设备上轻点“信任”。"
+usb_unavailable = "此容器无法访问 USB。请使用以下 Docker 选项启动它，或改用配对文件："
+usb_waiting = "正在等待通过 USB 连接的 iPhone 或 iPad…"
+usb_found = "已找到设备"
+pair = "配对"
+pair_ok = "已配对！"
+pair_ok_hint = "你可以拔下连接线了。现在备份会通过无线局域网进行。"
+open_device = "打开设备"
+pair_trust = "查看设备"
+pair_trust_hint = "轻点“信任”并输入密码，然后按“继续”。"
+pair_continue = "继续"
+pair_error = "配对失败"
+pair_retry = "重试"
+upload_title = "使用配对文件"
+upload_intro = "这台 iPhone 或 iPad 已经与 Mac 或 PC 同步过？请上传当时生成的配对文件。"
+mac_step1 = "连接 iPhone 或 iPad，在“访达”中打开它，然后勾选“连接无线局域网时显示此 iPhone（或 iPad）”。点按“应用”。"
+mac_step2 = "用“终端”将配对文件拷贝到桌面："
+mac_step3 = "上传以设备 UDID 命名的文件（不是 SystemConfiguration.plist）。"
+mac_hint = "在“访达”中点按设备名称下方的文字，即可找到 UDID。"
+win_step1 = "用 iTunes 或“Apple 设备”同步一次 iPhone 或 iPad，并开启无线局域网同步。"
+win_step2 = "从此文件夹上传以 UDID 命名的 .plist 文件："
+upload_file = "配对文件"
+upload_button = "上传"
+upload_err_missing = "请先选择文件。"
+upload_err_name = "文件名必须是设备的 UDID，例如 00008110-000A1C263410401E.plist。"
+upload_err_invalid = "这看起来不是配对文件。"
+
+[notifications]
+intro = "提醒、结果和警告会发送到下方的每个渠道。提醒附带一个可启动备份的按钮。"
+test_failed = "测试通知发送失败。"
+test = "测试"
+enabled = "启用"
+on_success = "也通知成功的备份"
+on_success_hint = "关闭：仅发送提醒和问题通知。"
+delete = "删除渠道"
+delete_confirm = "要删除此渠道吗？"
+none = "还没有渠道。添加一个即可收到备份提醒。"
+add = "添加渠道"
+service = "服务"
+choose = "选择…"
+name = "名称（可选）"
+name_placeholder = "例如：我的手机"
+raw = "或粘贴 shoutrrr URL"
+raw_hint = "shoutrrr 支持的任何服务，例如 telegram://token@telegram?chats=123。"
+save = "添加渠道"
+links_hint = "通知中的按钮会打开 {{.URL}}。你的手机必须能访问此地址，因此需连接家中的无线局域网或 VPN。"
+more_options = "更多选项"
+
+[hint]
+ntfy = "获取免费的 ntfy App，订阅一个主题，然后在这里输入同一主题。提醒会附带“立即备份”按钮，无需打开任何东西即可使用。"
+telegram = "用 @BotFather 创建一个机器人并粘贴其令牌。给机器人发送一条消息，然后输入你的聊天 ID（例如通过 @userinfobot 获取）。提醒会直接在聊天中附带按钮。此机器人请仅用于 iowncloud。"
+
+[settings]
+links = "通知中的链接"
+base_url = "服务器地址"
+base_url_hint = "你的手机访问此服务器的地址，例如 http://192.168.1.10:8080。"
+use_origin = "使用 {{.URL}}"
+alerts = "警告"
+stale_days = "未备份超过此天数时警告"
+stale_days_hint = "单位为天。比每日提醒更醒目的警告。"
+notify_lang = "通知语言"
+ui_lang = "App 语言"
+system = "系统"
+muxer = "设备服务"
+disabled = "已停用"
+running = "运行中"
+stopped = "已停止"
+usb = "USB 访问"
+available = "可用"
+unavailable = "不可用"
+versions = "旧版本"
+reflink_hint = "备份磁盘不支持写时复制（Btrfs、XFS）；每台设备只保留一份副本。"
+supported = "支持"
+unsupported = "不支持"
+free = "可用空间"
+version = "版本"
+logout = "退出登录"
+
+[settings.restarts]
+other = "{{.Count}} 次重启"
+
+[restore]
+title = "恢复备份"
+intro = "备份的存储格式与“访达”和 iTunes 相同，因此可以用 Apple 自己的工具来恢复。"
+step_copy = "从你的 NAS 拷贝备份文件夹（参见设备页面上的“版本”）。"
+mac_paste = "将其粘贴到此文件夹（在“访达”中：前往 → 前往文件夹）："
+mac_finder = "连接 iPhone 或 iPad，在“访达”中打开它，然后点按“恢复备份”。"
+win_paste = "将其粘贴到："
+win_store = "来自 Microsoft Store 的“Apple 设备”或 iTunes 使用："
+win_itunes = "连接 iPhone 或 iPad，然后选择“恢复备份”。"
+notes = "须知"
+note_password = "加密的备份需要你设定的备份密码。任何人都无法找回它。"
+note_new_phone = "正在设置新的 iPhone 或 iPad？请选择“从 Mac 或 PC 恢复”。"
+note_folder = "文件夹名称无关紧要，重要的是其中的内容。"
+
+[login]
+title = "登录"
+error = "密码错误。"
+password = "密码"
+submit = "登录"
+
+[setup]
+title = "欢迎"
+intro = "为此 App 设定一个密码。在每台设备上登录时都需要它。"
+error = "请至少使用 8 个字符，并两次输入相同的密码。"
+password = "新密码"
+password2 = "再次输入密码"
+submit = "开始"
+
+[action]
+title = "备份"
+starting = "正在开始备份…"
+started = "请输入密码"
+started_hint = "解锁 iPhone 或 iPad，并在提示时输入密码。你可以关闭此页面。"
+expired = "此链接已失效"
+expired_hint = "它已被使用过，或已超过 12 小时。"
+open_app = "打开 iowncloud"
+
+[notify]
+button = "立即备份"
+
+[notify.reminder]
+title = "📱 该备份 {{.Device}} 了"
+body = "上次备份：{{.Ago}}。轻点按钮，然后在 {{.Device}} 上输入密码。"
+
+[notify.ok]
+title = "✅ {{.Device}} 已备份"
+body = "{{.Files}} 个文件，耗时 {{.Duration}}，共 {{.Size}}。"
+
+[notify.failed]
+title = "❌ {{.Device}} 备份失败"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 未输入密码"
+body = "{{.Device}} 的备份需要输入密码。请将设备拿在手中后重试。"
+
+[notify.stale]
+title = "⚠️ {{.Device}} 已 {{.Detail}} 天未备份"
+body = "上次成功备份：{{.Ago}}。"
+
+[notify.muxer]
+title = "⚠️ 设备服务已重启"
+body = "netmuxd 已停止（{{.Detail}}），并已重新启动。"
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "通知功能正常。"
+
+[tg]
+started = "备份已开始。请在设备上输入密码。"
+expired = "此按钮已失效。"
+
+[time]
+never = "从未"
+just_now = "刚刚"
+
+[time.minutes_ago]
+other = "{{.Count}} 分钟前"
+
+[time.hours_ago]
+other = "{{.Count}} 小时前"
+
+[time.days_ago]
+other = "{{.Count}} 天前"
+
+[update]
+latest = "已是最新版本"
+available = "新版本 {{.Version}} 可用"

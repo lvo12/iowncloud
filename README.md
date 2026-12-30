@@ -6,8 +6,8 @@ Back up your iPhone or iPad to your own NAS instead of iCloud.
 > Pruszyński.** He designed and built iowncloud: the backup runner around libimobiledevice and
 > netmuxd, the web app, the reminders and notifications, and the one-tap ntfy and Telegram
 > buttons. Many thanks to him for making it and for sharing it as open source. This fork adds a
-> configurable backup timeout, clearer job logs, a progress percentage, iPad wording, a Dutch
-> translation, a version check and more documentation; see [CHANGELOG.md](CHANGELOG.md).
+> configurable backup timeout, clearer job logs, a progress percentage, iPad wording, eleven
+> more languages, a version check and more documentation; see [CHANGELOG.md](CHANGELOG.md).
 
 iowncloud is a single Docker container with a phone-friendly web app. It makes the same full,
 encrypted backups as Finder or iTunes, over Wi-Fi, and keeps previous versions on your disk.
@@ -28,7 +28,7 @@ When a backup is due it sends you a reminder (ntfy, Telegram, or any of ~30 serv
   - **anything else shoutrrr supports**: a one-time link
 - Pair once over USB (plugged into the NAS) or by uploading the pairing file from a Mac/PC
 - Live progress in the web app; installable on the home screen
-- English, Dutch and Polish UI; adding a language is one TOML file
+- 13 languages, see [Languages](#languages)
 - No cloud, no account, no telemetry
 
 ## Quick start
@@ -198,6 +198,24 @@ runs wait in a queue and follow one after the other. Restarting the container ma
 running jobs as interrupted. Containers are independent, so several containers back up in
 parallel. A first full backup of a large device can take many hours and holds up the queue in the
 meantime; see `IOWNCLOUD_BACKUP_TIMEOUT`.
+
+## Languages
+
+English, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Türkçe,
+Русский, 日本語, 한국어 and 简体中文.
+
+The app follows the language of the browser or phone, and the language can also be picked under
+Settings. A browser language that isn't available falls back to English, never to a related
+language. Notifications have their own language setting, also under Settings. Keep it on English
+if automations match on notification titles.
+
+The German, Spanish, French, Italian, Portuguese, Turkish, Russian, Japanese, Korean and Chinese
+texts were translated with Claude and have not been checked by native speakers yet. Corrections
+are welcome: each language is one file in [`locales/`](locales).
+
+To add a language, copy `locales/en.toml` to `locales/<code>.toml`, translate the values, and add
+the code to `languages` in `i18n.go`. `go test` checks that every key, plural form and
+placeholder is there.
 
 ## Development
 

@@ -1,0 +1,306 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "デバイス"
+activity = "アクティビティ"
+notifications = "通知"
+settings = "設定"
+
+[common]
+save = "保存"
+
+[flash]
+saved = "保存しました。"
+removed = "デバイスを削除しました。バックアップはディスクに残ります。"
+paired = "ペアリングファイルを追加しました。同じWi-Fiに接続するとデバイスが表示されます。"
+encrypted = "暗号化がオンになりました。パスワードは大切に保管してください。"
+channel_added = "通知チャンネルを追加しました。念のためテストを送信してください。"
+channel_deleted = "チャンネルを削除しました。"
+test_sent = "テスト通知を送信しました。"
+
+[status]
+usb = "USB"
+wifi = "Wi-Fi"
+offline = "オフライン"
+encrypted = "暗号化済み"
+not_encrypted = "暗号化なし"
+
+[phase]
+queued = "開始を待っています…"
+snapshot = "以前のバージョンを保存中…"
+connecting = "デバイスに接続中…"
+passcode = "iPhoneまたはiPadのロックを解除して、パスコードを入力してください"
+transfer = "バックアップ中…"
+done = "完了"
+
+[device]
+last_backup = "前回のバックアップ：{{.Ago}}"
+never_backed_up = "まだバックアップされていません"
+last_nopasscode = "前回の試行：パスコードが時間内に入力されませんでした。"
+last_failed = "前回の試行は失敗しました。詳細はデバイスを開いて確認してください。"
+backup_now = "今すぐバックアップ"
+backup_hint = "その後、1分以内にiPhoneまたはiPadのロックを解除してパスコードを入力してください。"
+offline_hint = "バックアップするには、iPhoneまたはiPadが同じWi-Fiに接続されている（またはケーブルで接続されている）必要があります。"
+about = "情報"
+model = "モデル"
+last_seen = "最終確認"
+danger = "削除"
+remove = "デバイスを削除"
+remove_confirm = "このデバイスを削除しますか？ペアリングは削除されますが、バックアップはディスクに残ります。"
+remove_hint = "ディスク上のバックアップはそのまま残ります。デバイスは後でもう一度ペアリングできます。"
+
+[devices]
+add = "追加"
+muxer_down = "デバイスサービス（netmuxd）が動作していません。現在、iPhoneとiPadに接続できません。"
+usb_detected = "USBで接続されたiPhoneまたはiPad"
+usb_detected_hint = "タップしてこのサーバとペアリングします。"
+empty_title = "デバイスはまだありません"
+empty_text = "iPhoneまたはiPadを、ケーブルかペアリングファイルで一度だけペアリングしてください。その後はWi-Fi経由でバックアップされます。"
+add_first = "iPhoneまたはiPadを追加"
+
+[encryption]
+title = "暗号化"
+on = "バックアップは暗号化されています"
+on_hint = "バックアップのパスワードがないと復元できません。iowncloudがパスワードを保存することはありません。"
+off = "バックアップは暗号化されていません"
+off_hint = "暗号化されていないバックアップには、パスワード、ヘルスケアデータ、Wi-Fi設定が含まれません。暗号化をオンにするにはパスワードを設定してください。iowncloudがパスワードを保存することはありません。"
+password = "バックアップのパスワード"
+password2 = "パスワードを再入力"
+saved = "このパスワードをパスワード管理アプリに保存しました"
+passcode_hint = "確認のため、デバイスでパスコードの入力を求められます。次回のバックアップはフルバックアップになります。"
+enable = "暗号化をオンにする"
+unknown = "暗号化の状態を確認するには、デバイスを接続してください。"
+err_short = "パスワードは8文字以上にしてください。"
+err_mismatch = "パスワードが一致しません。"
+err_saved = "先にパスワードを保存してください。パスワードがないとバックアップは使えません。"
+err_busy = "実行中のバックアップが終わるまでお待ちください。"
+
+[schedule]
+title = "リマインダー"
+interval = "バックアップの間隔"
+days = "日ごと"
+window = "リマインダーの時間帯"
+window_hint = "バックアップの時期になり、デバイスが自宅にあるときは、この時間帯に1日1回リマインダーが届きます。"
+from = "開始"
+to = "終了"
+keep = "保持する以前のバージョンの数"
+no_reflink = "BtrfsまたはXFSのバックアップディスクが必要です。"
+
+[versions]
+title = "バージョン"
+latest = "最新"
+snapshot = "バージョン"
+path = "フォルダ"
+none = "バックアップはまだありません。"
+how_restore = "復元方法"
+path_hint = "パスはコンテナ内のものです。NASでは、{{.Dir}}としてマウントしたフォルダの下にあります。"
+
+[activity]
+recent = "最近のバックアップ"
+empty = "バックアップはまだありません。"
+
+[job]
+title = "バックアップ"
+device = "デバイス"
+status_label = "状態"
+trigger_label = "開始方法"
+started = "開始日時"
+duration = "所要時間"
+files_label = "受信したファイル"
+size = "バックアップのサイズ"
+snapshot = "以前のバージョンの保存先"
+error = "発生した問題"
+nopasscode_explain = "デバイスがパスコードを求めましたが、約1分以内に入力されませんでした。デバイスを手元に用意して、もう一度開始してください。"
+log = "ログ"
+
+[job.status]
+queued = "待機中"
+running = "実行中"
+ok = "成功"
+failed = "失敗"
+nopasscode = "パスコード未入力"
+
+[job.trigger]
+manual = "アプリで手動"
+link = "通知のリンク"
+telegram = "Telegramのボタン"
+
+[job.files]
+other = "{{.Count}}個のファイル"
+
+[add]
+title = "iPhoneまたはiPadを追加"
+intro = "iPhoneまたはiPadで、このサーバを一度だけ信頼する必要があります。簡単なほうの方法を選んでください。"
+usb_title = "USBケーブルで"
+usb_step1 = "iPhoneまたはiPadをサーバのUSBポートに接続します。"
+usb_step2 = "ロックを解除し、ホーム画面を表示したままにします。"
+usb_step3 = "下の「ペアリング」をタップし、デバイスで「信頼」をタップします。"
+usb_unavailable = "このコンテナはUSBにアクセスできません。次のDockerオプションを付けて起動するか、ペアリングファイルを使ってください："
+usb_waiting = "USBでiPhoneまたはiPadが接続されるのを待っています…"
+usb_found = "デバイスが見つかりました"
+pair = "ペアリング"
+pair_ok = "ペアリングしました！"
+pair_ok_hint = "ケーブルを外してもかまいません。これからはWi-Fi経由でバックアップされます。"
+open_device = "デバイスを開く"
+pair_trust = "デバイスを確認してください"
+pair_trust_hint = "「信頼」をタップしてパスコードを入力し、「続ける」を押してください。"
+pair_continue = "続ける"
+pair_error = "ペアリングに失敗しました"
+pair_retry = "再試行"
+upload_title = "ペアリングファイルで"
+upload_intro = "このiPhoneまたはiPadをMacやPCと同期したことがありますか？そのときに作成されたペアリングファイルをアップロードしてください。"
+mac_step1 = "iPhoneまたはiPadを接続してFinderで開き、「Wi-Fi接続時にこのiPhone（またはiPad）を表示」にチェックを入れて、「適用」をクリックします。"
+mac_step2 = "ターミナルで、ペアリングファイルをデスクトップにコピーします："
+mac_step3 = "デバイスのUDIDが名前になっているファイルをアップロードします（SystemConfiguration.plistではありません）。"
+mac_hint = "UDIDは、Finderでデバイス名の下のテキストをクリックすると表示されます。"
+win_step1 = "iTunesまたは「Appleデバイス」でiPhoneまたはiPadを一度同期し、Wi-Fi経由の同期をオンにします。"
+win_step2 = "次のフォルダから、UDIDが名前になっている.plistファイルをアップロードします："
+upload_file = "ペアリングファイル"
+upload_button = "アップロード"
+upload_err_missing = "先にファイルを選択してください。"
+upload_err_name = "ファイル名はデバイスのUDIDにする必要があります（例：00008110-000A1C263410401E.plist）。"
+upload_err_invalid = "ペアリングファイルではないようです。"
+
+[notifications]
+intro = "リマインダー、結果、警告は、以下のすべてのチャンネルに送信されます。リマインダーには、バックアップを開始するボタンが付いています。"
+test_failed = "テスト通知に失敗しました。"
+test = "テスト"
+enabled = "有効"
+on_success = "成功したバックアップも通知"
+on_success_hint = "オフ：リマインダーと問題のみ。"
+delete = "チャンネルを削除"
+delete_confirm = "このチャンネルを削除しますか？"
+none = "チャンネルはまだありません。バックアップのリマインダーを受け取るには、チャンネルを追加してください。"
+add = "チャンネルを追加"
+service = "サービス"
+choose = "選択…"
+name = "名前（任意）"
+name_placeholder = "例：自分のスマホ"
+raw = "代わりにshoutrrrのURLを貼り付ける"
+raw_hint = "shoutrrrが対応するすべてのサービスを使えます（例：telegram://token@telegram?chats=123）。"
+save = "チャンネルを追加"
+links_hint = "通知内のボタンは{{.URL}}を開きます。スマートフォンからこのアドレスにアクセスできる必要があるため、自宅のWi-FiかVPNに接続してください。"
+more_options = "その他のオプション"
+
+[hint]
+ntfy = "無料のntfyアプリを入れてトピックを購読し、ここに同じトピックを入力してください。リマインダーに「今すぐバックアップ」ボタンが付き、何も開かずにバックアップを開始できます。"
+telegram = "@BotFatherでボットを作成し、そのトークンを貼り付けてください。ボットにメッセージを送ってから、チャットID（例：@userinfobotで確認）を入力します。リマインダーのボタンがチャット内に表示されます。ボットはiowncloud専用にしてください。"
+
+[settings]
+links = "通知内のリンク"
+base_url = "サーバのアドレス"
+base_url_hint = "スマートフォンからこのサーバにアクセスするためのアドレスです（例：http://192.168.1.10:8080）。"
+use_origin = "{{.URL}}を使用"
+alerts = "警告"
+stale_days = "警告までの日数"
+stale_days_hint = "この日数バックアップがないと、毎日のリマインダーより目立つ警告が届きます。"
+notify_lang = "通知の言語"
+ui_lang = "アプリの言語"
+system = "システム"
+muxer = "デバイスサービス"
+disabled = "無効"
+running = "実行中"
+stopped = "停止"
+usb = "USBアクセス"
+available = "利用可能"
+unavailable = "利用不可"
+versions = "以前のバージョン"
+reflink_hint = "バックアップディスクがコピーオンライト（Btrfs、XFS）に対応していないため、デバイスごとにコピーは1つだけです。"
+supported = "対応"
+unsupported = "非対応"
+free = "空き容量"
+version = "バージョン"
+logout = "ログアウト"
+
+[settings.restarts]
+other = "再起動{{.Count}}回"
+
+[restore]
+title = "バックアップの復元"
+intro = "バックアップはFinderやiTunesと同じ形式で保存されているため、Apple純正のツールで復元できます。"
+step_copy = "NASからバックアップフォルダをコピーします（デバイスのページの「バージョン」を参照）。"
+mac_paste = "次のフォルダに貼り付けます（Finderで「移動」→「フォルダへ移動」）："
+mac_finder = "iPhoneまたはiPadを接続してFinderで開き、「バックアップを復元」をクリックします。"
+win_paste = "次の場所に貼り付けます："
+win_store = "Microsoft Store版の「Appleデバイス」またはiTunesの場合："
+win_itunes = "iPhoneまたはiPadを接続し、「バックアップを復元」を選択します。"
+notes = "知っておきたいこと"
+note_password = "暗号化されたバックアップには、設定したパスワードが必要です。忘れると誰にも取り戻せません。"
+note_new_phone = "新しいiPhoneまたはiPadを設定する場合は、「MacまたはPCから復元」を選択してください。"
+note_folder = "フォルダ名は関係ありません。大切なのは中身だけです。"
+
+[login]
+title = "ログイン"
+error = "パスワードが違います。"
+password = "パスワード"
+submit = "ログイン"
+
+[setup]
+title = "ようこそ"
+intro = "このアプリのパスワードを設定してください。ログインするすべてのデバイスで必要になります。"
+error = "8文字以上で、同じパスワードを2回入力してください。"
+password = "新しいパスワード"
+password2 = "パスワードを再入力"
+submit = "開始"
+
+[action]
+title = "バックアップ"
+starting = "バックアップを開始しています…"
+started = "パスコードを入力してください"
+started_hint = "求められたら、iPhoneまたはiPadのロックを解除してパスコードを入力してください。このページは閉じてもかまいません。"
+expired = "このリンクは無効になりました"
+expired_hint = "すでに使用されたか、作成から12時間以上経過しています。"
+open_app = "iowncloudを開く"
+
+[notify]
+button = "今すぐバックアップ"
+
+[notify.reminder]
+title = "📱 {{.Device}}のバックアップの時間です"
+body = "前回のバックアップ：{{.Ago}}。ボタンをタップしてから、{{.Device}}でパスコードを入力してください。"
+
+[notify.ok]
+title = "✅ {{.Device}}のバックアップが完了しました"
+body = "ファイル{{.Files}}個、所要時間{{.Duration}}、合計{{.Size}}。"
+
+[notify.failed]
+title = "❌ {{.Device}}のバックアップに失敗しました"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 パスコードが入力されませんでした"
+body = "{{.Device}}のバックアップにはパスコードが必要です。デバイスを手元に用意して、もう一度お試しください。"
+
+[notify.stale]
+title = "⚠️ {{.Device}}：{{.Detail}}日間バックアップなし"
+body = "前回成功したバックアップ：{{.Ago}}。"
+
+[notify.muxer]
+title = "⚠️ デバイスサービスを再起動しました"
+body = "netmuxdが停止したため（{{.Detail}}）、再起動しました。"
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "通知は正常に機能しています。"
+
+[tg]
+started = "バックアップを開始しました。デバイスでパスコードを入力してください。"
+expired = "このボタンは無効になりました。"
+
+[time]
+never = "なし"
+just_now = "たった今"
+
+[time.minutes_ago]
+other = "{{.Count}}分前"
+
+[time.hours_ago]
+other = "{{.Count}}時間前"
+
+[time.days_ago]
+other = "{{.Count}}日前"
+
+[update]
+latest = "最新の状態"
+available = "{{.Version}}が利用可能"

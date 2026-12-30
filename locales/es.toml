@@ -1,0 +1,316 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "Dispositivos"
+activity = "Actividad"
+notifications = "Avisos"
+settings = "Ajustes"
+
+[common]
+save = "Guardar"
+
+[flash]
+saved = "Guardado."
+removed = "Dispositivo eliminado. Sus copias de seguridad siguen en el disco."
+paired = "Archivo de vinculación añadido. El dispositivo aparecerá cuando esté en la misma red Wi-Fi."
+encrypted = "Encriptación activada. Guarda bien esa contraseña."
+channel_added = "Canal de notificaciones añadido. Envía una prueba para asegurarte."
+channel_deleted = "Canal eliminado."
+test_sent = "Notificación de prueba enviada."
+
+[status]
+usb = "USB"
+wifi = "Wi-Fi"
+offline = "Sin conexión"
+encrypted = "Encriptado"
+not_encrypted = "Sin encriptar"
+
+[phase]
+queued = "Esperando para empezar…"
+snapshot = "Guardando la versión anterior…"
+connecting = "Conectando con el dispositivo…"
+passcode = "Desbloquea el iPhone o iPad e introduce el código"
+transfer = "Haciendo la copia de seguridad…"
+done = "Listo"
+
+[device]
+last_backup = "Última copia de seguridad: {{.Ago}}"
+never_backed_up = "Aún sin copia de seguridad"
+last_nopasscode = "Último intento: el código no se introdujo a tiempo."
+last_failed = "El último intento falló. Abre el dispositivo para ver los detalles."
+backup_now = "Hacer copia de seguridad"
+backup_hint = "Después, desbloquea el iPhone o iPad e introduce el código en menos de un minuto."
+offline_hint = "Para hacer la copia de seguridad, el iPhone o iPad tiene que estar en la misma red Wi-Fi (o conectado por cable)."
+about = "Información"
+model = "Modelo"
+last_seen = "Visto por última vez"
+danger = "Eliminar"
+remove = "Eliminar dispositivo"
+remove_confirm = "¿Eliminar este dispositivo? Se borra su vinculación; las copias de seguridad siguen en el disco."
+remove_hint = "Las copias de seguridad que ya están en el disco se conservan. Puedes volver a vincular el dispositivo más adelante."
+
+[devices]
+add = "Añadir"
+muxer_down = "El servicio de dispositivos (netmuxd) no está en ejecución. Ahora mismo no se puede acceder a los iPhone y iPad."
+usb_detected = "iPhone o iPad conectado por USB"
+usb_detected_hint = "Toca para vincularlo con este servidor."
+empty_title = "Aún no hay dispositivos"
+empty_text = "Vincula tu iPhone o iPad una vez con un cable o un archivo de vinculación. Después, las copias de seguridad se hacen por Wi-Fi."
+add_first = "Añade tu iPhone o iPad"
+
+[encryption]
+title = "Encriptación"
+on = "Las copias de seguridad están encriptadas"
+on_hint = "Sin la contraseña de la copia de seguridad no se pueden restaurar. iowncloud nunca la guarda."
+off = "Las copias de seguridad no están encriptadas"
+off_hint = "Las copias de seguridad sin encriptar no incluyen contraseñas, datos de Salud ni ajustes de Wi-Fi. Elige una contraseña para activar la encriptación. iowncloud nunca la guarda."
+password = "Contraseña de la copia de seguridad"
+password2 = "Repite la contraseña"
+saved = "He guardado esta contraseña en mi gestor de contraseñas"
+passcode_hint = "El dispositivo pedirá su código para confirmarlo. La próxima copia de seguridad será completa."
+enable = "Activar encriptación"
+unknown = "Conecta el dispositivo para comprobar la encriptación."
+err_short = "La contraseña debe tener al menos 8 caracteres."
+err_mismatch = "Las contraseñas no coinciden."
+err_saved = "Primero guarda la contraseña. Sin ella, las copias de seguridad no sirven."
+err_busy = "Espera a que termine la copia de seguridad en curso."
+
+[schedule]
+title = "Recordatorios"
+interval = "Hacer copia de seguridad cada"
+days = "días"
+window = "Recordarme entre"
+window_hint = "Cuando haya que hacer una copia de seguridad y el dispositivo esté en casa, recibirás un recordatorio al día en esta franja horaria."
+from = "Desde"
+to = "Hasta"
+keep = "Versiones anteriores que conservar"
+no_reflink = "Necesita un disco de copias de seguridad con Btrfs o XFS."
+
+[versions]
+title = "Versiones"
+latest = "Más reciente"
+snapshot = "Versión"
+path = "Carpeta"
+none = "Aún no hay copias de seguridad."
+how_restore = "Cómo restaurar"
+path_hint = "Las rutas son las del contenedor; en tu NAS están dentro de la carpeta montada como {{.Dir}}."
+
+[activity]
+recent = "Copias de seguridad recientes"
+empty = "Aún no hay copias de seguridad."
+
+[job]
+title = "Copia de seguridad"
+device = "Dispositivo"
+status_label = "Estado"
+trigger_label = "Iniciada por"
+started = "Inicio"
+duration = "Duración"
+files_label = "Archivos recibidos"
+size = "Tamaño de la copia de seguridad"
+snapshot = "Versión anterior guardada en"
+error = "Qué ocurrió"
+nopasscode_explain = "El dispositivo pidió su código, pero nadie lo introdujo en aproximadamente un minuto. Vuelve a empezar con el dispositivo en la mano."
+log = "Registro"
+
+[job.status]
+queued = "En cola"
+running = "En curso"
+ok = "Completada"
+failed = "Fallida"
+nopasscode = "Sin código"
+
+[job.trigger]
+manual = "Tú, en la app"
+link = "Enlace de notificación"
+telegram = "Botón de Telegram"
+
+[job.files]
+one = "{{.Count}} archivo"
+many = "{{.Count}} archivos"
+other = "{{.Count}} archivos"
+
+[add]
+title = "Añadir iPhone o iPad"
+intro = "El iPhone o iPad tiene que confiar en este servidor una vez. Elige la forma que te resulte más fácil."
+usb_title = "Con un cable USB"
+usb_step1 = "Conecta el iPhone o iPad a un puerto USB de tu servidor."
+usb_step2 = "Desbloquéalo y déjalo en la pantalla de inicio."
+usb_step3 = "Toca Vincular aquí abajo y luego, en el dispositivo, toca Confiar."
+usb_unavailable = "Este contenedor no tiene acceso USB. Inícialo con estas opciones de Docker o usa un archivo de vinculación:"
+usb_waiting = "Esperando un iPhone o iPad por USB…"
+usb_found = "Dispositivo encontrado"
+pair = "Vincular"
+pair_ok = "¡Vinculado!"
+pair_ok_hint = "Ya puedes desconectar el cable. Ahora las copias de seguridad se hacen por Wi-Fi."
+open_device = "Abrir dispositivo"
+pair_trust = "Mira el dispositivo"
+pair_trust_hint = "Toca Confiar e introduce el código. Después, pulsa Continuar."
+pair_continue = "Continuar"
+pair_error = "No se pudo vincular"
+pair_retry = "Reintentar"
+upload_title = "Con un archivo de vinculación"
+upload_intro = "¿Ya has sincronizado este iPhone o iPad con tu Mac o PC? Sube el archivo de vinculación que se creó entonces."
+mac_step1 = "Conecta el iPhone o iPad, ábrelo en el Finder y selecciona «Mostrar este iPhone (o iPad) cuando haya conexión Wi-Fi». Haz clic en Aplicar."
+mac_step2 = "Copia los archivos de vinculación al Escritorio con Terminal:"
+mac_step3 = "Sube el archivo cuyo nombre es el UDID del dispositivo (no SystemConfiguration.plist)."
+mac_hint = "Encontrarás el UDID en el Finder haciendo clic en el texto que aparece bajo el nombre del dispositivo."
+win_step1 = "Sincroniza el iPhone o iPad una vez con iTunes o Dispositivos Apple y activa la sincronización por Wi-Fi."
+win_step2 = "Sube el archivo .plist que tiene el UDID como nombre desde esta carpeta:"
+upload_file = "Archivo de vinculación"
+upload_button = "Subir"
+upload_err_missing = "Primero elige un archivo."
+upload_err_name = "El nombre del archivo debe ser el UDID del dispositivo, por ejemplo 00008110-000A1C263410401E.plist."
+upload_err_invalid = "No parece un archivo de vinculación."
+
+[notifications]
+intro = "Los recordatorios, resultados y advertencias se envían a todos los canales de abajo. Los recordatorios llevan un botón que inicia la copia de seguridad."
+test_failed = "No se pudo enviar la notificación de prueba."
+test = "Probar"
+enabled = "Activo"
+on_success = "También las copias de seguridad correctas"
+on_success_hint = "Desactivado: solo recordatorios y problemas."
+delete = "Eliminar canal"
+delete_confirm = "¿Eliminar este canal?"
+none = "Aún no hay canales. Añade uno para recibir recordatorios de copia de seguridad."
+add = "Añadir canal"
+service = "Servicio"
+choose = "Elegir…"
+name = "Nombre (opcional)"
+name_placeholder = "p. ej. Mi teléfono"
+raw = "O pega una URL de shoutrrr"
+raw_hint = "Cualquier servicio compatible con shoutrrr, p. ej. telegram://token@telegram?chats=123."
+save = "Añadir canal"
+links_hint = "Los botones de las notificaciones abren {{.URL}}. Tu teléfono debe poder acceder a esta dirección, así que conéctate a la red Wi-Fi de casa o a una VPN."
+more_options = "Más opciones"
+
+[hint]
+ntfy = "Instala la app gratuita ntfy, suscríbete a un tema e introduce aquí el mismo tema. Los recordatorios incluirán un botón «Hacer copia de seguridad» que funciona sin abrir nada."
+telegram = "Crea un bot con @BotFather y pega su token. Envía un mensaje al bot y luego introduce tu ID de chat (p. ej. de @userinfobot). Los recordatorios incluirán un botón directamente en el chat. Usa un bot exclusivo para iowncloud."
+
+[settings]
+links = "Enlaces en notificaciones"
+base_url = "Dirección del servidor"
+base_url_hint = "La dirección con la que tu teléfono accede a este servidor, p. ej. http://192.168.1.10:8080."
+use_origin = "Usar {{.URL}}"
+alerts = "Alertas"
+stale_days = "Avisar si no hay copia de seguridad durante"
+stale_days_hint = "Días. Una alerta más visible que el recordatorio diario."
+notify_lang = "Idioma de las notificaciones"
+ui_lang = "Idioma de la app"
+system = "Sistema"
+muxer = "Servicio de dispositivos"
+disabled = "Desactivado"
+running = "En ejecución"
+stopped = "Detenido"
+usb = "Acceso USB"
+available = "Disponible"
+unavailable = "No disponible"
+versions = "Versiones anteriores"
+reflink_hint = "El disco de copias de seguridad no admite copy-on-write (Btrfs, XFS); una copia por dispositivo."
+supported = "Compatible"
+unsupported = "No compatible"
+free = "Espacio libre"
+version = "Versión"
+logout = "Cerrar sesión"
+
+[settings.restarts]
+one = "{{.Count}} reinicio"
+many = "{{.Count}} reinicios"
+other = "{{.Count}} reinicios"
+
+[restore]
+title = "Restaurar una copia de seguridad"
+intro = "Las copias de seguridad se guardan en el mismo formato que usan el Finder e iTunes, así que se restauran con las propias herramientas de Apple."
+step_copy = "Copia la carpeta de la copia de seguridad desde tu NAS (consulta Versiones en la página del dispositivo)."
+mac_paste = "Pégala en esta carpeta (en el Finder: Ir → Ir a la carpeta):"
+mac_finder = "Conecta el iPhone o iPad, ábrelo en el Finder y haz clic en Restaurar copia de seguridad."
+win_paste = "Pégala en:"
+win_store = "Dispositivos Apple o iTunes de Microsoft Store usan:"
+win_itunes = "Conecta el iPhone o iPad y elige Restaurar copia de seguridad."
+notes = "Ten en cuenta"
+note_password = "Las copias de seguridad encriptadas necesitan la contraseña que elegiste. Nadie puede recuperarla."
+note_new_phone = "¿Vas a configurar un iPhone o iPad nuevo? Elige «Restaurar desde Mac o PC»."
+note_folder = "El nombre de la carpeta da igual; solo importa su contenido."
+
+[login]
+title = "Iniciar sesión"
+error = "Contraseña incorrecta."
+password = "Contraseña"
+submit = "Iniciar sesión"
+
+[setup]
+title = "Te damos la bienvenida"
+intro = "Elige una contraseña para esta app. La necesitarás en cada dispositivo desde el que inicies sesión."
+error = "Usa al menos 8 caracteres y escríbelos igual las dos veces."
+password = "Contraseña nueva"
+password2 = "Repite la contraseña"
+submit = "Empezar"
+
+[action]
+title = "Hacer copia de seguridad"
+starting = "Iniciando la copia de seguridad…"
+started = "Introduce tu código"
+started_hint = "Desbloquea el iPhone o iPad y escribe su código cuando te lo pida. Puedes cerrar esta página."
+expired = "Este enlace ya no funciona"
+expired_hint = "Ya se ha usado o tiene más de 12 horas."
+open_app = "Abrir iowncloud"
+
+[notify]
+button = "Hacer copia de seguridad"
+
+[notify.reminder]
+title = "📱 Hora de la copia de seguridad de {{.Device}}"
+body = "Última copia de seguridad: {{.Ago}}. Toca el botón y luego introduce el código en {{.Device}}."
+
+[notify.ok]
+title = "✅ Copia de seguridad de {{.Device}} completada"
+body = "{{.Files}} archivos en {{.Duration}}, {{.Size}} en total."
+
+[notify.failed]
+title = "❌ Error en la copia de seguridad de {{.Device}}"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 Código no introducido"
+body = "La copia de seguridad de {{.Device}} necesita su código. Vuelve a intentarlo con el dispositivo en la mano."
+
+[notify.stale]
+title = "⚠️ Días sin copia de seguridad de {{.Device}}: {{.Detail}}"
+body = "Última copia de seguridad correcta: {{.Ago}}."
+
+[notify.muxer]
+title = "⚠️ Servicio de dispositivos reiniciado"
+body = "netmuxd se detuvo ({{.Detail}}) y se reinició."
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "Las notificaciones funcionan."
+
+[tg]
+started = "Copia de seguridad iniciada. Introduce el código en el dispositivo."
+expired = "Este botón ya no funciona."
+
+[time]
+never = "nunca"
+just_now = "hace un momento"
+
+[time.minutes_ago]
+one = "hace {{.Count}} minuto"
+many = "hace {{.Count}} minutos"
+other = "hace {{.Count}} minutos"
+
+[time.hours_ago]
+one = "hace {{.Count}} hora"
+many = "hace {{.Count}} horas"
+other = "hace {{.Count}} horas"
+
+[time.days_ago]
+one = "hace {{.Count}} día"
+many = "hace {{.Count}} días"
+other = "hace {{.Count}} días"
+
+[update]
+latest = "Actualizado"
+available = "{{.Version}} disponible"
