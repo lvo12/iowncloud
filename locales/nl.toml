@@ -1,0 +1,307 @@
+[app]
+name = "iowncloud"
+
+[nav]
+devices = "Apparaten"
+activity = "Activiteit"
+notifications = "Meldingen"
+settings = "Instellingen"
+
+[common]
+save = "Opslaan"
+
+[flash]
+saved = "Opgeslagen."
+removed = "Apparaat verwijderd. De back-ups blijven op de schijf staan."
+paired = "Koppelbestand toegevoegd. Het apparaat verschijnt zodra het op dezelfde wifi zit."
+encrypted = "Versleuteling staat aan. Bewaar dat wachtwoord goed."
+channel_added = "Meldingskanaal toegevoegd. Stuur voor de zekerheid een test."
+channel_deleted = "Kanaal verwijderd."
+test_sent = "Testmelding verstuurd."
+
+[status]
+usb = "USB"
+wifi = "Wifi"
+offline = "Offline"
+encrypted = "Versleuteld"
+not_encrypted = "Niet versleuteld"
+
+[phase]
+queued = "Wacht op start…"
+snapshot = "Vorige versie bewaren…"
+connecting = "Verbinden met het apparaat…"
+passcode = "Ontgrendel de iPhone of iPad en voer de toegangscode in"
+transfer = "Back-up wordt gemaakt…"
+done = "Klaar"
+
+[device]
+last_backup = "Laatste back-up {{.Ago}}"
+never_backed_up = "Nog nooit een back-up gemaakt"
+last_nopasscode = "Laatste poging: de toegangscode is niet op tijd ingevoerd."
+last_failed = "Laatste poging mislukt. Open het apparaat voor details."
+backup_now = "Nu back-up maken"
+backup_hint = "Ontgrendel daarna de iPhone of iPad en voer binnen een minuut de toegangscode in."
+offline_hint = "De iPhone of iPad moet op dezelfde wifi zitten (of met een kabel aangesloten zijn) voor een back-up."
+about = "Over"
+model = "Model"
+last_seen = "Laatst gezien"
+danger = "Verwijderen"
+remove = "Apparaat verwijderen"
+remove_confirm = "Dit apparaat verwijderen? De koppeling wordt gewist; de back-ups blijven op de schijf."
+remove_hint = "Back-ups die al op de schijf staan, blijven bewaard. Je kunt het apparaat later opnieuw koppelen."
+
+[devices]
+add = "Toevoegen"
+muxer_down = "De apparaatdienst (netmuxd) draait niet. iPhones en iPads zijn nu niet bereikbaar."
+usb_detected = "iPhone of iPad via USB aangesloten"
+usb_detected_hint = "Tik om hem met deze server te koppelen."
+empty_title = "Nog geen apparaten"
+empty_text = "Koppel je iPhone of iPad één keer met een kabel of een koppelbestand. Daarna lopen de back-ups via wifi."
+add_first = "Voeg je iPhone of iPad toe"
+
+[encryption]
+title = "Versleuteling"
+on = "Back-ups zijn versleuteld"
+on_hint = "Zonder je back-upwachtwoord kun je ze niet terugzetten. iowncloud bewaart het nooit."
+off = "Back-ups zijn niet versleuteld"
+off_hint = "Onversleutelde back-ups slaan wachtwoorden, gezondheidsgegevens en wifi-instellingen over. Kies een wachtwoord om versleuteling aan te zetten. iowncloud bewaart het nooit."
+password = "Back-upwachtwoord"
+password2 = "Herhaal wachtwoord"
+saved = "Ik heb dit wachtwoord in mijn wachtwoordmanager bewaard"
+passcode_hint = "Het apparaat vraagt ter bevestiging om de toegangscode. De volgende back-up wordt een volledige."
+enable = "Versleuteling aanzetten"
+unknown = "Sluit het apparaat aan om de versleuteling te controleren."
+err_short = "Het wachtwoord moet minstens 8 tekens hebben."
+err_mismatch = "De wachtwoorden komen niet overeen."
+err_saved = "Bewaar eerst het wachtwoord. Zonder dat zijn de back-ups onbruikbaar."
+err_busy = "Wacht tot de lopende back-up klaar is."
+
+[schedule]
+title = "Herinneringen"
+interval = "Back-up elke"
+days = "dagen"
+window = "Herinner me tussen"
+window_hint = "Is er een back-up nodig en is het apparaat thuis, dan krijg je in dit tijdvak één herinnering per dag."
+from = "Van"
+to = "Tot"
+keep = "Aantal vorige versies om te bewaren"
+no_reflink = "Vereist een Btrfs- of XFS-back-upschijf."
+
+[versions]
+title = "Versies"
+latest = "Nieuwste"
+snapshot = "Versie"
+path = "Map"
+none = "Nog geen back-ups."
+how_restore = "Zo zet je een back-up terug"
+path_hint = "Paden gelden binnen de container; op je NAS staan ze onder de map die je als {{.Dir}} hebt gekoppeld."
+
+[activity]
+recent = "Recente back-ups"
+empty = "Nog geen back-ups."
+
+[job]
+title = "Back-up"
+device = "Apparaat"
+status_label = "Status"
+trigger_label = "Gestart door"
+started = "Gestart"
+duration = "Duur"
+files_label = "Bestanden ontvangen"
+size = "Grootte van de back-up"
+snapshot = "Vorige versie bewaard in"
+error = "Wat er gebeurde"
+nopasscode_explain = "Het apparaat vroeg om de toegangscode, maar niemand voerde die binnen ongeveer een minuut in. Start opnieuw met het apparaat in je hand."
+log = "Log"
+
+[job.status]
+queued = "In de wachtrij"
+running = "Bezig"
+ok = "Gelukt"
+failed = "Mislukt"
+nopasscode = "Geen toegangscode"
+
+[job.trigger]
+manual = "Jij, in de app"
+link = "Link in een melding"
+telegram = "Telegram-knop"
+
+[job.files]
+one = "{{.Count}} bestand"
+other = "{{.Count}} bestanden"
+
+[add]
+title = "iPhone of iPad toevoegen"
+intro = "De iPhone of iPad moet deze server één keer vertrouwen. Kies de manier die voor jou het makkelijkst is."
+usb_title = "Met een USB-kabel"
+usb_step1 = "Sluit de iPhone of iPad aan op een USB-poort van je server."
+usb_step2 = "Ontgrendel hem en laat het beginscherm open."
+usb_step3 = "Tik hieronder op Koppel en daarna op Vertrouw op het apparaat."
+usb_unavailable = "Deze container heeft geen USB-toegang. Start hem met deze Docker-opties, of gebruik een koppelbestand:"
+usb_waiting = "Wachten op een iPhone of iPad via USB…"
+usb_found = "Apparaat gevonden"
+pair = "Koppel"
+pair_ok = "Gekoppeld!"
+pair_ok_hint = "Je kunt de kabel loskoppelen. Back-ups lopen nu via wifi."
+open_device = "Apparaat openen"
+pair_trust = "Kijk op het apparaat"
+pair_trust_hint = "Tik op Vertrouw en voer de toegangscode in. Druk daarna op Doorgaan."
+pair_continue = "Doorgaan"
+pair_error = "Koppelen mislukt"
+pair_retry = "Opnieuw proberen"
+upload_title = "Met een koppelbestand"
+upload_intro = "Heb je deze iPhone of iPad al eens met een Mac of pc gesynchroniseerd? Upload dan het koppelbestand dat daarbij is gemaakt."
+mac_step1 = "Sluit de iPhone of iPad aan, open hem in de Finder en zet de optie aan om hem via wifi te tonen. Klik op Pas toe."
+mac_step2 = "Kopieer de koppelbestanden met Terminal naar je bureaublad:"
+mac_step3 = "Upload het bestand met de UDID van het apparaat als naam (niet SystemConfiguration.plist)."
+mac_hint = "De UDID vind je in de Finder door op de tekst onder de naam van het apparaat te klikken."
+win_step1 = "Synchroniseer de iPhone of iPad één keer met iTunes of Apple Devices en zet synchroniseren via wifi aan."
+win_step2 = "Upload het .plist-bestand met de UDID als naam uit deze map:"
+upload_file = "Koppelbestand"
+upload_button = "Uploaden"
+upload_err_missing = "Kies eerst een bestand."
+upload_err_name = "De bestandsnaam moet de UDID van het apparaat zijn, bijvoorbeeld 00008110-000A1C263410401E.plist."
+upload_err_invalid = "Dat lijkt geen koppelbestand."
+
+[notifications]
+intro = "Herinneringen, resultaten en waarschuwingen gaan naar elk kanaal hieronder. Herinneringen hebben een knop die de back-up start."
+test_failed = "De testmelding is mislukt."
+test = "Test"
+enabled = "Actief"
+on_success = "Ook geslaagde back-ups"
+on_success_hint = "Uit: alleen herinneringen en problemen."
+delete = "Kanaal verwijderen"
+delete_confirm = "Dit kanaal verwijderen?"
+none = "Nog geen kanalen. Voeg er een toe, dan krijg je herinneringen voor back-ups."
+add = "Kanaal toevoegen"
+service = "Dienst"
+choose = "Kies…"
+name = "Naam (optioneel)"
+name_placeholder = "bijv. Mijn telefoon"
+raw = "Of plak een shoutrrr-URL"
+raw_hint = "Elke dienst die shoutrrr ondersteunt, bijvoorbeeld telegram://token@telegram?chats=123."
+save = "Kanaal toevoegen"
+links_hint = "Knoppen in meldingen openen {{.URL}}. Je telefoon moet dit adres kunnen bereiken, dus thuis op de wifi zitten of via VPN."
+more_options = "Meer opties"
+
+[hint]
+ntfy = "Installeer de gratis ntfy-app, abonneer je op een topic en vul hier hetzelfde topic in. Herinneringen krijgen een knop \"Nu back-up maken\" die werkt zonder iets te openen."
+telegram = "Maak een bot met @BotFather en plak het token. Stuur de bot een bericht en vul daarna je chat-ID in (bijvoorbeeld via @userinfobot). Herinneringen krijgen een knop in de chat. Gebruik een bot alleen voor iowncloud."
+
+[settings]
+links = "Links in meldingen"
+base_url = "Serveradres"
+base_url_hint = "Hoe je telefoon deze server bereikt, bijvoorbeeld http://192.168.1.10:8080."
+use_origin = "Gebruik {{.URL}}"
+alerts = "Waarschuwingen"
+stale_days = "Waarschuw als er geen back-up is na"
+stale_days_hint = "Dagen. Een duidelijkere waarschuwing dan de dagelijkse herinnering."
+notify_lang = "Taal van meldingen"
+ui_lang = "Taal van de app"
+system = "Systeem"
+muxer = "Apparaatdienst"
+disabled = "Uitgeschakeld"
+running = "Actief"
+stopped = "Gestopt"
+usb = "USB-toegang"
+available = "Beschikbaar"
+unavailable = "Niet beschikbaar"
+versions = "Vorige versies"
+reflink_hint = "De back-upschijf ondersteunt geen copy-on-write (Btrfs, XFS); één kopie per apparaat."
+supported = "Ondersteund"
+unsupported = "Niet ondersteund"
+free = "Vrije ruimte"
+version = "Versie"
+logout = "Uitloggen"
+
+[settings.restarts]
+one = "{{.Count}} herstart"
+other = "{{.Count}} herstarts"
+
+[restore]
+title = "Een back-up terugzetten"
+intro = "Back-ups staan in hetzelfde formaat als bij de Finder en iTunes, dus terugzetten gaat met de programma's van Apple zelf."
+step_copy = "Kopieer de back-upmap van je NAS (zie Versies op de pagina van het apparaat)."
+mac_paste = "Plak hem in deze map (in de Finder: Ga → Ga naar map):"
+mac_finder = "Sluit de iPhone of iPad aan, open hem in de Finder en klik op Zet reservekopie terug."
+win_paste = "Plak hem in:"
+win_store = "Apple Devices of iTunes uit de Microsoft Store gebruikt:"
+win_itunes = "Sluit de iPhone of iPad aan en kies Zet reservekopie terug."
+notes = "Goed om te weten"
+note_password = "Voor versleutelde back-ups heb je het wachtwoord nodig dat je hebt gekozen. Niemand kan het achterhalen."
+note_new_phone = "Stel je een nieuwe iPhone of iPad in? Kies \"Vanaf Mac of pc\"."
+note_folder = "De naam van de map maakt niet uit, alleen de inhoud."
+
+[login]
+title = "Inloggen"
+error = "Verkeerd wachtwoord."
+password = "Wachtwoord"
+submit = "Inloggen"
+
+[setup]
+title = "Welkom"
+intro = "Kies een wachtwoord voor deze app. Je hebt het nodig op elk apparaat waarop je inlogt."
+error = "Gebruik minstens 8 tekens en typ ze twee keer hetzelfde."
+password = "Nieuw wachtwoord"
+password2 = "Herhaal wachtwoord"
+submit = "Start"
+
+[action]
+title = "Back-up maken"
+starting = "Back-up starten…"
+started = "Voer je toegangscode in"
+started_hint = "Ontgrendel de iPhone of iPad en typ de toegangscode als daarom gevraagd wordt. Je kunt deze pagina sluiten."
+expired = "Deze link werkt niet meer"
+expired_hint = "Hij is al gebruikt of ouder dan 12 uur."
+open_app = "iowncloud openen"
+
+[notify]
+button = "Nu back-up maken"
+
+[notify.reminder]
+title = "📱 Tijd voor een back-up van {{.Device}}"
+body = "Laatste back-up: {{.Ago}}. Tik op de knop en voer daarna de toegangscode in op {{.Device}}."
+
+[notify.ok]
+title = "✅ Back-up van {{.Device}} gelukt"
+body = "{{.Files}} bestanden in {{.Duration}}, {{.Size}} in totaal."
+
+[notify.failed]
+title = "❌ Back-up van {{.Device}} mislukt"
+body = "{{.Error}}"
+
+[notify.nopasscode]
+title = "🔐 Toegangscode niet ingevoerd"
+body = "De back-up van {{.Device}} heeft de toegangscode nodig. Probeer het opnieuw met het apparaat in je hand."
+
+[notify.stale]
+title = "⚠️ Al {{.Detail}} dagen geen back-up van {{.Device}}"
+body = "Laatste geslaagde back-up: {{.Ago}}."
+
+[notify.muxer]
+title = "⚠️ Apparaatdienst herstart"
+body = "netmuxd was gestopt ({{.Detail}}) en is opnieuw gestart."
+
+[notify.test]
+title = "🔔 iowncloud"
+body = "Meldingen werken."
+
+[tg]
+started = "Back-up gestart. Voer de toegangscode in op het apparaat."
+expired = "Deze knop werkt niet meer."
+
+[time]
+never = "nooit"
+just_now = "zojuist"
+
+[time.minutes_ago]
+one = "{{.Count}} minuut geleden"
+other = "{{.Count}} minuten geleden"
+
+[time.hours_ago]
+one = "{{.Count}} uur geleden"
+other = "{{.Count}} uur geleden"
+
+[time.days_ago]
+one = "{{.Count}} dag geleden"
+other = "{{.Count}} dagen geleden"

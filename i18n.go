@@ -13,7 +13,7 @@ import (
 )
 
 // Languages offered in the UI; adding one means dropping locales/<code>.toml in place.
-var languages = []struct{ Code, Name string }{{"en", "English"}, {"pl", "Polski"}}
+var languages = []struct{ Code, Name string }{{"en", "English"}, {"nl", "Nederlands"}, {"pl", "Polski"}}
 
 func loadBundle(fsys fs.FS) (*i18n.Bundle, error) {
 	b := i18n.NewBundle(language.English)

@@ -21,7 +21,7 @@ When a backup is due it sends you a reminder (ntfy, Telegram, or any of ~30 serv
   - **anything else shoutrrr supports**: a one-time link
 - Pair once over USB (plugged into the NAS) or by uploading the pairing file from a Mac/PC
 - Live progress in the web app; installable on the home screen
-- English and Polish UI; adding a language is one TOML file
+- English, Dutch and Polish UI; adding a language is one TOML file
 - No cloud, no account, no telemetry
 
 ## Quick start
