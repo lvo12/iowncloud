@@ -1,4 +1,4 @@
-# iowncloud
+# iOwnCloud
 
 Back up your iPhone or iPad to your own NAS instead of iCloud.
 
@@ -60,7 +60,7 @@ Open `http://<nas-ip>:8080`, choose a password and add your iPhone.
 
 1. In DSM, create a shared folder (e.g. `iphone-backups`) on a Btrfs volume.
 2. In Container Manager, create a project from the compose file above.
-3. For USB pairing, plug the iPhone into a USB port on the NAS.
+3. For USB pairing, plug the iPhone or iPad into a USB port on the NAS.
 
 ## Adding an iPhone or iPad
 
