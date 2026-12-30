@@ -214,6 +214,10 @@ free = "Vrije ruimte"
 version = "Versie"
 logout = "Uitloggen"
 
+diagnostics = "Diagnose"
+debug = "Debuglog"
+debug_hint = "Voegt aan de log van elke back-up een tijdlijn toe met voortgang, accuniveau en verbindingsgebeurtenissen, en schrijft meer details naar de containerlog. Geldt vanaf de volgende back-up."
+
 [settings.restarts]
 one = "{{.Count}} herstart"
 other = "{{.Count}} herstarts"

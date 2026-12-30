@@ -213,6 +213,10 @@ free = "空き容量"
 version = "バージョン"
 logout = "ログアウト"
 
+diagnostics = "診断"
+debug = "デバッグログ"
+debug_hint = "各バックアップのログに、進行状況・バッテリー残量・接続イベントを含むタイムラインを追加し、コンテナのログにも詳細を出力します。次回のバックアップから有効です。"
+
 [settings.restarts]
 other = "再起動{{.Count}}回"
 

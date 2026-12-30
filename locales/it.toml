@@ -215,6 +215,10 @@ free = "Spazio libero"
 version = "Versione"
 logout = "Esci"
 
+diagnostics = "Diagnostica"
+debug = "Log di debug"
+debug_hint = "Aggiunge al log di ogni backup una cronologia con avanzamento, livello della batteria ed eventi di connessione, e più dettagli al log del container. Vale dal prossimo backup."
+
 [settings.restarts]
 one = "{{.Count}} riavvio"
 many = "{{.Count}} riavvii"

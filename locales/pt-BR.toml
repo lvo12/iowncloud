@@ -215,6 +215,10 @@ free = "Espaço livre"
 version = "Versão"
 logout = "Sair"
 
+diagnostics = "Diagnóstico"
+debug = "Registro de depuração"
+debug_hint = "Adiciona ao registro de cada backup uma linha do tempo com progresso, nível de bateria e eventos de conexão, e mais detalhes ao registro do contêiner. Vale a partir do próximo backup."
+
 [settings.restarts]
 one = "{{.Count}} reinício"
 many = "{{.Count}} reinícios"

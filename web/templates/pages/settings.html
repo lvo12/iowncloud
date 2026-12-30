@@ -23,6 +23,12 @@
         {{range .Languages}}<option value="{{.Code}}" {{if eq .Code $nl}}selected{{end}}>{{.Name}}</option>{{end}}
       </select></label>
   </div>
+
+  <h2>{{t $l "settings.diagnostics"}}</h2>
+  <div class="group">
+    <label class="row"><span class="label">{{t $l "settings.debug"}}<small>{{t $l "settings.debug_hint"}}</small></span>
+      <input type="checkbox" role="switch" name="debug" value="1" {{if .Debug}}checked{{end}} style="margin:0"></label>
+  </div>
   <button type="submit" style="margin-top:8px">{{t $l "common.save"}}</button>
 </form>
 

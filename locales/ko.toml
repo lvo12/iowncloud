@@ -213,6 +213,10 @@ free = "여유 공간"
 version = "버전"
 logout = "로그아웃"
 
+diagnostics = "진단"
+debug = "디버그 로그"
+debug_hint = "각 백업 로그에 진행률, 배터리 잔량, 연결 이벤트가 담긴 타임라인을 추가하고 컨테이너 로그에 더 자세한 내용을 기록합니다. 다음 백업부터 적용됩니다."
+
 [settings.restarts]
 other = "재시작 {{.Count}}회"
 

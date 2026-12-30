@@ -214,6 +214,10 @@ free = "Freier Speicher"
 version = "Version"
 logout = "Abmelden"
 
+diagnostics = "Diagnose"
+debug = "Debug-Protokoll"
+debug_hint = "Ergänzt das Protokoll jedes Backups um einen Zeitverlauf mit Fortschritt, Akkustand und Verbindungsereignissen und schreibt mehr Details ins Container-Protokoll. Gilt ab dem nächsten Backup."
+
 [settings.restarts]
 one = "{{.Count}} Neustart"
 other = "{{.Count}} Neustarts"

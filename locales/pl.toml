@@ -216,6 +216,10 @@ free = "Wolne miejsce"
 version = "Wersja"
 logout = "Wyloguj"
 
+diagnostics = "Diagnostyka"
+debug = "Log debugowania"
+debug_hint = "Dodaje do logu każdego backupu oś czasu z postępem, poziomem baterii i zdarzeniami połączenia oraz więcej szczegółów do logu kontenera. Obowiązuje od następnego backupu."
+
 [settings.restarts]
 one = "{{.Count}} restart"
 few = "{{.Count}} restarty"

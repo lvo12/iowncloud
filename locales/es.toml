@@ -215,6 +215,10 @@ free = "Espacio libre"
 version = "Versión"
 logout = "Cerrar sesión"
 
+diagnostics = "Diagnóstico"
+debug = "Registro de depuración"
+debug_hint = "Añade al registro de cada copia de seguridad una cronología con el progreso, el nivel de batería y los eventos de conexión, y más detalle al registro del contenedor. Se aplica desde la próxima copia."
+
 [settings.restarts]
 one = "{{.Count}} reinicio"
 many = "{{.Count}} reinicios"

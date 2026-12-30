@@ -213,6 +213,10 @@ free = "可用空间"
 version = "版本"
 logout = "退出登录"
 
+diagnostics = "诊断"
+debug = "调试日志"
+debug_hint = "在每次备份的日志中添加包含进度、电池电量和连接事件的时间线，并在容器日志中记录更多细节。从下一次备份开始生效。"
+
 [settings.restarts]
 other = "{{.Count}} 次重启"
 
