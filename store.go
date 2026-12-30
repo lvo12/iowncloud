@@ -25,6 +25,7 @@ type Device struct {
 	WindowStart   string
 	WindowEnd     string
 	KeepVersions  int
+	ChargerOnly   bool // back up only while on a charger
 	InfoAt        int64
 	LastSeen      int64
 	LastReminded  int64
@@ -144,13 +145,13 @@ func (s *Store) SetSetting(key, value string) error {
 // Devices
 
 const deviceCols = `udid, name, product_type, ios, encrypted, interval_hours, window_start, window_end,
-	keep_versions, info_at, last_seen, last_reminded, stale_alerted, created_at,
+	keep_versions, info_at, last_seen, last_reminded, stale_alerted, created_at, charger_only,
 	COALESCE((SELECT MAX(finished_at) FROM jobs WHERE jobs.udid = devices.udid AND status = 'ok'), 0)`
 
 func scanDevice(row interface{ Scan(...any) error }) (*Device, error) {
 	d := &Device{}
 	err := row.Scan(&d.UDID, &d.Name, &d.ProductType, &d.IOS, &d.Encrypted, &d.IntervalHours, &d.WindowStart, &d.WindowEnd,
-		&d.KeepVersions, &d.InfoAt, &d.LastSeen, &d.LastReminded, &d.StaleAlerted, &d.CreatedAt, &d.LastOK)
+		&d.KeepVersions, &d.InfoAt, &d.LastSeen, &d.LastReminded, &d.StaleAlerted, &d.CreatedAt, &d.ChargerOnly, &d.LastOK)
 	return d, err
 }
 
@@ -203,8 +204,8 @@ func (s *Store) UpdateDeviceInfo(udid, name, productType, ios string, encrypted 
 }
 
 func (s *Store) UpdateDeviceSchedule(d *Device) error {
-	_, err := s.db.Exec("UPDATE devices SET interval_hours = ?, window_start = ?, window_end = ?, keep_versions = ? WHERE udid = ?",
-		d.IntervalHours, d.WindowStart, d.WindowEnd, d.KeepVersions, d.UDID)
+	_, err := s.db.Exec("UPDATE devices SET interval_hours = ?, window_start = ?, window_end = ?, keep_versions = ?, charger_only = ? WHERE udid = ?",
+		d.IntervalHours, d.WindowStart, d.WindowEnd, d.KeepVersions, d.ChargerOnly, d.UDID)
 	return err
 }
 

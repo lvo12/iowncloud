@@ -33,6 +33,8 @@ connecting = "Aygıta bağlanılıyor…"
 passcode = "iPhone veya iPad'in kilidini açın ve parolayı girin"
 transfer = "Yedekleniyor…"
 done = "Bitti"
+waiting = "Aygıt bekleniyor: kilidini açın veya şarja takın"
+charger = "Başlamak için aygıtı şarja takın"
 
 [device]
 last_backup = "Son yedekleme: {{.Ago}}"
@@ -86,6 +88,8 @@ from = "Başlangıç"
 to = "Bitiş"
 keep = "Saklanacak önceki sürüm sayısı"
 no_reflink = "Btrfs veya XFS yedekleme diski gerekir."
+charger_only = "Yalnızca şarjdayken"
+charger_only_hint = "Yedekleme yalnızca aygıt şarjdayken başlar (iowncloud 3 dakikaya kadar bekler). Wi-Fi üzerinden pille çalışan bir aygıt sık sık uykuya geçer ve yedeklemeyi yarıda keser."
 
 [versions]
 title = "Sürümler"

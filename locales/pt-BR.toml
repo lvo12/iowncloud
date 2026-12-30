@@ -33,6 +33,8 @@ connecting = "Conectando ao dispositivo…"
 passcode = "Desbloqueie o iPhone ou iPad e digite o código"
 transfer = "Fazendo backup…"
 done = "Concluído"
+waiting = "Aguardando o dispositivo: desbloqueie-o ou coloque-o para carregar"
+charger = "Coloque o dispositivo para carregar para começar"
 
 [device]
 last_backup = "Último backup: {{.Ago}}"
@@ -86,6 +88,8 @@ from = "De"
 to = "Até"
 keep = "Versões anteriores a manter"
 no_reflink = "Requer um disco de backup Btrfs ou XFS."
+charger_only = "Só carregando"
+charger_only_hint = "Os backups só começam quando o dispositivo está carregando (o iowncloud espera até 3 minutos). Pelo Wi-Fi, um dispositivo na bateria costuma entrar em repouso e interromper o backup."
 
 [versions]
 title = "Versões"

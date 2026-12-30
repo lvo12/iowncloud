@@ -33,6 +33,8 @@ connecting = "Verbinden met het apparaat…"
 passcode = "Ontgrendel de iPhone of iPad en voer de toegangscode in"
 transfer = "Back-up wordt gemaakt…"
 done = "Klaar"
+waiting = "Wachten op het apparaat: ontgrendel het of leg het aan de lader"
+charger = "Leg het apparaat aan de lader om te beginnen"
 
 [device]
 last_backup = "Laatste back-up {{.Ago}}"
@@ -86,6 +88,8 @@ from = "Van"
 to = "Tot"
 keep = "Aantal vorige versies om te bewaren"
 no_reflink = "Vereist een Btrfs- of XFS-back-upschijf."
+charger_only = "Alleen aan de lader"
+charger_only_hint = "Een back-up begint pas als het apparaat aan de lader ligt (iowncloud wacht tot 3 minuten). Via wifi valt een apparaat op de accu vaak in slaap, waardoor de back-up afbreekt."
 
 [versions]
 title = "Versies"
