@@ -2,6 +2,13 @@
 
 Back up your iPhone or iPad to your own NAS instead of iCloud.
 
+> **This is a fork of [plumthedev/iowncloud](https://github.com/plumthedev/iowncloud) by Kacper
+> Pruszyński.** He designed and built iowncloud: the backup runner around libimobiledevice and
+> netmuxd, the web app, the reminders and notifications, and the one-tap ntfy and Telegram
+> buttons. Many thanks to him for making it and for sharing it as open source. This fork adds a
+> configurable backup timeout, clearer job logs, a progress percentage, iPad wording, a Dutch
+> translation, a version check and more documentation; see [CHANGELOG.md](CHANGELOG.md).
+
 iowncloud is a single Docker container with a phone-friendly web app. It makes the same full,
 encrypted backups as Finder or iTunes, over Wi-Fi, and keeps previous versions on your disk.
 When a backup is due it sends you a reminder (ntfy, Telegram, or any of ~30 services) with a
@@ -47,14 +54,59 @@ services:
       TZ: Europe/Warsaw
 ```
 
-Open `http://<nas-ip>:8080`, choose a password and add your iPhone.
+Open `http://<nas-ip>:8080`, choose a password and add your iPhone or iPad.
+
+The image above is the upstream one. This fork doesn't publish an image; build it with
+`docker build -t iowncloud .` and use `image: iowncloud`.
 
 ### Requirements
 
-- **Host networking.** iPhones announce themselves via mDNS, which doesn't pass Docker's bridge.
-- **Same network.** The iPhone and the NAS must be on the same LAN (or the phone on VPN for the button).
+- **Same layer-2 network.** Devices announce themselves with mDNS, multicast on the local link,
+  which routers, VLAN boundaries and Docker's bridge network don't pass. The container must be in
+  the same layer-2 network (subnet/VLAN) as the devices: use `network_mode: host`, or give the
+  container its own address in that network with a macvlan or ipvlan network. For the buttons in
+  notifications the phone only has to reach the server, so VPN works for those.
 - **Btrfs or XFS** for the backup folder if you want previous versions. On ext4 you get one copy per device.
 - amd64 or arm64.
+
+### Several networks
+
+One container serves one layer-2 network. To back up devices in several networks, for example the
+home LAN and a separate VLAN for the kids or guests, run one container per network, each with its
+own address, data folder, backup folder and password. A macvlan network per VLAN works well:
+
+```yaml
+services:
+  iowncloud-home:
+    image: iowncloud
+    restart: unless-stopped
+    networks:
+      home: { ipv4_address: 192.168.1.50 }
+    volumes:
+      - ./data-home:/data
+      - /volume1/iphone-backups/home:/backups
+  iowncloud-kids:
+    image: iowncloud
+    restart: unless-stopped
+    networks:
+      kids: { ipv4_address: 192.168.50.50 }
+    volumes:
+      - ./data-kids:/data
+      - /volume1/iphone-backups/kids:/backups
+
+networks:
+  home:
+    driver: macvlan
+    driver_opts: { parent: eth0 }
+    ipam: { config: [{ subnet: 192.168.1.0/24, gateway: 192.168.1.1 }] }
+  kids:
+    driver: macvlan
+    driver_opts: { parent: eth0.50 }
+    ipam: { config: [{ subnet: 192.168.50.0/24, gateway: 192.168.50.1 }] }
+```
+
+With macvlan the Docker host itself can't reach its containers directly (a Linux limitation);
+other machines in the network can.
 
 ### Synology
 
@@ -139,6 +191,12 @@ A Go daemon supervises [netmuxd](https://github.com/jkcoxson/netmuxd), which fin
 USB and mDNS, and runs [libimobiledevice](https://libimobiledevice.org)'s `idevicebackup2`.
 Before each backup the previous one is snapshotted with `cp --reflink`. State lives in SQLite.
 The UI is server-rendered Go templates with htmx and Pico CSS, with no Node build step.
+
+Each container runs **one backup at a time**. Backups that are due or started while another one
+runs wait in a queue and follow one after the other. Restarting the container marks queued and
+running jobs as interrupted. Containers are independent, so several containers back up in
+parallel. A first full backup of a large device can take many hours and holds up the queue in the
+meantime; see `IOWNCLOUD_BACKUP_TIMEOUT`.
 
 ## Development
 
