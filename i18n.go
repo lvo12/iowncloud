@@ -107,6 +107,15 @@ var modelNames = map[string]string{
 	"iPhone15,2": "iPhone 14 Pro", "iPhone15,3": "iPhone 14 Pro Max", "iPhone15,4": "iPhone 15", "iPhone15,5": "iPhone 15 Plus",
 	"iPhone16,1": "iPhone 15 Pro", "iPhone16,2": "iPhone 15 Pro Max", "iPhone17,3": "iPhone 16", "iPhone17,4": "iPhone 16 Plus",
 	"iPhone17,1": "iPhone 16 Pro", "iPhone17,2": "iPhone 16 Pro Max", "iPhone17,5": "iPhone 16e",
+	"iPad7,11": "iPad (7th generation)", "iPad7,12": "iPad (7th generation)",
+	"iPad11,6": "iPad (8th generation)", "iPad11,7": "iPad (8th generation)",
+	"iPad12,1": "iPad (9th generation)", "iPad12,2": "iPad (9th generation)",
+	"iPad13,18": "iPad (10th generation)", "iPad13,19": "iPad (10th generation)",
+	"iPad11,1": "iPad mini (5th generation)", "iPad11,2": "iPad mini (5th generation)",
+	"iPad14,1": "iPad mini (6th generation)", "iPad14,2": "iPad mini (6th generation)",
+	"iPad11,3": "iPad Air (3rd generation)", "iPad11,4": "iPad Air (3rd generation)",
+	"iPad13,1": "iPad Air (4th generation)", "iPad13,2": "iPad Air (4th generation)",
+	"iPad13,16": "iPad Air (5th generation)", "iPad13,17": "iPad Air (5th generation)",
 }
 
 func modelName(productType string) string {
