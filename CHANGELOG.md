@@ -3,6 +3,15 @@
 Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 ([plumthedev/iowncloud](https://github.com/plumthedev/iowncloud)).
 
+## v0.3.0 (2026-12-30)
+
+- Ten more languages: German, Spanish, French, Italian, Portuguese (Brazil), Turkish, Russian,
+  Japanese, Korean and Simplified Chinese, translated with Claude. Corrections by native speakers
+  are welcome.
+- A browser language that isn't available now falls back to English instead of a related language
+  (for example Russian for Ukrainian).
+- Tests check every language for missing plural forms and placeholders.
+
 ## v0.2.0 (2026-12-30)
 
 - Job log keeps "Backup Successful." and "Backup Failed."; a failed job shows the last 25 raw lines

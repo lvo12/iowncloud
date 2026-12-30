@@ -135,7 +135,7 @@ func (a *App) requestLocalizer(r *http.Request) (*i18n.Localizer, string) {
 	if c, err := r.Cookie("lang"); err == nil {
 		lang = c.Value
 	}
-	l := a.localizer(lang, r.Header.Get("Accept-Language"))
+	l := a.uiLocalizer(lang, r.Header.Get("Accept-Language"))
 	// Resolve which language actually won, for <html lang> and the switcher.
 	_, tag, _ := l.LocalizeWithTag(&i18n.LocalizeConfig{MessageID: "app.name"})
 	return l, tag.String()
