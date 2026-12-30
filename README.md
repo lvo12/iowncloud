@@ -135,7 +135,7 @@ Backups are plain Finder/iTunes backup folders. Copy one from the NAS into
 
 ## How it works
 
-A Go daemon supervises [netmuxd](https://github.com/jkcoxson/netmuxd), which finds iPhones over
+A Go daemon supervises [netmuxd](https://github.com/jkcoxson/netmuxd), which finds iPhones or iPads over
 USB and mDNS, and runs [libimobiledevice](https://libimobiledevice.org)'s `idevicebackup2`.
 Before each backup the previous one is snapshotted with `cp --reflink`. State lives in SQLite.
 The UI is server-rendered Go templates with htmx and Pico CSS, with no Node build step.
