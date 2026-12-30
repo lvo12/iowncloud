@@ -1,0 +1,32 @@
+name: Translation fix
+description: A text is wrong, unclear or missing in your language
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! You can also fix it yourself: edit `locales/<code>.toml` on GitHub (the pencil icon) and open a pull request. No Go needed.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Türkçe, Русский, 日本語, 한국어, 简体中文, English, Other]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app?
+      placeholder: Device page, encryption section
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Better text
+    validations:
+      required: true

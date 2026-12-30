@@ -1,0 +1,55 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please **don't post pairing files, passwords or tokens**.
+        Security problems go through private reporting, see [SECURITY.md](https://github.com/lvo12/iowncloud/blob/master/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: iowncloud version
+      description: Shown at the bottom of every page.
+      placeholder: v0.4.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 15, iOS 27.2
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options: [Wi-Fi, USB, Both]
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Where does iowncloud run?
+      placeholder: Synology DS920+ with Container Manager, host networking
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: joblog
+    attributes:
+      label: Job log
+      description: Activity → the job → Log. Leave out anything you consider private.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Container log
+      description: "`docker logs iowncloud --tail 100`"
+      render: text
