@@ -33,6 +33,8 @@ connecting = "Connexion à l’appareil…"
 passcode = "Déverrouillez l’iPhone ou l’iPad et saisissez le code"
 transfer = "Sauvegarde en cours…"
 done = "Terminé"
+waiting = "En attente de l’appareil : déverrouillez-le ou mettez-le en charge"
+charger = "Mettez l’appareil en charge pour commencer"
 
 [device]
 last_backup = "Dernière sauvegarde : {{.Ago}}"
@@ -86,6 +88,8 @@ from = "De"
 to = "À"
 keep = "Versions précédentes à conserver"
 no_reflink = "Nécessite un disque de sauvegarde Btrfs ou XFS."
+charger_only = "Uniquement en charge"
+charger_only_hint = "Les sauvegardes ne démarrent que si l’appareil est en charge (iowncloud attend jusqu’à 3 minutes). En Wi-Fi, un appareil sur batterie a tendance à se mettre en veille et à interrompre la sauvegarde."
 
 [versions]
 title = "Versions"

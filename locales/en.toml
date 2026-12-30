@@ -33,6 +33,8 @@ connecting = "Connecting to the device…"
 passcode = "Unlock the iPhone or iPad and enter the passcode"
 transfer = "Backing up…"
 done = "Done"
+waiting = "Waiting for the device: unlock it or put it on a charger"
+charger = "Put the device on a charger to start"
 
 [device]
 last_backup = "Last backup {{.Ago}}"
@@ -86,6 +88,8 @@ from = "From"
 to = "To"
 keep = "Previous versions to keep"
 no_reflink = "Needs a Btrfs or XFS backup disk."
+charger_only = "Only on a charger"
+charger_only_hint = "Backups start only when the device is on a charger (iowncloud waits up to 3 minutes). Over Wi-Fi, a device on battery tends to fall asleep and break off the backup."
 
 [versions]
 title = "Versions"

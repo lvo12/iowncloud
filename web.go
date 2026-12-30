@@ -443,6 +443,7 @@ func (a *App) saveSchedule(w http.ResponseWriter, r *http.Request) {
 	if keep, err := strconv.Atoi(r.FormValue("keep_versions")); err == nil && keep >= 0 && keep <= 100 {
 		d.KeepVersions = keep
 	}
+	d.ChargerOnly = r.FormValue("charger_only") == "1"
 	for _, f := range []struct {
 		dst  *string
 		name string

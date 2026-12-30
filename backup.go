@@ -24,6 +24,8 @@ import (
 // Phases of a running backup, shown in the UI and in Telegram.
 const (
 	PhaseQueued     = "queued"
+	PhaseWaiting    = "waiting" // the device isn't on the muxer (yet): asleep, or still waking up
+	PhaseCharger    = "charger" // a charger-only device runs on battery
 	PhaseSnapshot   = "snapshot"
 	PhaseConnecting = "connecting"
 	PhasePasscode   = "passcode"
@@ -154,6 +156,32 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 		return
 	}
 
+	job.StartedAt = now()
+	a.store.StartJob(job.ID, "")
+	var tl *timeline
+	if a.debug.Load() {
+		tl = &timeline{}
+		r.mu.Lock()
+		r.tl = tl
+		r.mu.Unlock()
+		defer func() { r.mu.Lock(); r.tl = nil; r.mu.Unlock() }()
+	}
+
+	// Don't give up at once: a device that was just unlocked needs a moment to reappear.
+	startBat, notReady := r.waitUntilReady(ctx, job.UDID, d.ChargerOnly, tl)
+	if notReady != "" {
+		lines := []string{notReady}
+		if startBat.Known {
+			lines = append(lines, "Battery: "+startBat.String())
+		}
+		if s := tl.String(); s != "" {
+			lines = append(lines, "--- timeline (debug logging) ---", s)
+		}
+		job.Status, job.Error, job.Log = JobFailed, notReady, strings.Join(lines, "\n")
+		a.store.FinishJob(job)
+		return
+	}
+
 	liveDir := filepath.Join(a.backupDir, job.UDID)
 	if d.KeepVersions > 0 && a.reflink && fileExists(filepath.Join(liveDir, "Manifest.db")) {
 		r.update(job.UDID, setPhase(PhaseSnapshot))
@@ -166,20 +194,9 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 			job.Snapshot = snap
 		}
 	}
-	job.StartedAt = now()
-	a.store.StartJob(job.ID, job.Snapshot)
 	r.update(job.UDID, setPhase(PhaseConnecting))
 
-	var tl *timeline
-	if a.debug.Load() {
-		tl = &timeline{}
-		r.mu.Lock()
-		r.tl = tl
-		r.mu.Unlock()
-		defer func() { r.mu.Lock(); r.tl = nil; r.mu.Unlock() }()
-	}
 	// A backup over Wi-Fi tends to break off when the phone runs on battery; say so in the log.
-	startBat := readBattery(ctx, job.UDID)
 	tl.add("battery %s", startBat)
 	res := r.exec(ctx, job.UDID, tl)
 	endBat := readBattery(ctx, job.UDID)
@@ -215,6 +232,68 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 		job.Status, job.Error = JobFailed, explainFailure(res.err, hb, startBat, endBat)
 	}
 	a.store.FinishJob(job)
+}
+
+// readyWait is how long a backup waits for its device to appear (and, for a charger-only
+// device, to be put on a charger) before it fails.
+const readyWait = 3 * time.Minute
+
+// waitUntilReady waits until the device is on the muxer and, if it backs up only on a
+// charger, is on one. It returns the device's battery and, when the wait ran out, why.
+func (r *Runner) waitUntilReady(ctx context.Context, udid string, chargerOnly bool, tl *timeline) (Battery, string) {
+	start := time.Now()
+	var bat Battery
+	var batAt time.Time
+	noted := ""
+	for {
+		present := r.app.watcher.Presence(udid).Online()
+		if present && (batAt.IsZero() || chargerOnly && time.Since(batAt) >= 10*time.Second) {
+			bat, batAt = readBattery(ctx, udid), time.Now()
+		}
+		phase := readiness(present, chargerOnly, bat)
+		if phase == "" {
+			if noted != "" {
+				tl.add("device ready after %s", time.Since(start).Round(time.Second))
+			}
+			return bat, ""
+		}
+		if phase != noted {
+			noted = phase
+			r.update(udid, setPhase(phase))
+			if phase == PhaseCharger {
+				tl.add("waiting for a charger (battery %s)", bat)
+			} else {
+				tl.add("waiting for the device to appear on Wi-Fi")
+			}
+		}
+		if time.Since(start) >= readyWait {
+			return bat, notReadyError(phase, bat)
+		}
+		select {
+		case <-ctx.Done():
+			return bat, "interrupted by restart"
+		case <-time.After(2 * time.Second):
+		}
+	}
+}
+
+// readiness returns the phase a backup waits in, or "" when it can start.
+// An unknown battery state never blocks: older devices may not report it.
+func readiness(present, chargerOnly bool, bat Battery) string {
+	switch {
+	case !present:
+		return PhaseWaiting
+	case chargerOnly && bat.Known && !bat.OnPower:
+		return PhaseCharger
+	}
+	return ""
+}
+
+func notReadyError(phase string, bat Battery) string {
+	if phase == PhaseCharger {
+		return fmt.Sprintf("The device wasn't put on a charger within %d minutes (%s). It is set to back up only on a charger.", int(readyWait.Minutes()), bat)
+	}
+	return fmt.Sprintf("The device didn't show up on Wi-Fi within %d minutes; it is probably asleep. Unlock it or put it on a charger, then try again.", int(readyWait.Minutes()))
 }
 
 type backupResult struct {

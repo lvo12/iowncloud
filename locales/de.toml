@@ -33,6 +33,8 @@ connecting = "Verbindung zum Gerät …"
 passcode = "Entsperre das iPhone oder iPad und gib den Code ein"
 transfer = "Backup läuft …"
 done = "Fertig"
+waiting = "Warte auf das Gerät: entsperre es oder schließ es ans Ladegerät an"
+charger = "Schließ das Gerät ans Ladegerät an, um zu starten"
 
 [device]
 last_backup = "Letztes Backup: {{.Ago}}"
@@ -86,6 +88,8 @@ from = "Von"
 to = "Bis"
 keep = "Vorherige Versionen behalten"
 no_reflink = "Erfordert eine Backup-Festplatte mit Btrfs oder XFS."
+charger_only = "Nur am Ladegerät"
+charger_only_hint = "Backups starten nur, wenn das Gerät am Ladegerät hängt (iowncloud wartet bis zu 3 Minuten). Über WLAN schläft ein Gerät im Akkubetrieb gern ein und bricht das Backup ab."
 
 [versions]
 title = "Versionen"

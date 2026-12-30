@@ -33,6 +33,8 @@ connecting = "デバイスに接続中…"
 passcode = "iPhoneまたはiPadのロックを解除して、パスコードを入力してください"
 transfer = "バックアップ中…"
 done = "完了"
+waiting = "デバイスを待っています：ロックを解除するか、充電器につないでください"
+charger = "開始するにはデバイスを充電器につないでください"
 
 [device]
 last_backup = "前回のバックアップ：{{.Ago}}"
@@ -86,6 +88,8 @@ from = "開始"
 to = "終了"
 keep = "保持する以前のバージョンの数"
 no_reflink = "BtrfsまたはXFSのバックアップディスクが必要です。"
+charger_only = "充電中のみ"
+charger_only_hint = "デバイスが充電中のときだけバックアップを開始します（iowncloudは最大3分待ちます）。Wi-Fi経由では、バッテリー駆動のデバイスはスリープしやすく、バックアップが中断されがちです。"
 
 [versions]
 title = "バージョン"
