@@ -1,6 +1,6 @@
 # iowncloud
 
-Back up your iPhone to your own NAS instead of iCloud.
+Back up your iPhone or iPad to your own NAS instead of iCloud.
 
 iowncloud is a single Docker container with a phone-friendly web app. It makes the same full,
 encrypted backups as Finder or iTunes, over Wi-Fi, and keeps previous versions on your disk.
@@ -62,11 +62,11 @@ Open `http://<nas-ip>:8080`, choose a password and add your iPhone.
 2. In Container Manager, create a project from the compose file above.
 3. For USB pairing, plug the iPhone into a USB port on the NAS.
 
-## Adding an iPhone
+## Adding an iPhone or iPad
 
 The iPhone must trust the server once:
 
-- **USB:** plug it into the NAS, open *Add iPhone*, tap *Pair*, then *Trust* on the phone.
+- **USB:** plug it into the NAS, open *Add iPhone or iPad*, tap *Pair*, then *Trust* on the phone.
 - **Pairing file:** on a Mac, tick *Show this iPhone when on Wi-Fi* in Finder, then upload
   `/var/db/lockdown/<UDID>.plist`. On Windows the files are in `C:\ProgramData\Apple\Lockdown\`.
 
