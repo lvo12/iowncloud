@@ -214,6 +214,10 @@ free = "Boş alan"
 version = "Sürüm"
 logout = "Çıkış yap"
 
+diagnostics = "Tanılama"
+debug = "Hata ayıklama günlüğü"
+debug_hint = "Her yedeklemenin günlüğüne ilerleme, pil düzeyi ve bağlantı olaylarını içeren bir zaman çizelgesi, kapsayıcı günlüğüne de daha fazla ayrıntı ekler. Bir sonraki yedeklemeden itibaren geçerlidir."
+
 [settings.restarts]
 one = "{{.Count}} yeniden başlatma"
 other = "{{.Count}} yeniden başlatma"

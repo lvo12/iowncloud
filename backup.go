@@ -43,10 +43,19 @@ type Runner struct {
 	queue chan int64
 	mu    sync.Mutex
 	live  map[string]*Live // by UDID
+	tl    *timeline        // of the running backup, when debug logging is on
 }
 
 func newRunner(app *App) *Runner {
 	return &Runner{app: app, queue: make(chan int64, 64), live: map[string]*Live{}}
+}
+
+// note adds an event to the running backup's timeline; it does nothing without one.
+func (r *Runner) note(format string, args ...any) {
+	r.mu.Lock()
+	t := r.tl
+	r.mu.Unlock()
+	t.add(format, args...)
 }
 
 func (r *Runner) Busy(udid string) bool {
@@ -161,8 +170,31 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 	a.store.StartJob(job.ID, job.Snapshot)
 	r.update(job.UDID, setPhase(PhaseConnecting))
 
-	res := r.exec(ctx, job.UDID)
-	job.Files, job.Log = res.files, res.log
+	var tl *timeline
+	if a.debug.Load() {
+		tl = &timeline{}
+		r.mu.Lock()
+		r.tl = tl
+		r.mu.Unlock()
+		defer func() { r.mu.Lock(); r.tl = nil; r.mu.Unlock() }()
+	}
+	// A backup over Wi-Fi tends to break off when the phone runs on battery; say so in the log.
+	startBat := readBattery(ctx, job.UDID)
+	tl.add("battery %s", startBat)
+	res := r.exec(ctx, job.UDID, tl)
+	endBat := readBattery(ctx, job.UDID)
+	tl.add("battery %s", endBat)
+
+	lines := append([]string{"Battery at start: " + startBat.String()}, res.lines...)
+	lines = append(lines, "Battery at end: "+endBat.String())
+	if s := tl.String(); s != "" {
+		lines = append(lines, "--- timeline (debug logging) ---", s)
+	}
+	if len(res.tail) > 0 {
+		lines = append(lines, "--- last output (raw) ---")
+		lines = append(lines, res.tail...)
+	}
+	job.Files, job.Log = res.files, strings.Join(lines, "\n")
 	switch {
 	case res.ok:
 		job.Status = JobOK
@@ -176,7 +208,11 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 			job.Snapshot = ""
 		}
 	default:
-		job.Status, job.Error = JobFailed, res.err
+		var hb *heartbeatEvent
+		if !res.errAt.IsZero() {
+			hb = a.muxer.heartbeats.near(res.errAt, 30*time.Second)
+		}
+		job.Status, job.Error = JobFailed, explainFailure(res.err, hb, startBat, endBat)
 	}
 	a.store.FinishJob(job)
 }
@@ -186,7 +222,9 @@ type backupResult struct {
 	files     int64
 	errorCode int
 	err       string
-	log       string
+	errAt     time.Time // when idevicebackup2 reported err
+	lines     []string  // readable log lines
+	tail      []string  // last raw output lines, only for a failed backup
 }
 
 var (
@@ -230,16 +268,36 @@ func parseLine(line string, res *backupResult) (phase string, progress int) {
 		g := errCodeRe.FindStringSubmatch(line)
 		res.errorCode, _ = strconv.Atoi(g[1])
 		res.err = strings.TrimSpace(line)
-	case strings.HasPrefix(line, "ERROR:") || strings.Contains(line, "No device found"):
+	case strings.Contains(line, "No device found"):
 		if res.err == "" {
 			res.err = strings.TrimSpace(line)
 		}
 	}
+	// Errors go to stderr and can land in the middle of a progress line on the pty,
+	// e.g. "Status     Receiving filesERROR: Could not receive from mobilebackup2 (-4)".
+	if e := errorPart(line); e != "" && res.err == "" {
+		res.err = e
+	}
 	return phase, progress
 }
 
+// errorPart returns the "ERROR: …" part of a line, or "".
+func errorPart(line string) string {
+	if i := strings.Index(line, "ERROR:"); i >= 0 {
+		return strings.TrimSpace(line[i:])
+	}
+	return ""
+}
+
+// How often the debug timeline samples the file being received and the battery.
+const (
+	fileSampleEvery    = time.Minute
+	batterySampleEvery = 5 * time.Minute
+)
+
 // exec runs idevicebackup2 under a pty (it buffers progress output otherwise).
-func (r *Runner) exec(ctx context.Context, udid string) backupResult {
+// With a timeline it also records phases, progress, file and battery samples and errors.
+func (r *Runner) exec(ctx context.Context, udid string, tl *timeline) backupResult {
 	timeout := r.app.backupTimeout
 	if timeout <= 0 {
 		timeout = defaultBackupTimeout
@@ -249,13 +307,33 @@ func (r *Runner) exec(ctx context.Context, udid string) backupResult {
 	cmd := exec.CommandContext(ctx, "idevicebackup2", "-n", "-u", udid, "backup", r.app.backupDir)
 	f, err := pty.Start(cmd)
 	if err != nil {
-		return backupResult{err: err.Error()}
+		return backupResult{err: err.Error(), errAt: time.Now()}
 	}
 	defer f.Close()
+
+	if tl != nil {
+		done := make(chan struct{})
+		defer close(done)
+		go func() {
+			t := time.NewTicker(batterySampleEvery)
+			defer t.Stop()
+			for {
+				select {
+				case <-done:
+					return
+				case <-t.C:
+					tl.add("battery %s", readBattery(ctx, udid))
+				}
+			}
+		}()
+	}
 
 	var res backupResult
 	var logLines []string
 	var tail []string // last raw lines, progress included
+	var notedPhase, file, bar string
+	notedProgress := -1
+	var sampled time.Time
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 64<<10), 1<<20)
 	sc.Split(scanLinesCR)
@@ -267,7 +345,12 @@ func (r *Runner) exec(ctx context.Context, udid string) backupResult {
 		if tail = append(tail, line); len(tail) > rawTailLines {
 			tail = tail[1:]
 		}
+		hadErr := res.err != ""
 		phase, progress := parseLine(line, &res)
+		if !hadErr && res.err != "" {
+			res.errAt = time.Now()
+			tl.add("idevicebackup2: %s", res.err)
+		}
 		if phase != "" {
 			r.update(udid, func(l *Live) bool {
 				changed := l.Phase != phase || (progress >= 0 && progress != l.Progress)
@@ -277,22 +360,51 @@ func (r *Runner) exec(ctx context.Context, udid string) backupResult {
 				}
 				return changed
 			})
+			if phase != notedPhase {
+				notedPhase = phase
+				tl.add("phase %s", phase)
+			}
+			if progress >= 0 && progress != notedProgress {
+				notedProgress = progress
+				tl.add("%d %%", progress)
+			}
 		}
-		// Keep the log readable: skip per-file and progress-bar noise.
-		if keepLogLine(line) && len(logLines) < 400 {
-			if n := len(logLines); n == 0 || logLines[n-1] != line {
-				logLines = append(logLines, line)
+		if tl != nil {
+			switch {
+			case strings.HasPrefix(line, "Receiving") || strings.HasPrefix(line, "Sending"):
+				file = line
+			case strings.HasPrefix(line, "["):
+				bar = line
+			}
+			if file != "" && time.Since(sampled) >= fileSampleEvery {
+				sampled = time.Now()
+				tl.add("%s %s", file, bar)
+			}
+		}
+		// Keep the log readable: skip per-file and progress-bar noise, but not an error glued to it.
+		keep := line
+		if !keepLogLine(line) {
+			keep = errorPart(line)
+		}
+		if keep != "" && len(logLines) < 400 {
+			if n := len(logLines); n == 0 || logLines[n-1] != keep {
+				logLines = append(logLines, keep)
 			}
 		}
 	}
 	waitErr := cmd.Wait()
+	if waitErr != nil {
+		tl.add("idevicebackup2 exited: %v", waitErr)
+	} else {
+		tl.add("idevicebackup2 exited")
+	}
 	if !res.ok && len(tail) > 0 {
 		log.Printf("backup %s failed (%v, %v); last output:\n%s", udid, waitErr, ctx.Err(), strings.Join(tail, "\n"))
-		logLines = append(logLines, "--- last output (raw) ---")
-		logLines = append(logLines, tail...)
+		res.tail = tail
 	}
-	res.log = strings.Join(logLines, "\n")
+	res.lines = logLines
 	if !res.ok && res.err == "" {
+		res.errAt = time.Now()
 		res.err = "idevicebackup2 failed"
 		if waitErr != nil {
 			res.err = waitErr.Error()

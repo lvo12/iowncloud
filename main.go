@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"time"
 	_ "time/tzdata"
@@ -42,6 +43,7 @@ type App struct {
 	backupTimeout time.Duration
 	updater       *Updater
 	reflink       bool
+	debug         atomic.Bool // debug logging, from the settings page
 	ctx           context.Context
 }
 
@@ -107,6 +109,7 @@ func main() {
 		hash, _ := bcrypt.GenerateFromPassword([]byte(pw), bcrypt.DefaultCost)
 		a.store.SetSetting("password_hash", string(hash))
 	}
+	a.debug.Store(a.store.Setting("debug", "") == "1")
 	a.store.FailStaleJobs()
 	a.reflink = checkReflink(a.backupDir)
 	if !a.reflink {

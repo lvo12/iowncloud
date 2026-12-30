@@ -214,6 +214,10 @@ free = "Free space"
 version = "Version"
 logout = "Log out"
 
+diagnostics = "Diagnostics"
+debug = "Debug logging"
+debug_hint = "Adds a timeline to each backup's log with progress, battery level and connection events, and more detail to the container log. Starts with the next backup."
+
 [settings.restarts]
 one = "{{.Count}} restart"
 other = "{{.Count}} restarts"

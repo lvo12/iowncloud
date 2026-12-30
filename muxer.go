@@ -22,6 +22,8 @@ type Muxer struct {
 	lastErr  string
 	since    time.Time
 	notified time.Time
+
+	heartbeats heartbeatLog
 }
 
 type MuxerStatus struct {
@@ -43,13 +45,14 @@ func (m *Muxer) Run(ctx context.Context, app *App, lockdownDir string) {
 	backoff := 2 * time.Second
 	for ctx.Err() == nil {
 		cmd := exec.CommandContext(ctx, "netmuxd", "--plist-storage", lockdownDir)
-		cmd.Env = append(os.Environ(), "RUST_LOG=warn")
+		// Info level for netmuxd's own messages: that is where heartbeat failures show up.
+		cmd.Env = append(os.Environ(), "RUST_LOG=warn,netmuxd=info")
 		out, _ := cmd.StderrPipe() // stdout only carries a device-list dump on every client request
 		start := time.Now()
 		err := cmd.Start()
 		if err == nil {
 			m.set(true, "")
-			go prefixLog("netmuxd", out)
+			go m.relayLog(app, out)
 			err = cmd.Wait()
 		}
 		if ctx.Err() != nil {
@@ -90,10 +93,29 @@ func (m *Muxer) set(running bool, errMsg string) {
 	}
 }
 
-func prefixLog(prefix string, r io.Reader) {
+// relayLog passes netmuxd's log on. Heartbeat failures are always logged and remembered,
+// so a backup that breaks off can be explained; other info lines only with debug logging.
+func (m *Muxer) relayLog(app *App, r io.Reader) {
 	sc := bufio.NewScanner(r)
 	for sc.Scan() {
-		log.Printf("[%s] %s", prefix, sc.Text())
+		line := sc.Text()
+		level, target, msg := parseNetmuxdLine(line)
+		if reason := heartbeatReason(msg); reason != "" {
+			m.heartbeats.add(heartbeatEvent{At: time.Now(), Reason: reason})
+			log.Printf("[netmuxd] a device dropped off (heartbeat %s): %s", reason, msg)
+			app.runner.note("netmuxd: %s", msg)
+			continue
+		}
+		switch level {
+		case "INFO", "DEBUG", "TRACE":
+			if app.debug.Load() {
+				log.Printf("[netmuxd] %s: %s", target, msg)
+				app.runner.note("netmuxd: %s", msg)
+			}
+		default:
+			log.Printf("[netmuxd] %s", line)
+			app.runner.note("netmuxd: %s", line)
+		}
 	}
 }
 

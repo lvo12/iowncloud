@@ -215,6 +215,10 @@ free = "Espace libre"
 version = "Version"
 logout = "Se déconnecter"
 
+diagnostics = "Diagnostic"
+debug = "Journal de débogage"
+debug_hint = "Ajoute au journal de chaque sauvegarde une chronologie avec la progression, le niveau de batterie et les événements de connexion, et plus de détails au journal du conteneur. S'applique dès la prochaine sauvegarde."
+
 [settings.restarts]
 one = "{{.Count}} redémarrage"
 many = "{{.Count}} redémarrages"

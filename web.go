@@ -670,7 +670,7 @@ func (a *App) settingsPage(w http.ResponseWriter, r *http.Request) {
 	a.page(w, r, "settings", view{
 		"BaseURL": a.baseURL(), "Origin": requestOrigin(r), "NotifyLang": a.store.Setting("language", "en"),
 		"StaleDays": a.settingInt("stale_days", 7), "Muxer": a.muxerStatus(), "USB": usbAvailable(),
-		"Reflink": a.reflink, "Free": freeBytes(a.backupDir), "BackupDir": a.backupDir,
+		"Reflink": a.reflink, "Free": freeBytes(a.backupDir), "BackupDir": a.backupDir, "Debug": a.debug.Load(),
 	})
 }
 
@@ -686,6 +686,12 @@ func (a *App) saveSettings(w http.ResponseWriter, r *http.Request) {
 	if n, err := strconv.Atoi(r.FormValue("stale_days")); err == nil && n >= 1 && n <= 365 {
 		a.store.SetSetting("stale_days", strconv.Itoa(n))
 	}
+	debug, v := r.FormValue("debug") == "1", "0"
+	if debug {
+		v = "1"
+	}
+	a.store.SetSetting("debug", v)
+	a.debug.Store(debug)
 	http.Redirect(w, r, "/settings?ok=saved", http.StatusSeeOther)
 }
 
