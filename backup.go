@@ -194,7 +194,23 @@ var (
 	overallRe  = regexp.MustCompile(`^Backup\s+\[[^\]]*\]\s+(\d+)%`)
 	receivedRe = regexp.MustCompile(`Received (\d+) files from device`)
 	errCodeRe  = regexp.MustCompile(`ErrorCode (\d+): ?(.*)`)
+	progressRe = regexp.MustCompile(`^Backup\s+\[`)
 )
+
+// rawTailLines is how many raw output lines a failed job keeps for diagnosis.
+const rawTailLines = 25
+
+// keepLogLine reports whether a line of idevicebackup2 output belongs in the job log.
+// Per-file lines and the progress bar are noise; result lines such as
+// "Backup Successful." and "Backup Failed." must stay.
+func keepLogLine(line string) bool {
+	for _, p := range []string{"Receiving", "Sending", "[", "Status"} {
+		if strings.HasPrefix(line, p) {
+			return false
+		}
+	}
+	return !progressRe.MatchString(line)
+}
 
 // parseLine interprets one line of idevicebackup2 output; it updates res and returns
 // the phase and overall progress it implies (empty phase / -1 when unchanged).
@@ -235,6 +251,7 @@ func (r *Runner) exec(ctx context.Context, udid string) backupResult {
 
 	var res backupResult
 	var logLines []string
+	var tail []string // last raw lines, progress included
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 64<<10), 1<<20)
 	sc.Split(scanLinesCR)
@@ -242,6 +259,9 @@ func (r *Runner) exec(ctx context.Context, udid string) backupResult {
 		line := strings.TrimSpace(ansiRe.ReplaceAllString(sc.Text(), ""))
 		if line == "" {
 			continue
+		}
+		if tail = append(tail, line); len(tail) > rawTailLines {
+			tail = tail[1:]
 		}
 		phase, progress := parseLine(line, &res)
 		if phase != "" {
@@ -255,14 +275,18 @@ func (r *Runner) exec(ctx context.Context, udid string) backupResult {
 			})
 		}
 		// Keep the log readable: skip per-file and progress-bar noise.
-		if !strings.HasPrefix(line, "Receiving") && !strings.HasPrefix(line, "Sending") && !strings.HasPrefix(line, "[") &&
-			!strings.HasPrefix(line, "Backup ") && !strings.HasPrefix(line, "Status") && len(logLines) < 400 {
+		if keepLogLine(line) && len(logLines) < 400 {
 			if n := len(logLines); n == 0 || logLines[n-1] != line {
 				logLines = append(logLines, line)
 			}
 		}
 	}
 	waitErr := cmd.Wait()
+	if !res.ok && len(tail) > 0 {
+		log.Printf("backup %s failed (%v, %v); last output:\n%s", udid, waitErr, ctx.Err(), strings.Join(tail, "\n"))
+		logLines = append(logLines, "--- last output (raw) ---")
+		logLines = append(logLines, tail...)
+	}
 	res.log = strings.Join(logLines, "\n")
 	if !res.ok && res.err == "" {
 		res.err = "idevicebackup2 failed"
