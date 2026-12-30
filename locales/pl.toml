@@ -315,3 +315,7 @@ one = "wczoraj"
 few = "{{.Count}} dni temu"
 many = "{{.Count}} dni temu"
 other = "{{.Count}} dnia temu"
+
+[update]
+latest = "Aktualna wersja"
+available = "Dostępna wersja {{.Version}}"

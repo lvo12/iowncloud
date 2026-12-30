@@ -154,6 +154,9 @@ func (a *App) render(w http.ResponseWriter, r *http.Request, page, block string,
 	v["L"], v["Lang"], v["Languages"] = l, lang, languages
 	v["Path"], v["Version"], v["AuthOn"] = r.URL.Path, version, !a.authOff
 	v["Flash"] = r.URL.Query().Get("ok")
+	if latest, url, newer, known := a.updater.Status(version); known {
+		v["UpdateLatest"], v["UpdateURL"], v["UpdateNewer"] = latest, url, newer
+	}
 	v["Bare"] = page == "login" || page == "setup" || page == "action"
 	var buf bytes.Buffer
 	if err := p.t.ExecuteTemplate(&buf, block, v); err != nil {

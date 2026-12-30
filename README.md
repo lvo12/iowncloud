@@ -130,6 +130,7 @@ Backups are plain Finder/iTunes backup folders. Copy one from the NAS into
 | `IOWNCLOUD_PASSWORD` | | Sets the admin password on first start |
 | `IOWNCLOUD_AUTH` | `on` | `off` disables the login, only behind an authenticating proxy |
 | `IOWNCLOUD_MUXER` | `on` | `off` doesn't start netmuxd (development) |
+| `IOWNCLOUD_UPDATE_REPO` | `lvo12/iowncloud` | GitHub repository whose latest release is checked once a day to show whether a newer version exists; `off` disables the check |
 | `IOWNCLOUD_BACKUP_TIMEOUT` | `6h` | Maximum duration of one backup (Go duration, e.g. `12h`). The first full backup of a large device over Wi-Fi can take longer than 6 hours |
 | `TZ` | UTC | Time zone for reminder windows |
 

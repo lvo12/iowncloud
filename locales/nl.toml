@@ -305,3 +305,7 @@ other = "{{.Count}} uur geleden"
 [time.days_ago]
 one = "{{.Count}} dag geleden"
 other = "{{.Count}} dagen geleden"
+
+[update]
+latest = "Nieuwste versie"
+available = "{{.Version}} beschikbaar"
