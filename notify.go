@@ -246,7 +246,8 @@ func redactURL(raw string) string {
 		}
 	}
 	u.RawQuery = q.Encode()
-	return u.String()
+	// url.URL escapes the dots; show them as typed.
+	return strings.ReplaceAll(u.String(), url.QueryEscape("•••"), "•••")
 }
 
 // Scheduler: reminders and stale alerts.
