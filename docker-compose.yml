@@ -1,6 +1,6 @@
 services:
   iowncloud:
-    image: ghcr.io/plumthedev/iowncloud:latest
+    image: ghcr.io/lvo12/iowncloud:latest
     container_name: iowncloud
     restart: unless-stopped
     # Required: iPhones announce themselves over mDNS, which doesn't cross Docker's bridge network.

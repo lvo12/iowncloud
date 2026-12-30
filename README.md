@@ -42,7 +42,7 @@ with this `docker-compose.yml` (adjust the backup path):
 ```yaml
 services:
   iowncloud:
-    image: ghcr.io/plumthedev/iowncloud:latest
+    image: ghcr.io/lvo12/iowncloud:latest
     restart: unless-stopped
     network_mode: host          # required: mDNS discovery
     privileged: true            # optional: USB pairing
@@ -56,8 +56,15 @@ services:
 
 Open `http://<nas-ip>:8080`, choose a password and add your iPhone or iPad.
 
-The image above is the upstream one. This fork doesn't publish an image; build it with
-`docker build -t iowncloud .` and use `image: iowncloud`.
+Images are built for amd64 and arm64 and published to
+[GitHub Container Registry](https://github.com/lvo12/iowncloud/pkgs/container/iowncloud):
+
+| Tag | What |
+|---|---|
+| `latest`, `0.4.0`, `0.4` | the newest release, a specific release, the newest patch of a release line |
+| `edge` | the current `master`, not released yet |
+
+To build it yourself: `docker build -t iowncloud .`, then use `image: iowncloud`.
 
 ### Requirements
 
@@ -78,7 +85,7 @@ own address, data folder, backup folder and password. A macvlan network per VLAN
 ```yaml
 services:
   iowncloud-home:
-    image: iowncloud
+    image: ghcr.io/lvo12/iowncloud:latest
     restart: unless-stopped
     networks:
       home: { ipv4_address: 192.168.1.50 }
@@ -86,7 +93,7 @@ services:
       - ./data-home:/data
       - /volume1/iphone-backups/home:/backups
   iowncloud-kids:
-    image: iowncloud
+    image: ghcr.io/lvo12/iowncloud:latest
     restart: unless-stopped
     networks:
       kids: { ipv4_address: 192.168.50.50 }
