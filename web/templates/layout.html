@@ -14,9 +14,9 @@
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/static/icon-180.png">
   <link rel="stylesheet" href="/static/pico.min.css">
-  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/app.css?v={{.Version}}">
   <script src="/static/htmx.min.js" defer></script>
-  <script src="/static/app.js" defer></script>
+  <script src="/static/app.js?v={{.Version}}" defer></script>
   <title>{{block "title" .}}{{end}} · iowncloud</title>
 </head>
 <body{{if .Bare}} class="bare"{{end}}>

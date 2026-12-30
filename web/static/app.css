@@ -132,6 +132,7 @@ h2 { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spac
 .live { border-radius: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .live .phase { margin: 0 0 8px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
 .live progress { margin: 0; }
+.live .phase .pct { margin-left: auto; font-variant-numeric: tabular-nums; }
 .live.phase-passcode { background: color-mix(in srgb, var(--warn) 16%, transparent); animation: pulse 1.6s ease-in-out infinite; }
 .live.phase-passcode .phase { font-size: 1.05rem; }
 @keyframes pulse { 50% { background: color-mix(in srgb, var(--warn) 28%, transparent); } }
