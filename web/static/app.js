@@ -34,6 +34,8 @@
       live.querySelector('[data-phase-text]').textContent = e.text;
       const bar = live.querySelector('[data-progress]');
       if (e.phase === 'transfer') { bar.max = 100; bar.value = e.progress; } else bar.removeAttribute('value');
+      const pct = live.querySelector('[data-progress-text]');
+      if (pct) pct.textContent = e.phase === 'transfer' ? e.progress + '%' : '';
       if (e.phase === 'passcode' && navigator.vibrate) navigator.vibrate(200);
     };
     es.onerror = () => { es.close(); setTimeout(connect, 5000); };

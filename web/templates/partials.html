@@ -24,7 +24,7 @@
 
   {{with $d.Live}}
     <div class="live phase-{{.Phase}}" role="status" aria-live="polite">
-      <p class="phase">{{if eq .Phase "passcode"}}{{template "icon-lock"}}{{end}}<span data-phase-text>{{phase $l .Phase}}</span></p>
+      <p class="phase">{{if eq .Phase "passcode"}}{{template "icon-lock"}}{{end}}<span data-phase-text>{{phase $l .Phase}}</span><span class="pct" data-progress-text>{{if eq .Phase "transfer"}}{{.Progress}}%{{end}}</span></p>
       <progress data-progress {{if eq .Phase "transfer"}}value="{{.Progress}}" max="100"{{end}}></progress>
     </div>
   {{else}}
