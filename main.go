@@ -40,6 +40,7 @@ type App struct {
 	authOff       bool
 	muxerOff      bool
 	backupTimeout time.Duration
+	updater       *Updater
 	reflink       bool
 	ctx           context.Context
 }
@@ -118,6 +119,10 @@ func main() {
 	}
 	go a.watcher.Run(ctx, a)
 	go a.runner.Run(ctx)
+	if repo := env("IOWNCLOUD_UPDATE_REPO", defaultUpdateRepo); repo != "off" {
+		a.updater = newUpdater(repo)
+		go a.updater.Run(ctx)
+	}
 	a.syncTelegram(ctx)
 	go func() {
 		t := time.NewTicker(time.Minute)

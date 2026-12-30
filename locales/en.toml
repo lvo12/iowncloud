@@ -305,3 +305,7 @@ other = "{{.Count}} hours ago"
 [time.days_ago]
 one = "{{.Count}} day ago"
 other = "{{.Count}} days ago"
+
+[update]
+latest = "Up to date"
+available = "{{.Version}} available"

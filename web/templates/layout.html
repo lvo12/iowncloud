@@ -29,6 +29,7 @@
 <main class="container">
   {{template "flash" .}}
   {{block "content" .}}{{end}}
+  {{if not .Bare}}<footer class="appver">iowncloud {{.Version}}{{if .UpdateURL}} · {{if .UpdateNewer}}<a href="{{.UpdateURL}}">{{t .L "update.available" "Version" .UpdateLatest}}</a>{{else}}{{t .L "update.latest"}}{{end}}{{end}}</footer>{{end}}
 </main>
 {{if not .Bare}}<nav class="tabbar">{{template "nav" .}}</nav>{{end}}
 </body>
