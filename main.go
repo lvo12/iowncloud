@@ -26,21 +26,39 @@ var assets embed.FS
 var version = "dev"
 
 type App struct {
-	store       *Store
-	bundle      *i18n.Bundle
-	muxer       *Muxer
-	watcher     *Watcher
-	runner      *Runner
-	broker      *Broker
-	tg          *Telegram
-	pages       map[string]*pageTemplate
-	dataDir     string
-	backupDir   string
-	lockdownDir string
-	authOff     bool
-	muxerOff    bool
-	reflink     bool
-	ctx         context.Context
+	store         *Store
+	bundle        *i18n.Bundle
+	muxer         *Muxer
+	watcher       *Watcher
+	runner        *Runner
+	broker        *Broker
+	tg            *Telegram
+	pages         map[string]*pageTemplate
+	dataDir       string
+	backupDir     string
+	lockdownDir   string
+	authOff       bool
+	muxerOff      bool
+	backupTimeout time.Duration
+	reflink       bool
+	ctx           context.Context
+}
+
+// defaultBackupTimeout caps one idevicebackup2 run unless IOWNCLOUD_BACKUP_TIMEOUT says otherwise.
+const defaultBackupTimeout = 6 * time.Hour
+
+// durationEnv reads a Go duration such as "12h" or "90m"; unset or invalid values give def.
+func durationEnv(key string, def time.Duration) time.Duration {
+	v := os.Getenv(key)
+	if v == "" {
+		return def
+	}
+	d, err := time.ParseDuration(v)
+	if err != nil || d <= 0 {
+		log.Printf("WARNING: ignoring %s=%q, using %s", key, v, def)
+		return def
+	}
+	return d
 }
 
 func env(key, def string) string {
@@ -55,15 +73,16 @@ func main() {
 	defer stop()
 
 	a := &App{
-		dataDir:   env("IOWNCLOUD_DATA", "/data"),
-		backupDir: env("IOWNCLOUD_BACKUPS", "/backups"),
-		authOff:   env("IOWNCLOUD_AUTH", "on") == "off",
-		muxerOff:  env("IOWNCLOUD_MUXER", "on") == "off",
-		muxer:     &Muxer{},
-		watcher:   &Watcher{},
-		broker:    newBroker(),
-		tg:        newTelegram(),
-		ctx:       ctx,
+		dataDir:       env("IOWNCLOUD_DATA", "/data"),
+		backupDir:     env("IOWNCLOUD_BACKUPS", "/backups"),
+		authOff:       env("IOWNCLOUD_AUTH", "on") == "off",
+		muxerOff:      env("IOWNCLOUD_MUXER", "on") == "off",
+		backupTimeout: durationEnv("IOWNCLOUD_BACKUP_TIMEOUT", defaultBackupTimeout),
+		muxer:         &Muxer{},
+		watcher:       &Watcher{},
+		broker:        newBroker(),
+		tg:            newTelegram(),
+		ctx:           ctx,
 	}
 	a.lockdownDir = filepath.Join(a.dataDir, "lockdown")
 	for _, d := range []string{a.dataDir, a.lockdownDir, a.backupDir} {

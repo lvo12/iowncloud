@@ -240,7 +240,11 @@ func parseLine(line string, res *backupResult) (phase string, progress int) {
 
 // exec runs idevicebackup2 under a pty (it buffers progress output otherwise).
 func (r *Runner) exec(ctx context.Context, udid string) backupResult {
-	ctx, cancel := context.WithTimeout(ctx, 6*time.Hour)
+	timeout := r.app.backupTimeout
+	if timeout <= 0 {
+		timeout = defaultBackupTimeout
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "idevicebackup2", "-n", "-u", udid, "backup", r.app.backupDir)
 	f, err := pty.Start(cmd)
