@@ -1,6 +1,17 @@
-# iOwnCloud
+<p align="center"><img src="web/static/icon-512.png" width="96" height="96" alt=""></p>
 
-Back up your iPhone or iPad to your own NAS instead of iCloud.
+<h1 align="center">iOwnCloud</h1>
+
+<p align="center">Back up your iPhone or iPad to your own NAS instead of iCloud.</p>
+
+<p align="center">
+  <a href="https://github.com/lvo12/iowncloud/actions/workflows/ci.yml"><img src="https://github.com/lvo12/iowncloud/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <a href="https://github.com/lvo12/iowncloud/releases/latest"><img src="https://img.shields.io/github/v/release/lvo12/iowncloud" alt="Latest release"></a>
+  <a href="https://github.com/lvo12/iowncloud/pkgs/container/iowncloud"><img src="https://img.shields.io/badge/image-ghcr.io%2Flvo12%2Fiowncloud-blue" alt="Container image"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lvo12/iowncloud" alt="License: AGPL-3.0"></a>
+</p>
+
+<p align="center"><img src="docs/images/hero.png" width="860" alt="iowncloud on a phone: the device list with a backup at 62 %, a device page, and the passcode prompt in dark mode"></p>
 
 > **This is a fork of [plumthedev/iowncloud](https://github.com/plumthedev/iowncloud) by Kacper
 > Pruszyński.** He designed and built iowncloud: the backup runner around libimobiledevice and
@@ -18,6 +29,11 @@ When a backup is due it sends you a reminder (ntfy, Telegram, or any of ~30 serv
 > encrypted backup to a computer must be confirmed with the passcode on the phone. Apple doesn't
 > let anyone skip that (iCloud excepted). iowncloud makes that one tap as painless as possible.
 
+<p align="center"><img src="docs/images/backup-flow.gif" width="420" alt="A device card going from Back up now, via connecting and the passcode prompt, through the progress percentage to Last backup just now"></p>
+
+<p align="center"><sub>One backup from start to finish: connecting, the passcode prompt on the phone, progress, done.
+Screenshots use made-up demo devices.</sub></p>
+
 ## Features
 
 - Full encrypted backups over Wi-Fi in Finder/iTunes format, restorable with Apple's tools
@@ -30,6 +46,10 @@ When a backup is due it sends you a reminder (ntfy, Telegram, or any of ~30 serv
 - Live progress in the web app; installable on the home screen
 - 13 languages, see [Languages](#languages)
 - No cloud, no account, no telemetry
+
+| Activity | Alerts | After tapping the button | Dark mode |
+|---|---|---|---|
+| <img src="docs/images/activity-light.png" width="200" alt="Activity: recent backups of all devices"> | <img src="docs/images/notifications-light.png" width="200" alt="Alerts: an ntfy and a Telegram channel"> | <img src="docs/images/action-light.png" width="200" alt="Enter your passcode, after tapping Back up now in a notification"> | <img src="docs/images/devices-dark.png" width="200" alt="The device list in dark mode"> |
 
 ## Quick start
 
