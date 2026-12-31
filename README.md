@@ -71,7 +71,7 @@ services:
       - ./data:/data
       - /volume1/iphone-backups:/backups
     environment:
-      TZ: Europe/Warsaw
+      TZ: Europe/Amsterdam
 ```
 
 Open `http://<nas-ip>:8080`, choose a password and add your iPhone or iPad.
