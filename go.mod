@@ -1,4 +1,4 @@
-module github.com/plumthedev/iowncloud
+module github.com/lvo12/iowncloud
 
 go 1.27
 
