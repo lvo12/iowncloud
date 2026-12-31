@@ -84,6 +84,13 @@ Images are built for amd64 and arm64 and published to
 | `latest`, `0.4.0`, `0.4` | the newest release, a specific release, the newest patch of a release line |
 | `edge` | the current `master`, not released yet |
 
+Every image has an SBOM and a signed build provenance attestation. To check that an image was built
+by this repository's CI:
+
+```bash
+gh attestation verify oci://ghcr.io/lvo12/iowncloud:latest --owner lvo12
+```
+
 To build it yourself: `docker build -t iowncloud .`, then use `image: iowncloud`.
 
 ### Requirements
