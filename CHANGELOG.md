@@ -3,6 +3,24 @@
 Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 ([plumthedev/iowncloud](https://github.com/plumthedev/iowncloud)).
 
+## v0.5.0 (2026-12-31)
+
+- Security: `golang.org/x/net` v0.65.0 fixes
+  [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051) (excessive CPU use in IDNA processing),
+  which sending a notification could reach. `golang.org/x/crypto` v0.62.0 and `golang.org/x/text`
+  v0.45.0 are updated too.
+- Docker health check: `iowncloud healthcheck` calls `/healthz`, so `docker ps`, Synology Container
+  Manager and Portainer show whether iowncloud is healthy.
+- Every image has an SBOM and a signed build provenance attestation. Check an image with
+  `gh attestation verify oci://ghcr.io/lvo12/iowncloud:0.5.0 --owner lvo12`.
+- CI checks formatting, runs the tests with the race detector, runs staticcheck and govulncheck,
+  and scans the published image with Trivy. Actions are pinned to commit SHAs.
+- End-to-end tests run a whole backup against stand-in tools: a device that shows up late, a
+  charger-only device, a lost connection and a passcode that isn't entered.
+- Releases are made by CI from a pushed tag, with the changelog section as the notes.
+- A code of conduct, a pull request template, and questions in GitHub Discussions.
+- The Go module path is `github.com/lvo12/iowncloud`.
+
 ## v0.4.0 (2026-12-31)
 
 - A backup waits up to 3 minutes for its device instead of failing at once with "No device found".
