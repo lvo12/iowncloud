@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # renovate: datasource=git-refs depName=libplist packageName=https://github.com/libimobiledevice/libplist currentValue=master
 ARG LIBPLIST_REF=fe3dc34dc3484006e12b403f7ceb06f0ad40b6f4
 # renovate: datasource=git-refs depName=libimobiledevice-glue packageName=https://github.com/libimobiledevice/libimobiledevice-glue currentValue=master
-ARG LIBIMOBILEDEVICE_GLUE_REF=10ddafa16458a012bcbd3e83a6ab36a032dc84d8
+ARG LIBIMOBILEDEVICE_GLUE_REF=7d99a4d752caa6e3554d8337b010ca959256dce1
 # renovate: datasource=git-refs depName=libusbmuxd packageName=https://github.com/libimobiledevice/libusbmuxd currentValue=master
 ARG LIBUSBMUXD_REF=93eb168bf6b07472d17781328c21df0c60300524
 # renovate: datasource=git-refs depName=libtatsu packageName=https://github.com/libimobiledevice/libtatsu currentValue=master
