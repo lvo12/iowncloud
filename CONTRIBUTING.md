@@ -39,6 +39,8 @@ Adding a language is described in the README under [Languages](README.md#languag
 - Every text the user sees goes through `locales/`. Add a new key to every locale file (`TestLocaleKeys` checks this). If you can't translate it, copy the English text; native speakers can fix it later.
 - Keep a pull request to one topic. Describe what changed, why, and how you tested it.
 - Write commit messages in English, as `fix: …`, `feat: …`, `docs: …` or `ci: …`.
+- Dependencies are kept up to date by [Renovate](https://docs.renovatebot.com): one pull request a week, security
+  fixes right away. The Dependency Dashboard issue lists what is pending.
 
 ## Releases
 
