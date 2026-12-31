@@ -3,6 +3,26 @@
 Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 ([plumthedev/iowncloud](https://github.com/plumthedev/iowncloud)).
 
+## v0.4.0 (2026-12-31)
+
+- A backup waits up to 3 minutes for its device instead of failing at once with "No device found".
+  Over Wi-Fi an iPhone or iPad on battery dozes off; the card asks to unlock it or put it on a
+  charger.
+- New per-device option "Only on a charger": the backup waits until the device is on a charger.
+  A phone held at a charge limit (for example 80 %) counts as on the charger.
+- A broken-off backup explains itself, for example "Connection to the device was lost: it went to
+  sleep. It was on battery (45 %); keep it on a charger during a backup." An error printed in the
+  middle of a progress line is no longer missed.
+- The battery level and charger state are logged at the start and end of every backup.
+- Debug logging (Settings → Diagnostics, off by default) adds a timeline to each backup's log and
+  shows netmuxd's messages in the container log.
+- Masked channel secrets in the notification settings show as dots instead of `%E2%80%A2`.
+- Ready-made images for amd64 and arm64: `ghcr.io/lvo12/iowncloud` with the tags `latest`,
+  `0.4.0`, `0.4` and `edge`.
+- README: screenshots, a demo GIF, badges, and a Home Assistant example that starts a backup when
+  the phone goes on the charger. New CONTRIBUTING.md, SECURITY.md and issue forms.
+- Database migration 002 (the charger option) runs by itself at start.
+
 ## v0.3.0 (2026-12-30)
 
 - Ten more languages: German, Spanish, French, Italian, Portuguese (Brazil), Turkish, Russian,
