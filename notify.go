@@ -102,7 +102,7 @@ func (a *App) sendShoutrrr(channelURL string, m message) error {
 			body += "\n\n" + m.Button + ": " + m.Link
 		}
 	}
-	sender, err := router.New(nil, channelURL)
+	sender, err := router.NewWithOptions(nil, types.SenderOptions{}, channelURL)
 	if err != nil {
 		return err
 	}
@@ -217,7 +217,9 @@ func buildServiceURL(scheme string, values map[string]string) (string, error) {
 var errRequired = errors.New("required")
 
 // notifySender validates a shoutrrr URL.
-func notifySender(u string) (*router.ServiceRouter, error) { return router.New(nil, u) }
+func notifySender(u string) (*router.ServiceRouter, error) {
+	return router.NewWithOptions(nil, types.SenderOptions{}, u)
+}
 
 func splitCamel(s string) string {
 	var b strings.Builder
