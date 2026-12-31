@@ -38,16 +38,19 @@
   ],
   "packageRules": [
     {
-      "description": "One pull request a week for everything that isn't a major update",
+      "description": "One pull request a week for everything that isn't a major update, merged automatically once all checks pass",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "groupName": "non-major dependencies",
-      "groupSlug": "non-major"
+      "groupSlug": "non-major",
+      "automerge": true,
+      "platformAutomerge": false
     },
     {
       "description": "netmuxd: the two release checksums in the Dockerfile are updated by hand, so only on request from the Dependency Dashboard",
       "matchDepNames": ["jkcoxson/netmuxd"],
       "groupName": null,
       "dependencyDashboardApproval": true,
+      "automerge": false,
       "prBodyNotes": [
         "Before merging, set `NETMUXD_SHA256_amd64` and `NETMUXD_SHA256_arm64` in the Dockerfile to the sha256 of the new release tarballs."
       ]

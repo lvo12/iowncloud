@@ -40,7 +40,9 @@ Adding a language is described in the README under [Languages](README.md#languag
 - Keep a pull request to one topic. Describe what changed, why, and how you tested it.
 - Write commit messages in English, as `fix: …`, `feat: …`, `docs: …` or `ci: …`.
 - Dependencies are kept up to date by [Renovate](https://docs.renovatebot.com): one pull request a week, security
-  fixes right away. The Dependency Dashboard issue lists what is pending.
+  fixes right away. The Dependency Dashboard issue lists what is pending. The weekly pull request for minor and
+  patch updates is merged automatically once all checks pass; major updates and netmuxd wait for a review.
+  `TestShoutrrrGenericJSON` guards the webhook format that Home Assistant automations rely on.
 
 ## Releases
 
