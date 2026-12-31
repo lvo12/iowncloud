@@ -234,9 +234,14 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 	a.store.FinishJob(job)
 }
 
-// readyWait is how long a backup waits for its device to appear (and, for a charger-only
-// device, to be put on a charger) before it fails.
-const readyWait = 3 * time.Minute
+// How long a backup waits for its device to appear (and, for a charger-only device, to be
+// put on a charger) before it fails, how often it looks, and how often it rereads the
+// battery of a charger-only device. Variables, so the end-to-end tests can shorten them.
+var (
+	readyWait      = 3 * time.Minute
+	readyPoll      = 2 * time.Second
+	batteryRecheck = 10 * time.Second
+)
 
 // waitUntilReady waits until the device is on the muxer and, if it backs up only on a
 // charger, is on one. It returns the device's battery and, when the wait ran out, why.
@@ -247,7 +252,7 @@ func (r *Runner) waitUntilReady(ctx context.Context, udid string, chargerOnly bo
 	noted := ""
 	for {
 		present := r.app.watcher.Presence(udid).Online()
-		if present && (batAt.IsZero() || chargerOnly && time.Since(batAt) >= 10*time.Second) {
+		if present && (batAt.IsZero() || chargerOnly && time.Since(batAt) >= batteryRecheck) {
 			bat, batAt = readBattery(ctx, udid), time.Now()
 		}
 		phase := readiness(present, chargerOnly, bat)
@@ -272,7 +277,7 @@ func (r *Runner) waitUntilReady(ctx context.Context, udid string, chargerOnly bo
 		select {
 		case <-ctx.Done():
 			return bat, "interrupted by restart"
-		case <-time.After(2 * time.Second):
+		case <-time.After(readyPoll):
 		}
 	}
 }

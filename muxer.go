@@ -174,11 +174,14 @@ func (w *Watcher) UnpairedUSB(lockdownDir string) []string {
 	return out
 }
 
+// watchInterval is how often the watcher asks the muxer which devices are there; a variable for tests.
+var watchInterval = 5 * time.Second
+
 func (w *Watcher) Run(ctx context.Context, app *App) {
 	w.present = map[string]Presence{}
 	w.refreshing = map[string]bool{}
 	w.attempted = map[string]time.Time{}
-	tick := time.NewTicker(5 * time.Second)
+	tick := time.NewTicker(watchInterval)
 	defer tick.Stop()
 	for {
 		w.poll(ctx, app)
