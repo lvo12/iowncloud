@@ -300,7 +300,7 @@ Backups are plain Finder/iTunes backup folders. Copy one from the NAS into
 
 | Variable | Default | |
 |---|---|---|
-| `IOWNCLOUD_LISTEN` | `:8080` | HTTP address |
+| `IOWNCLOUD_LISTEN` | `:8080` | HTTP address. The image's health check (`iowncloud healthcheck`) calls `/healthz` on this port |
 | `IOWNCLOUD_DATA` | `/data` | Database and pairing records (**sensitive**: a pairing record grants full access to the phone) |
 | `IOWNCLOUD_BACKUPS` | `/backups` | Backup folder |
 | `IOWNCLOUD_PASSWORD` | | Sets the admin password on first start |

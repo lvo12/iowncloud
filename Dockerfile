@@ -68,5 +68,6 @@ RUN ldconfig
 ENV IOWNCLOUD_DATA=/data IOWNCLOUD_BACKUPS=/backups IOWNCLOUD_LISTEN=:8080
 VOLUME ["/data", "/backups"]
 EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 CMD ["iowncloud", "healthcheck"]
 ENTRYPOINT ["tini", "--"]
 CMD ["iowncloud"]
