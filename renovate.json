@@ -46,8 +46,9 @@
       "platformAutomerge": false
     },
     {
-      "description": "netmuxd: the two release checksums in the Dockerfile are updated by hand, so only on request from the Dependency Dashboard",
+      "description": "netmuxd: the two release checksums in the Dockerfile are updated by hand, so only on request from the Dependency Dashboard. v0.4.4 dies at start on x86-64 CPUs without AVX, see the Dockerfile",
       "matchDepNames": ["jkcoxson/netmuxd"],
+      "allowedVersions": "!/^v0\\.4\\.4$/",
       "groupName": null,
       "dependencyDashboardApproval": true,
       "automerge": false,
