@@ -2,6 +2,9 @@
 
 Thanks for helping. Issues and pull requests are welcome, from a typo in a translation to a new feature.
 
+Have a question? Ask it in [Discussions](https://github.com/lvo12/iowncloud/discussions/categories/q-a).
+Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Reporting a problem
 
 Open an issue with the **Bug report** form. It asks for what helps most:

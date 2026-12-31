@@ -353,7 +353,9 @@ Requires Go 1.27. Device features need the libimobiledevice tools on `PATH`; the
 ## Contributing
 
 Bug reports, translation fixes and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Questions go to [Discussions](https://github.com/lvo12/iowncloud/discussions/categories/q-a).
 Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
