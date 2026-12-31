@@ -47,6 +47,15 @@ RUN set -e; \
     curl -fsSL -o /n.tgz "https://github.com/jkcoxson/netmuxd/releases/download/${NETMUXD_VERSION}/netmuxd-${a}-unknown-linux-gnu.tar.gz"; \
     echo "$s  /n.tgz" | sha256sum -c -; \
     tar xzf /n.tgz -C /usr/local/bin netmuxd
+# Many NAS units have an x86-64 CPU without AVX, such as the Intel Celeron J4125. The x86_64 build of
+# netmuxd v0.4.4 dies at start on those (SIGILL in aws-lc's CPU detection), so refuse a netmuxd that
+# doesn't start on an emulated CPU without AVX.
+RUN set -e; \
+    if [ "$TARGETARCH" = amd64 ]; then \
+      apt-get update; apt-get install -y --no-install-recommends qemu-user; rm -rf /var/lib/apt/lists/*; \
+      qemu-x86_64 -cpu Nehalem /usr/local/bin/netmuxd --help >/dev/null 2>&1 \
+        || { echo "netmuxd $NETMUXD_VERSION does not start on an x86-64 CPU without AVX" >&2; exit 1; }; \
+    fi
 
 # Go cross-compiles natively; no emulation needed for this stage.
 FROM --platform=$BUILDPLATFORM golang:1.27-trixie AS app
