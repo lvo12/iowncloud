@@ -11,7 +11,7 @@ import (
 )
 
 // TestShoutrrrGenericJSON pins the webhook format that Home Assistant automations rely on
-// (see "Home Assistant" in the README): a generic+http channel with template=json posts a
+// (see docs/home-assistant.md): a generic+http channel with template=json posts a
 // JSON object whose "title" is the notification title and whose "message" ends with the
 // one-time start link. A shoutrrr update that changes this fails here, not in a home.
 func TestShoutrrrGenericJSON(t *testing.T) {
@@ -57,7 +57,7 @@ func TestShoutrrrGenericJSON(t *testing.T) {
 	if !strings.HasPrefix(msg, m.Body) || !strings.HasSuffix(msg, "Back up now: "+link) {
 		t.Errorf("message %q, want the body followed by %q", msg, "Back up now: "+link)
 	}
-	// The README's automation extracts the token with this expression.
+	// The automation in docs/home-assistant.md extracts the token with this expression.
 	if f := regexp.MustCompile(`/go/([A-Za-z0-9_-]{32})`).FindStringSubmatch(msg); f == nil || f[1] != token {
 		t.Errorf("token not found in message %q", msg)
 	}

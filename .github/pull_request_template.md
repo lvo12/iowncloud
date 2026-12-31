@@ -12,5 +12,5 @@
 
 - [ ] `gofmt -l .` prints nothing, and `go vet ./...` and `go test ./...` pass
 - [ ] New or changed texts are in `locales/en.toml` and in every other locale file
-- [ ] The README is updated if behaviour or configuration changes
+- [ ] The README or `docs/` is updated if behaviour or configuration changes
 - [ ] A line for `CHANGELOG.md` if users will notice the change
