@@ -14,7 +14,7 @@ ARG LIBUSBMUXD_REF=93eb168bf6b07472d17781328c21df0c60300524
 # renovate: datasource=git-refs depName=libtatsu packageName=https://github.com/libimobiledevice/libtatsu currentValue=master
 ARG LIBTATSU_REF=e7d6ad13ef928aa609d0ccdfc586f7d6e8e049bf
 # renovate: datasource=git-refs depName=libimobiledevice packageName=https://github.com/libimobiledevice/libimobiledevice currentValue=master
-ARG LIBIMOBILEDEVICE_REF=fa0f79190142bc309307967c058f89c1b36eb6b8
+ARG LIBIMOBILEDEVICE_REF=d575e482df84eab43d84cbd8670e63892992bd20
 
 # Full clones: autogen's git-version-gen needs tags.
 RUN set -e; build() { \
