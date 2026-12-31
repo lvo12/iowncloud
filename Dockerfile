@@ -35,7 +35,8 @@ RUN cc -O2 -o /usr/local/bin/idevicewifi /src/idevicewifi.c \
 
 FROM debian:trixie-slim AS netmuxd
 ARG TARGETARCH
-# Bump version and both checksums together (sha256 of the release tarballs).
+# Bump version and both checksums together (sha256 of the release tarballs). Renovate only offers
+# this update from the Dependency Dashboard, because it can't compute the checksums.
 ARG NETMUXD_VERSION=v0.4.3
 ARG NETMUXD_SHA256_amd64=85b6598284fc639f2a282584461d05e2090b79bdf3ec949d2a5e5d3dc655dde4
 ARG NETMUXD_SHA256_arm64=a89d587b094184b41431bc343da6dfa890391ccc7d4b3d6bce02b524f3191ae6
