@@ -26,7 +26,11 @@ Each language is one file in [`locales/`](locales). To fix a text:
 
 You don't need Go: CI checks that every key, plural form and placeholder is still there. Keep placeholders such as `{{.Device}}` exactly as they are.
 
-Adding a language is described in the README under [Languages](README.md#languages). Most translations were made with Claude and still need a check by native speakers, so corrections are very welcome.
+To add a language, copy `locales/en.toml` to `locales/<code>.toml`, translate the values, and add
+the code to `languages` in `i18n.go`. `go test` checks that every key, plural form and
+placeholder is there.
+
+Most translations were made with Claude and still need a check by native speakers, so corrections are very welcome.
 
 ## Code
 
