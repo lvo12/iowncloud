@@ -25,6 +25,10 @@ wifi = "Wi-Fi"
 offline = "Offline"
 encrypted = "Encrypted"
 not_encrypted = "Not encrypted"
+battery = "{{.Level}} %"
+battery_charging = "{{.Level}} %, charging"
+battery_charger = "{{.Level}} %, on the charger"
+battery_last = "{{.Level}} % ({{.Ago}})"
 
 [phase]
 queued = "Waiting to start…"
@@ -55,6 +59,9 @@ remove_hint = "Backups already on disk are kept. You can pair the device again l
 [devices]
 add = "Add"
 muxer_down = "The device service (netmuxd) is not running. iPhones and iPads can't be reached right now."
+rescan = "Search again"
+rescan_now = "Looking for devices again. A device that is awake shows up within a few seconds; unlock a sleeping one to wake it."
+rescan_later = "A backup is running. Looking again would break it off, so iowncloud does it as soon as the backup is done."
 usb_detected = "iPhone or iPad connected over USB"
 usb_detected_hint = "Tap to pair it with this server."
 empty_title = "No devices yet"

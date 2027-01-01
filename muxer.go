@@ -23,6 +23,11 @@ type Muxer struct {
 	since    time.Time
 	notified time.Time
 
+	stop       context.CancelFunc // ends the running netmuxd; nil while none runs
+	rescanning bool               // the running netmuxd is being restarted on purpose
+	lastRescan time.Time
+	rescanDue  bool // an automatic search is planned
+
 	heartbeats heartbeatLog
 }
 
@@ -44,19 +49,32 @@ func (m *Muxer) Status() MuxerStatus {
 func (m *Muxer) Run(ctx context.Context, app *App, lockdownDir string) {
 	backoff := 2 * time.Second
 	for ctx.Err() == nil {
-		cmd := exec.CommandContext(ctx, "netmuxd", "--plist-storage", lockdownDir)
+		pctx, stop := context.WithCancel(ctx)
+		cmd := exec.CommandContext(pctx, "netmuxd", "--plist-storage", lockdownDir)
 		// Info level for netmuxd's own messages: that is where heartbeat failures show up.
 		cmd.Env = append(os.Environ(), "RUST_LOG=warn,netmuxd=info")
 		out, _ := cmd.StderrPipe() // stdout only carries a device-list dump on every client request
 		start := time.Now()
 		err := cmd.Start()
 		if err == nil {
+			m.mu.Lock()
+			m.stop = stop
+			m.mu.Unlock()
 			m.set(true, "")
 			go m.relayLog(app, out)
 			err = cmd.Wait()
 		}
+		m.mu.Lock()
+		m.stop = nil
+		onPurpose := m.rescanning
+		m.rescanning = false
+		m.mu.Unlock()
+		stop()
 		if ctx.Err() != nil {
 			return
+		}
+		if onPurpose {
+			continue // restarted to look for devices again: not a crash, start at once
 		}
 		msg := "exited"
 		if err != nil {
@@ -83,6 +101,51 @@ func (m *Muxer) Run(ctx context.Context, app *App, lockdownDir string) {
 	}
 }
 
+// Rescan restarts netmuxd so it looks for devices again. Once a device has dropped off
+// without going to sleep (a Wi-Fi hiccup, an access point restarting) or was locked when
+// netmuxd tried to connect, netmuxd doesn't look for it again: it waits for the device to
+// announce itself, which a device that stays awake doesn't do. So an awake, unlocked iPad
+// can stay offline for an hour. A restart closes every connection to every device, so only
+// the Runner calls this, never while a backup is connected. It reports whether netmuxd was
+// restarted.
+func (m *Muxer) Rescan(reason string) bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.stop == nil || m.rescanning {
+		return false
+	}
+	m.rescanning = true
+	m.lastRescan = time.Now()
+	m.stop()
+	log.Printf("netmuxd: looking for devices again (%s)", reason)
+	return true
+}
+
+// How long after a device dropped off netmuxd looks again by itself, and how often at most.
+// Variables, so the tests can shorten them.
+var (
+	rescanDelay = time.Minute
+	rescanEvery = 10 * time.Minute
+)
+
+// planRescan has netmuxd look for devices again a little later, so a device that dropped
+// off shows up again once it's back. The Runner holds it back while a backup is connected.
+func (m *Muxer) planRescan(app *App, reason string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.rescanDue {
+		return
+	}
+	m.rescanDue = true
+	wait := max(rescanDelay, time.Until(m.lastRescan.Add(rescanEvery)))
+	time.AfterFunc(wait, func() {
+		m.mu.Lock()
+		m.rescanDue = false
+		m.mu.Unlock()
+		app.runner.RequestRescan(reason)
+	})
+}
+
 func (m *Muxer) set(running bool, errMsg string) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -104,7 +167,14 @@ func (m *Muxer) relayLog(app *App, r io.Reader) {
 			m.heartbeats.add(heartbeatEvent{At: time.Now(), Reason: reason})
 			log.Printf("[netmuxd] a device dropped off (heartbeat %s): %s", reason, msg)
 			app.runner.note("netmuxd: %s", msg)
+			if reason != HeartbeatSleep { // a device that went to sleep announces itself when it wakes
+				m.planRescan(app, "a device dropped off: heartbeat "+reason)
+			}
 			continue
+		}
+		if strings.HasPrefix(msg, heartbeatStartFailed) {
+			// "PasswordProtected": the device was locked. Unlocked, it doesn't announce itself again.
+			m.planRescan(app, "a device couldn't be connected: "+msg)
 		}
 		switch level {
 		case "INFO", "DEBUG", "TRACE":
@@ -127,12 +197,65 @@ type Presence struct {
 
 func (p Presence) Online() bool { return p.USB || p.Net }
 
-// Watcher polls the muxer for connected devices and keeps device info fresh.
+// Watcher polls the muxer for connected devices and keeps device info and battery fresh.
 type Watcher struct {
 	mu         sync.Mutex
 	present    map[string]Presence
 	refreshing map[string]bool
 	attempted  map[string]time.Time // last info refresh attempt; only touched by the poll loop
+	battery    map[string]batteryReading
+	reading    map[string]bool      // battery being read
+	batTried   map[string]time.Time // last battery read attempt; only touched by the poll loop
+}
+
+// batteryReading is the last battery state a device reported, and when.
+type batteryReading struct {
+	Battery
+	At time.Time
+}
+
+// batteryEvery is how often the watcher reads the battery of a device that is online and
+// has no backup queued or running (the backup reads it itself); a variable for the tests.
+var batteryEvery = 3 * time.Minute
+
+// Battery returns the last battery state the device reported, and when; zero if never.
+func (w *Watcher) Battery(udid string) (Battery, time.Time) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	r := w.battery[udid]
+	return r.Battery, r.At
+}
+
+// setBattery remembers a battery reading and reports whether it differs from the last one.
+func (w *Watcher) setBattery(udid string, b Battery) bool {
+	if !b.Known {
+		return false
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.battery == nil {
+		w.battery = map[string]batteryReading{}
+	}
+	old := w.battery[udid]
+	w.battery[udid] = batteryReading{b, time.Now()}
+	return old.Battery != b
+}
+
+// readBatteryOf reads the battery in the background and redraws the cards when it changed.
+func (w *Watcher) readBatteryOf(app *App, udid string) {
+	w.mu.Lock()
+	if w.reading[udid] {
+		w.mu.Unlock()
+		return
+	}
+	w.reading[udid] = true
+	w.mu.Unlock()
+	go func() {
+		defer func() { w.mu.Lock(); delete(w.reading, udid); w.mu.Unlock() }()
+		if w.setBattery(udid, readBattery(app.ctx, udid)) {
+			app.broker.Publish(LiveEvent{Kind: "presence"})
+		}
+	}()
 }
 
 var idLine = regexp.MustCompile(`^([0-9A-Fa-f-]{20,})\s+\((USB|Network)\)`)
@@ -181,6 +304,8 @@ func (w *Watcher) Run(ctx context.Context, app *App) {
 	w.present = map[string]Presence{}
 	w.refreshing = map[string]bool{}
 	w.attempted = map[string]time.Time{}
+	w.reading = map[string]bool{}
+	w.batTried = map[string]time.Time{}
 	tick := time.NewTicker(watchInterval)
 	defer tick.Stop()
 	for {
@@ -226,6 +351,10 @@ func (w *Watcher) poll(ctx context.Context, app *App) {
 		if time.Since(time.Unix(d.InfoAt, 0)) > time.Hour && time.Since(w.attempted[udid]) > 10*time.Minute && !app.runner.Busy(udid) {
 			w.attempted[udid] = time.Now()
 			w.refreshInfo(app, udid)
+		}
+		if time.Since(w.batTried[udid]) >= batteryEvery && !app.runner.Busy(udid) {
+			w.batTried[udid] = time.Now()
+			w.readBatteryOf(app, udid)
 		}
 	}
 }

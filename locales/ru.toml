@@ -25,6 +25,10 @@ wifi = "Wi-Fi"
 offline = "Не в сети"
 encrypted = "С шифрованием"
 not_encrypted = "Без шифрования"
+battery = "{{.Level}} %"
+battery_charging = "{{.Level}} %, заряжается"
+battery_charger = "{{.Level}} %, на зарядке"
+battery_last = "{{.Level}} % ({{.Ago}})"
 
 [phase]
 queued = "Ожидание запуска…"
@@ -55,6 +59,9 @@ remove_hint = "Резервные копии, которые уже есть н�
 [devices]
 add = "Добавить"
 muxer_down = "Служба устройств (netmuxd) не работает. Сейчас iPhone и iPad недоступны."
+rescan = "Искать снова"
+rescan_now = "iowncloud снова ищет устройства. Активное устройство появится через несколько секунд; разблокируйте спящее устройство, чтобы разбудить его."
+rescan_later = "Идёт резервное копирование. Повторный поиск прервал бы его, поэтому iowncloud выполнит поиск сразу после завершения копирования."
 usb_detected = "iPhone или iPad подключен по USB"
 usb_detected_hint = "Коснитесь, чтобы создать пару с этим сервером."
 empty_title = "Устройств пока нет"

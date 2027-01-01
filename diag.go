@@ -74,6 +74,10 @@ const (
 	HeartbeatError   = "error"   // the heartbeat connection itself failed
 )
 
+// netmuxd couldn't connect to a device it found, for example "PasswordProtected" when it
+// was locked; netmuxd then leaves it out of the device list.
+const heartbeatStartFailed = "Failed to start heartbeat service"
+
 func heartbeatReason(msg string) string {
 	g := heartbeatRe.FindStringSubmatch(msg)
 	switch {

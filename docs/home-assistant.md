@@ -92,5 +92,6 @@ Things to get right:
   notification language on English.
 - **Several devices.** Use one helper per device, and in the first automation map the device
   name in the title to its helper.
-- **The first full backup.** It can take many hours. Leave the phone on the charger and on Wi-Fi
-  until it's done.
+- **The first full backup.** It can take many hours, and it only succeeds when the phone stays
+  on the charger and on Wi-Fi until it's done. A full backup that breaks off starts again from
+  the beginning.

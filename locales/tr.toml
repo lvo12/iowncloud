@@ -25,6 +25,10 @@ wifi = "Wi-Fi"
 offline = "Çevrim dışı"
 encrypted = "Şifreli"
 not_encrypted = "Şifrelenmemiş"
+battery = "%{{.Level}}"
+battery_charging = "%{{.Level}}, şarj oluyor"
+battery_charger = "%{{.Level}}, şarj cihazında"
+battery_last = "%{{.Level}} ({{.Ago}})"
 
 [phase]
 queued = "Başlaması bekleniyor…"
@@ -55,6 +59,9 @@ remove_hint = "Diskteki yedekler saklanır. Aygıtı daha sonra yeniden eşleşt
 [devices]
 add = "Ekle"
 muxer_down = "Aygıt hizmeti (netmuxd) çalışmıyor. iPhone'lara ve iPad'lere şu anda ulaşılamıyor."
+rescan = "Yeniden ara"
+rescan_now = "iowncloud cihazları yeniden arıyor. Uyanık bir cihaz birkaç saniye içinde görünür; uykudaki bir cihazı uyandırmak için kilidini açın."
+rescan_later = "Bir yedekleme sürüyor. Yeniden aramak onu yarıda keserdi; iowncloud bunu yedekleme biter bitmez yapacak."
 usb_detected = "iPhone veya iPad USB ile bağlandı"
 usb_detected_hint = "Bu sunucuyla eşleştirmek için dokunun."
 empty_title = "Henüz aygıt yok"

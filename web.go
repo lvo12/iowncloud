@@ -201,6 +201,7 @@ func (a *App) routes(web fs.FS) http.Handler {
 	mux.HandleFunc("GET /devices/add/usb", a.usbPartial)
 	mux.HandleFunc("POST /devices/pair", a.pair)
 	mux.HandleFunc("POST /devices/upload", a.uploadPairing)
+	mux.HandleFunc("POST /devices/rescan", a.rescan)
 	mux.HandleFunc("GET /devices/{udid}", a.devicePage)
 	mux.HandleFunc("GET /devices/{udid}/card", a.deviceCard)
 	mux.HandleFunc("POST /devices/{udid}/backup", a.backupNow)
@@ -358,13 +359,18 @@ func requestOrigin(r *http.Request) string {
 
 type DeviceView struct {
 	*Device
-	Presence Presence
-	Live     *Live
-	Health   string // never, ok, due, stale
+	Presence  Presence
+	Live      *Live
+	Health    string // never, ok, due, stale
+	Battery   Battery
+	BatteryAt int64 // when the battery was read (Unix time), 0 if never
 }
 
 func (a *App) deviceView(d *Device) DeviceView {
 	v := DeviceView{Device: d, Presence: a.watcher.Presence(d.UDID), Live: a.runner.Live(d.UDID)}
+	if bat, at := a.watcher.Battery(d.UDID); bat.Known {
+		v.Battery, v.BatteryAt = bat, at.Unix()
+	}
 	age := time.Since(time.Unix(d.LastOK, 0))
 	switch {
 	case d.LastOK == 0:
@@ -389,7 +395,21 @@ func (a *App) devicesPage(w http.ResponseWriter, r *http.Request) {
 	for _, d := range devices {
 		views = append(views, a.deviceView(d))
 	}
-	a.page(w, r, "devices", view{"Devices": views, "Unpaired": a.watcher.UnpairedUSB(a.lockdownDir), "Muxer": a.muxerStatus()})
+	rescan := r.URL.Query().Get("rescan")
+	if rescan != "now" && rescan != "later" {
+		rescan = ""
+	}
+	a.page(w, r, "devices", view{"Devices": views, "Unpaired": a.watcher.UnpairedUSB(a.lockdownDir), "Muxer": a.muxerStatus(), "Rescan": rescan})
+}
+
+// rescan is the Search again button: netmuxd looks for devices again, now or after the
+// running backup.
+func (a *App) rescan(w http.ResponseWriter, r *http.Request) {
+	when := "later"
+	if a.runner.RequestRescan("Search again button") {
+		when = "now"
+	}
+	http.Redirect(w, r, "/?rescan="+when, http.StatusSeeOther)
 }
 
 func (a *App) muxerStatus() MuxerStatus {

@@ -5,10 +5,16 @@ package main
 // End-to-end tests: the real Runner, Watcher and Store drive stand-in versions of
 // idevice_id, ideviceinfo and idevicebackup2. The stand-ins are shell scripts on PATH,
 // steered through files in $IOC_FAKE: "present" (the device is on the muxer), "charger"
-// (it reports a charger) and "backup" (how the backup ends: ok, lost or nopasscode).
+// (it reports a charger), "backup" (how the backup ends: ok, lost or nopasscode) and "hold"
+// (the backup stays connected while it exists). A stand-in netmuxd counts its starts in
+// "netmuxd-starts", prints "netmuxd-says" to its log on the first start, and makes the device
+// appear when it starts again while "appear-on-restart" exists.
 
 import (
 	"context"
+	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -33,8 +39,16 @@ case "$*" in
   *) printf 'DeviceName: Test-iPad\nProductType: iPad12,2\nProductVersion: 27.2.1\n' ;;
 esac
 `,
+	"netmuxd": `#!/bin/sh
+echo x >> "$IOC_FAKE/netmuxd-starts"
+n=$(wc -l < "$IOC_FAKE/netmuxd-starts")
+[ -e "$IOC_FAKE/appear-on-restart" ] && [ "$n" -ge 2 ] && : > "$IOC_FAKE/present"
+[ -e "$IOC_FAKE/netmuxd-says" ] && [ "$n" -eq 1 ] && cat "$IOC_FAKE/netmuxd-says" >&2
+exec sleep 600
+`,
 	// Called as: idevicebackup2 -n -u <udid> backup <dir>
 	"idevicebackup2": `#!/bin/sh
+while [ -e "$IOC_FAKE/hold" ]; do sleep 0.05; done
 echo "Backup directory is \"$5\""
 echo 'Started "com.apple.mobilebackup2" service on port 50000.'
 echo 'Negotiated Protocol Version 2.1'
@@ -271,4 +285,161 @@ func TestE2ENoPasscode(t *testing.T) {
 	if j.Status != JobNoPasscode {
 		t.Fatalf("status %q (error %q), want %q", j.Status, j.Error, JobNoPasscode)
 	}
+}
+
+// startMuxer runs the Muxer on the stand-in netmuxd with short search timings.
+func startMuxer(t *testing.T, a *App) {
+	t.Helper()
+	saved := []time.Duration{rescanWait, rescanAgain, rescanDelay, rescanEvery}
+	rescanWait, rescanAgain, rescanDelay, rescanEvery = 150*time.Millisecond, time.Second, 100*time.Millisecond, time.Hour
+	t.Cleanup(func() { rescanWait, rescanAgain, rescanDelay, rescanEvery = saved[0], saved[1], saved[2], saved[3] })
+	go a.muxer.Run(a.ctx, a, a.lockdownDir)
+	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
+		if a.muxer.Status().Running {
+			return
+		}
+	}
+	t.Fatal("netmuxd stand-in never started")
+}
+
+func netmuxdStarts(dev fakeDevice) int {
+	b, _ := os.ReadFile(filepath.Join(dev.dir, "netmuxd-starts"))
+	return strings.Count(string(b), "x")
+}
+
+// waitStarts waits until the stand-in netmuxd has started n times.
+func waitStarts(t *testing.T, dev fakeDevice, n int) {
+	t.Helper()
+	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
+		if netmuxdStarts(dev) >= n {
+			return
+		}
+	}
+	t.Fatalf("netmuxd started %d times, want %d", netmuxdStarts(dev), n)
+}
+
+// A device that netmuxd lost track of shows up once netmuxd looks again: a backup waiting
+// for it has netmuxd restart, and the restart doesn't count as a crash.
+func TestE2ERescanWhileWaiting(t *testing.T) {
+	a, dev := newE2E(t)
+	a.debug.Store(true)
+	dev.set("appear-on-restart", "1")
+	startMuxer(t, a)
+	j := waitJob(t, a, startE2E(t, a))
+	if j.Status != JobOK {
+		t.Fatalf("status %q, error %q", j.Status, j.Error)
+	}
+	wantIn(t, "log", j.Log, "netmuxd looks for devices again (the backup doesn't see its device)", "device ready after")
+	if n := netmuxdStarts(dev); n != 2 {
+		t.Errorf("netmuxd started %d times, want 2", n)
+	}
+	if st := a.muxer.Status(); st.Restarts != 0 || !st.Running {
+		t.Errorf("muxer status %+v: a search isn't a crash", st)
+	}
+}
+
+// After a device dropped off without going to sleep, or couldn't be connected, netmuxd
+// looks again by itself; after a device went to sleep it doesn't.
+func TestE2ERescanAfterDropOff(t *testing.T) {
+	for _, tc := range []struct {
+		line   string
+		starts int
+	}{
+		{"[2027-01-01T17:58:07Z INFO  netmuxd::heartbeat] Heartbeat recv failed: Heartbeat(Timeout)", 2},
+		{"[2027-01-01T18:05:16Z WARN  netmuxd::heartbeat] Failed to start heartbeat service: PasswordProtected", 2},
+		{"[2027-01-01T18:09:01Z INFO  netmuxd::heartbeat] Heartbeat recv failed: Heartbeat(SleepyTime)", 1},
+	} {
+		t.Run(tc.line[48:], func(t *testing.T) {
+			a, dev := newE2E(t)
+			dev.set("netmuxd-says", tc.line+"\n")
+			startMuxer(t, a)
+			if tc.starts > 1 {
+				waitStarts(t, dev, tc.starts)
+			}
+			time.Sleep(400 * time.Millisecond)
+			if n := netmuxdStarts(dev); n != tc.starts {
+				t.Errorf("netmuxd started %d times, want %d", n, tc.starts)
+			}
+		})
+	}
+}
+
+// Search again while a backup is connected waits until the backup is done, so it isn't
+// broken off; when nothing runs it happens at once.
+func TestE2ERescanWaitsForBackup(t *testing.T) {
+	a, dev := newE2E(t)
+	dev.set("present", "1")
+	dev.set("hold", "1")
+	startMuxer(t, a)
+	id := startE2E(t, a)
+	waitPhase(t, a, PhaseConnecting)
+	if a.runner.RequestRescan("test") {
+		t.Error("RequestRescan reported now while a backup is connected")
+	}
+	time.Sleep(300 * time.Millisecond)
+	if n := netmuxdStarts(dev); n != 1 {
+		t.Fatalf("netmuxd restarted during the backup (%d starts)", n)
+	}
+	dev.set("hold", "")
+	if j := waitJob(t, a, id); j.Status != JobOK {
+		t.Fatalf("status %q, error %q", j.Status, j.Error)
+	}
+	waitStarts(t, dev, 2)
+	if !a.runner.RequestRescan("test") {
+		t.Error("RequestRescan reported later while nothing runs")
+	}
+	waitStarts(t, dev, 3)
+}
+
+// The Search again button answers with a redirect that says when the search happens.
+func TestE2ERescanButton(t *testing.T) {
+	a, _ := newE2E(t)
+	web, _ := fs.Sub(assets, "web")
+	var err error
+	if a.pages, err = parsePages(web); err != nil {
+		t.Fatal(err)
+	}
+	w := httptest.NewRecorder()
+	a.rescan(w, httptest.NewRequest(http.MethodPost, "/devices/rescan", nil))
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/?rescan=now" {
+		t.Fatalf("got %d %q", w.Code, w.Header().Get("Location"))
+	}
+	w = httptest.NewRecorder()
+	r := httptest.NewRequest(http.MethodGet, "/?rescan=now", nil)
+	r.Header.Set("Accept-Language", "en")
+	a.devicesPage(w, r)
+	wantIn(t, "devices page", w.Body.String(), "Looking for devices again.")
+}
+
+// The watcher reads the battery of a device that is online, and the card shows it; an
+// offline device shows the last reading.
+func TestE2EBatteryOnCard(t *testing.T) {
+	a, dev := newE2E(t)
+	web, _ := fs.Sub(assets, "web")
+	var err error
+	if a.pages, err = parsePages(web); err != nil {
+		t.Fatal(err)
+	}
+	dev.set("charger", "1")
+	dev.set("present", "1")
+	var bat Battery
+	for end := time.Now().Add(5 * time.Second); time.Now().Before(end) && !bat.Known; time.Sleep(20 * time.Millisecond) {
+		bat, _ = a.watcher.Battery(e2eUDID)
+	}
+	if !bat.Known || bat.Level != 45 || !bat.Charging {
+		t.Fatalf("battery %+v", bat)
+	}
+	card := func() string {
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest(http.MethodGet, "/devices/"+e2eUDID+"/card", nil)
+		r.SetPathValue("udid", e2eUDID)
+		r.Header.Set("Accept-Language", "en")
+		a.deviceCard(w, r)
+		return w.Body.String()
+	}
+	wantIn(t, "card", card(), "45 %, charging")
+	dev.set("present", "")
+	for end := time.Now().Add(5 * time.Second); time.Now().Before(end) && a.watcher.Presence(e2eUDID).Online(); time.Sleep(20 * time.Millisecond) {
+	}
+	wantIn(t, "offline card", card(), "45 % (just now)")
 }
