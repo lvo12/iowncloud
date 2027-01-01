@@ -245,12 +245,18 @@ var (
 
 // waitUntilReady waits until the device is on the muxer and, if it backs up only on a
 // charger, is on one. It returns the device's battery and, when the wait ran out, why.
+// The charger setting is read again on every look, so switching it off in the settings
+// lets a backup that is waiting for a charger start at once.
 func (r *Runner) waitUntilReady(ctx context.Context, udid string, chargerOnly bool, tl *timeline) (Battery, string) {
 	start := time.Now()
 	var bat Battery
 	var batAt time.Time
 	noted := ""
 	for {
+		if d, err := r.app.store.Device(udid); err == nil && d.ChargerOnly != chargerOnly {
+			chargerOnly = d.ChargerOnly
+			tl.add("setting changed: back up only on a charger = %v", chargerOnly)
+		}
 		present := r.app.watcher.Presence(udid).Online()
 		if present && (batAt.IsZero() || chargerOnly && time.Since(batAt) >= batteryRecheck) {
 			bat, batAt = readBattery(ctx, udid), time.Now()

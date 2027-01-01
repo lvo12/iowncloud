@@ -5,6 +5,9 @@ Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 
 ## Unreleased
 
+- Fixed: switching off *Only on a charger* didn't help a backup that was already waiting
+  for a charger; it kept waiting until the device was put on one. The backup now reads the setting
+  again while it waits and starts at once.
 - Security: the session and language cookies are `HttpOnly`, and `Secure` when iowncloud is
   reached over HTTPS, directly or through a reverse proxy that sends `X-Forwarded-Proto: https`.
   Over plain HTTP on the home network they can't be `Secure`, or the browser would not send them
