@@ -3,7 +3,7 @@
 Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 ([plumthedev/iowncloud](https://github.com/plumthedev/iowncloud)).
 
-## Unreleased
+## v0.6.0 (2027-01-01)
 
 - New: **Search again** on the Devices page. Once a device had dropped off without going to
   sleep (a Wi-Fi hiccup, an access point restarting), or was locked when netmuxd tried to
@@ -15,8 +15,6 @@ Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 - New: the device cards show the battery, such as *86 %, charging*. iowncloud reads it every
   3 minutes while the device is online; a device that is offline shows the last reading and how
   long ago it was. Below 20 % on battery the chip turns orange.
-- Docs: the first full backup only succeeds when the device stays on the charger and on Wi-Fi
-  until it's done.
 - Fixed: switching off *Only on a charger* didn't help a backup that was already waiting
   for a charger; it kept waiting until the device was put on one. The backup now reads the setting
   again while it waits and starts at once.
@@ -24,6 +22,16 @@ Versions of this fork. iowncloud itself was created by Kacper Pruszyński
   reached over HTTPS, directly or through a reverse proxy that sends `X-Forwarded-Proto: https`.
   Over plain HTTP on the home network they can't be `Secure`, or the browser would not send them
   back. Found by CodeQL code scanning.
+- Updated: shoutrrr v0.29.0, go-i18n v2.7.0 and modernc.org/sqlite v1.64.0. Renovate keeps the
+  dependencies up to date with a weekly pull request for minor and patch updates, merged only when
+  every check passes.
+- The image stays on netmuxd v0.4.3. The x86_64 build of netmuxd v0.4.4 dies at start on CPUs
+  without AVX, such as the Intel Celeron J4125 found in many NAS units, so no device would be found.
+  The image build now refuses a netmuxd that doesn't start on such a CPU.
+- Docs: the first full backup only succeeds when the device stays on the charger and on Wi-Fi
+  until it's done. The README is shorter; installation, pairing and Home Assistant moved to
+  [docs/](docs/README.md).
+- CI builds the image for every pull request too.
 
 ## v0.5.0 (2026-12-31)
 
