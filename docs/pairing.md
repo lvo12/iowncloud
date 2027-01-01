@@ -29,3 +29,9 @@ after resetting its settings, or after *Reset Location & Privacy*) still announc
 without a matching tag, and netmuxd skips it without logging anything at the default level.
 Repeat steps 3–6 above and upload the new pairing file. A sleeping device drops off as well;
 wake it before starting a backup by hand.
+
+A device can also stay offline after it dropped off while it was awake, for example when an
+access point restarted, or when it was locked the moment netmuxd tried to connect. netmuxd
+doesn't look for it again until the device announces itself. iowncloud has netmuxd look again
+by itself a minute later, and while a backup waits for the device; tap **Search again** on the
+Devices page to do it right away.

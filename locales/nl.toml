@@ -25,6 +25,10 @@ wifi = "Wifi"
 offline = "Offline"
 encrypted = "Versleuteld"
 not_encrypted = "Niet versleuteld"
+battery = "{{.Level}} %"
+battery_charging = "{{.Level}} %, laadt"
+battery_charger = "{{.Level}} %, aan de lader"
+battery_last = "{{.Level}} % ({{.Ago}})"
 
 [phase]
 queued = "Wacht op start…"
@@ -55,6 +59,9 @@ remove_hint = "Back-ups die al op de schijf staan, blijven bewaard. Je kunt het 
 [devices]
 add = "Toevoegen"
 muxer_down = "De apparaatdienst (netmuxd) draait niet. iPhones en iPads zijn nu niet bereikbaar."
+rescan = "Opnieuw zoeken"
+rescan_now = "iowncloud zoekt opnieuw naar apparaten. Een apparaat dat wakker is verschijnt binnen een paar seconden; ontgrendel een slapend apparaat om het te wekken."
+rescan_later = "Er loopt een back-up. Opnieuw zoeken zou die afbreken, dus iowncloud doet het zodra de back-up klaar is."
 usb_detected = "iPhone of iPad via USB aangesloten"
 usb_detected_hint = "Tik om hem met deze server te koppelen."
 empty_title = "Nog geen apparaten"

@@ -25,6 +25,10 @@ wifi = "Wi-Fi"
 offline = "Hors ligne"
 encrypted = "Chiffré"
 not_encrypted = "Non chiffré"
+battery = "{{.Level}} %"
+battery_charging = "{{.Level}} %, en charge"
+battery_charger = "{{.Level}} %, sur le chargeur"
+battery_last = "{{.Level}} % ({{.Ago}})"
 
 [phase]
 queued = "En attente de démarrage…"
@@ -55,6 +59,9 @@ remove_hint = "Les sauvegardes déjà sur le disque sont conservées. Vous pourr
 [devices]
 add = "Ajouter"
 muxer_down = "Le service des appareils (netmuxd) ne fonctionne pas. Les iPhone et iPad sont injoignables pour le moment."
+rescan = "Rechercher à nouveau"
+rescan_now = "iowncloud recherche à nouveau les appareils. Un appareil réveillé apparaît en quelques secondes ; déverrouillez un appareil en veille pour le réveiller."
+rescan_later = "Une sauvegarde est en cours. Une nouvelle recherche l’interromprait : iowncloud la lancera dès que la sauvegarde sera terminée."
 usb_detected = "iPhone ou iPad connecté en USB"
 usb_detected_hint = "Touchez pour le jumeler avec ce serveur."
 empty_title = "Aucun appareil"

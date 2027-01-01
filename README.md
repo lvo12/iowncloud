@@ -43,7 +43,7 @@ Screenshots use made-up demo devices.</sub></p>
   - **Telegram**: inline button; the message updates with live progress
   - **anything else shoutrrr supports**: a one-time link
 - Pair once over USB (plugged into the NAS) or by uploading the pairing file from a Mac/PC
-- Live progress in the web app; installable on the home screen
+- Live progress and battery level in the web app; installable on the home screen
 - 13 languages, see [Languages](#languages)
 - No cloud, no account, no telemetry
 
@@ -105,6 +105,15 @@ The iPhone must trust the server once:
 Then turn on **backup encryption** on the device page. You pick the password; iowncloud
 never stores it. Without encryption, Health data, saved passwords and Wi-Fi settings are skipped.
 
+**The first backup is a full one** and can take many hours over Wi-Fi. It only stands a chance
+when the iPhone or iPad stays on the charger, on Wi-Fi, until it's done. On battery the device
+goes to sleep, netmuxd drops it and the backup breaks off, and a full backup that breaks off
+starts again from the beginning. Turn on *Only on a charger* for the device, so iowncloud waits
+for the charger.
+
+A device that doesn't show as online although it's awake and unlocked: tap **Search again** on
+the Devices page.
+
 To get a pairing file on Windows, or when a device on Wi-Fi never shows as online, see
 [Pairing](docs/pairing.md).
 
@@ -161,6 +170,13 @@ runs wait in a queue and follow one after the other. Restarting the container ma
 running jobs as interrupted. Containers are independent, so several containers back up in
 parallel. A first full backup of a large device can take many hours and holds up the queue in the
 meantime; see `IOWNCLOUD_BACKUP_TIMEOUT`.
+
+Once a device has dropped off without going to sleep (a Wi-Fi hiccup, an access point
+restarting), or was locked when netmuxd tried to connect, netmuxd doesn't look for it again
+until it announces itself, which a device that stays awake doesn't do. iowncloud then restarts
+netmuxd so it looks again: while a backup waits for its device, a minute after such a drop-off
+(at most every 10 minutes), and when you tap *Search again*. Never while a backup is connected:
+a restart closes every connection.
 
 ## Languages
 

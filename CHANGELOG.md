@@ -5,6 +5,18 @@ Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 
 ## Unreleased
 
+- New: **Search again** on the Devices page. Once a device had dropped off without going to
+  sleep (a Wi-Fi hiccup, an access point restarting), or was locked when netmuxd tried to
+  connect, netmuxd didn't look for it again until the device announced itself, so an awake,
+  unlocked iPad could stay offline for an hour. The button restarts netmuxd so it looks again.
+  iowncloud also does this by itself: while a backup waits for its device (after 10 seconds, then
+  every 45), and a minute after such a drop-off (at most every 10 minutes). Never while a backup
+  is connected; a request then waits until the backup is done.
+- New: the device cards show the battery, such as *86 %, charging*. iowncloud reads it every
+  3 minutes while the device is online; a device that is offline shows the last reading and how
+  long ago it was. Below 20 % on battery the chip turns orange.
+- Docs: the first full backup only succeeds when the device stays on the charger and on Wi-Fi
+  until it's done.
 - Fixed: switching off *Only on a charger* didn't help a backup that was already waiting
   for a charger; it kept waiting until the device was put on one. The backup now reads the setting
   again while it waits and starts at once.

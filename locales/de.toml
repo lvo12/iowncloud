@@ -25,6 +25,10 @@ wifi = "WLAN"
 offline = "Offline"
 encrypted = "Verschlüsselt"
 not_encrypted = "Nicht verschlüsselt"
+battery = "{{.Level}} %"
+battery_charging = "{{.Level}} %, lädt"
+battery_charger = "{{.Level}} %, am Ladegerät"
+battery_last = "{{.Level}} % ({{.Ago}})"
 
 [phase]
 queued = "Wartet auf Start …"
@@ -55,6 +59,9 @@ remove_hint = "Backups auf der Festplatte bleiben erhalten. Du kannst das Gerät
 [devices]
 add = "Hinzufügen"
 muxer_down = "Der Gerätedienst (netmuxd) läuft nicht. iPhones und iPads sind gerade nicht erreichbar."
+rescan = "Erneut suchen"
+rescan_now = "iowncloud sucht erneut nach Geräten. Ein Gerät, das wach ist, erscheint in wenigen Sekunden; entsperre ein schlafendes Gerät, um es aufzuwecken."
+rescan_later = "Ein Backup läuft. Eine erneute Suche würde es abbrechen, daher sucht iowncloud, sobald das Backup fertig ist."
 usb_detected = "iPhone oder iPad per USB verbunden"
 usb_detected_hint = "Tippe, um es mit diesem Server zu koppeln."
 empty_title = "Noch keine Geräte"

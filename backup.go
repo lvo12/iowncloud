@@ -46,10 +46,32 @@ type Runner struct {
 	mu    sync.Mutex
 	live  map[string]*Live // by UDID
 	tl    *timeline        // of the running backup, when debug logging is on
+
+	rescan    chan string // a request to have netmuxd look for devices again
+	connected bool        // a backup is talking to its device: netmuxd must not restart
 }
 
 func newRunner(app *App) *Runner {
-	return &Runner{app: app, queue: make(chan int64, 64), live: map[string]*Live{}}
+	return &Runner{app: app, queue: make(chan int64, 64), live: map[string]*Live{}, rescan: make(chan string, 1)}
+}
+
+// RequestRescan asks for netmuxd to look for devices again (see Muxer.Rescan). That happens
+// right away, or as soon as the running backup is done, because a restart would break it
+// off. It reports whether it happens right away.
+func (r *Runner) RequestRescan(reason string) bool {
+	select {
+	case r.rescan <- reason:
+	default: // one is pending already
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return !r.connected
+}
+
+func (r *Runner) setConnected(c bool) {
+	r.mu.Lock()
+	r.connected = c
+	r.mu.Unlock()
 }
 
 // note adds an event to the running backup's timeline; it does nothing without one.
@@ -124,6 +146,8 @@ func (r *Runner) Run(ctx context.Context) {
 		select {
 		case <-ctx.Done():
 			return
+		case reason := <-r.rescan:
+			r.app.muxer.Rescan(reason)
 		case id := <-r.queue:
 			job, err := r.app.store.Job(id)
 			if err != nil {
@@ -181,6 +205,8 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 		a.store.FinishJob(job)
 		return
 	}
+	r.setConnected(true)
+	defer r.setConnected(false)
 
 	liveDir := filepath.Join(a.backupDir, job.UDID)
 	if d.KeepVersions > 0 && a.reflink && fileExists(filepath.Join(liveDir, "Manifest.db")) {
@@ -200,6 +226,7 @@ func (r *Runner) run(ctx context.Context, job *Job) {
 	tl.add("battery %s", startBat)
 	res := r.exec(ctx, job.UDID, tl)
 	endBat := readBattery(ctx, job.UDID)
+	a.watcher.setBattery(job.UDID, endBat)
 	tl.add("battery %s", endBat)
 
 	lines := append([]string{"Battery at start: " + startBat.String()}, res.lines...)
@@ -243,23 +270,40 @@ var (
 	batteryRecheck = 10 * time.Second
 )
 
+// A backup that doesn't see its device has netmuxd look again after rescanWait, and again
+// every rescanAgain while the device stays away (see Muxer.Rescan). Variables for the tests.
+var (
+	rescanWait  = 10 * time.Second
+	rescanAgain = 45 * time.Second
+)
+
 // waitUntilReady waits until the device is on the muxer and, if it backs up only on a
 // charger, is on one. It returns the device's battery and, when the wait ran out, why.
 // The charger setting is read again on every look, so switching it off in the settings
-// lets a backup that is waiting for a charger start at once.
+// lets a backup that is waiting for a charger start at once. No backup is connected while
+// it waits, so netmuxd may restart to look for the device again.
 func (r *Runner) waitUntilReady(ctx context.Context, udid string, chargerOnly bool, tl *timeline) (Battery, string) {
 	start := time.Now()
 	var bat Battery
 	var batAt time.Time
 	noted := ""
+	nextRescan := start.Add(rescanWait)
+	var settled time.Time // after a restart, until the watcher has asked the new netmuxd
+	rescan := func(reason string) {
+		if r.app.muxer.Rescan(reason) {
+			settled = time.Now().Add(2 * watchInterval)
+			tl.add("netmuxd looks for devices again (%s)", reason)
+		}
+	}
 	for {
 		if d, err := r.app.store.Device(udid); err == nil && d.ChargerOnly != chargerOnly {
 			chargerOnly = d.ChargerOnly
 			tl.add("setting changed: back up only on a charger = %v", chargerOnly)
 		}
-		present := r.app.watcher.Presence(udid).Online()
+		present := r.app.watcher.Presence(udid).Online() && time.Now().After(settled)
 		if present && (batAt.IsZero() || chargerOnly && time.Since(batAt) >= batteryRecheck) {
 			bat, batAt = readBattery(ctx, udid), time.Now()
+			r.app.watcher.setBattery(udid, bat)
 		}
 		phase := readiness(present, chargerOnly, bat)
 		if phase == "" {
@@ -277,12 +321,18 @@ func (r *Runner) waitUntilReady(ctx context.Context, udid string, chargerOnly bo
 				tl.add("waiting for the device to appear on Wi-Fi")
 			}
 		}
+		if !present && time.Now().After(nextRescan) {
+			nextRescan = time.Now().Add(rescanAgain)
+			rescan("the backup doesn't see its device")
+		}
 		if time.Since(start) >= readyWait {
 			return bat, notReadyError(phase, bat)
 		}
 		select {
 		case <-ctx.Done():
 			return bat, "interrupted by restart"
+		case reason := <-r.rescan:
+			rescan(reason)
 		case <-time.After(readyPoll):
 		}
 	}

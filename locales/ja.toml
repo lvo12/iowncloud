@@ -25,6 +25,10 @@ wifi = "Wi-Fi"
 offline = "オフライン"
 encrypted = "暗号化済み"
 not_encrypted = "暗号化なし"
+battery = "{{.Level}}%"
+battery_charging = "{{.Level}}%・充電中"
+battery_charger = "{{.Level}}%・充電器に接続"
+battery_last = "{{.Level}}%（{{.Ago}}）"
 
 [phase]
 queued = "開始を待っています…"
@@ -55,6 +59,9 @@ remove_hint = "ディスク上のバックアップはそのまま残ります�
 [devices]
 add = "追加"
 muxer_down = "デバイスサービス（netmuxd）が動作していません。現在、iPhoneとiPadに接続できません。"
+rescan = "再検索"
+rescan_now = "デバイスを再検索しています。起動中のデバイスは数秒で表示されます。スリープ中のデバイスはロックを解除して起こしてください。"
+rescan_later = "バックアップの実行中です。再検索するとバックアップが中断されるため、完了後すぐに再検索します。"
 usb_detected = "USBで接続されたiPhoneまたはiPad"
 usb_detected_hint = "タップしてこのサーバとペアリングします。"
 empty_title = "デバイスはまだありません"

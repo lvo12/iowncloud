@@ -2,8 +2,14 @@
 {{define "content"}}{{$l := .L}}
 <div class="title-row">
   <h1>{{t $l "nav.devices"}}</h1>
-  {{if .Devices}}<a href="/devices/add" role="button" class="small">{{template "icon-plus"}} {{t $l "devices.add"}}</a>{{end}}
+  {{if .Devices}}<div class="title-actions">
+    {{if and .Muxer.Enabled .Muxer.Running}}<form method="post" action="/devices/rescan"><button type="submit" class="small secondary outline">{{template "icon-refresh"}} {{t $l "devices.rescan"}}</button></form>{{end}}
+    <a href="/devices/add" role="button" class="small">{{template "icon-plus"}} {{t $l "devices.add"}}</a>
+  </div>{{end}}
 </div>
+
+{{if eq .Rescan "now"}}<div class="banner" role="status">{{template "icon-wifi"}}<p>{{t $l "devices.rescan_now"}}</p></div>{{end}}
+{{if eq .Rescan "later"}}<div class="banner" role="status">{{template "icon-clock"}}<p>{{t $l "devices.rescan_later"}}</p></div>{{end}}
 
 {{if and .Muxer.Enabled (not .Muxer.Running)}}
   <div class="banner bad" role="alert">{{template "icon-alert"}}<p>{{t $l "devices.muxer_down"}}<small>{{.Muxer.LastErr}}</small></p></div>

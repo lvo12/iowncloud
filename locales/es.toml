@@ -25,6 +25,10 @@ wifi = "Wi-Fi"
 offline = "Sin conexión"
 encrypted = "Encriptado"
 not_encrypted = "Sin encriptar"
+battery = "{{.Level}} %"
+battery_charging = "{{.Level}} %, cargando"
+battery_charger = "{{.Level}} %, en el cargador"
+battery_last = "{{.Level}} % ({{.Ago}})"
 
 [phase]
 queued = "Esperando para empezar…"
@@ -55,6 +59,9 @@ remove_hint = "Las copias de seguridad que ya están en el disco se conservan. P
 [devices]
 add = "Añadir"
 muxer_down = "El servicio de dispositivos (netmuxd) no está en ejecución. Ahora mismo no se puede acceder a los iPhone y iPad."
+rescan = "Buscar de nuevo"
+rescan_now = "iowncloud vuelve a buscar dispositivos. Un dispositivo despierto aparece en unos segundos; desbloquea uno en reposo para despertarlo."
+rescan_later = "Hay una copia de seguridad en curso. Buscar de nuevo la interrumpiría, así que iowncloud lo hará en cuanto termine."
 usb_detected = "iPhone o iPad conectado por USB"
 usb_detected_hint = "Toca para vincularlo con este servidor."
 empty_title = "Aún no hay dispositivos"

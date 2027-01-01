@@ -25,6 +25,10 @@ wifi = "无线局域网"
 offline = "离线"
 encrypted = "已加密"
 not_encrypted = "未加密"
+battery = "{{.Level}}%"
+battery_charging = "{{.Level}}%，充电中"
+battery_charger = "{{.Level}}%，已接充电器"
+battery_last = "{{.Level}}%（{{.Ago}}）"
 
 [phase]
 queued = "等待开始…"
@@ -55,6 +59,9 @@ remove_hint = "已在磁盘上的备份会保留。你之后可以再次配对�
 [devices]
 add = "添加"
 muxer_down = "设备服务（netmuxd）未运行。目前无法连接 iPhone 和 iPad。"
+rescan = "重新搜索"
+rescan_now = "正在重新搜索设备。已唤醒的设备会在几秒内出现；请解锁处于睡眠状态的设备以唤醒它。"
+rescan_later = "正在进行备份。重新搜索会中断备份，因此 iowncloud 会在备份完成后立即重新搜索。"
 usb_detected = "已通过 USB 连接 iPhone 或 iPad"
 usb_detected_hint = "轻点以将其与此服务器配对。"
 empty_title = "还没有设备"
