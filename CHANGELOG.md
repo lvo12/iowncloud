@@ -3,6 +3,13 @@
 Versions of this fork. iowncloud itself was created by Kacper Pruszyński
 ([plumthedev/iowncloud](https://github.com/plumthedev/iowncloud)).
 
+## Unreleased
+
+- Security: the session and language cookies are `HttpOnly`, and `Secure` when iowncloud is
+  reached over HTTPS, directly or through a reverse proxy that sends `X-Forwarded-Proto: https`.
+  Over plain HTTP on the home network they can't be `Secure`, or the browser would not send them
+  back. Found by CodeQL code scanning.
+
 ## v0.5.0 (2026-12-31)
 
 - Security: `golang.org/x/net` v0.65.0 fixes

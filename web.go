@@ -286,20 +286,20 @@ func (a *App) login(w http.ResponseWriter, r *http.Request) {
 		a.page(w, r, "login", view{"Error": true})
 		return
 	}
-	a.startSession(w)
+	a.startSession(w, r)
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
-func (a *App) startSession(w http.ResponseWriter) {
+func (a *App) startSession(w http.ResponseWriter, r *http.Request) {
 	tok, _ := a.store.NewSession(90 * 24 * time.Hour)
-	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: tok, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 90 * 24 * 3600})
+	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: tok, Path: "/", HttpOnly: true, Secure: isHTTPS(r), SameSite: http.SameSiteLaxMode, MaxAge: 90 * 24 * 3600})
 }
 
 func (a *App) logout(w http.ResponseWriter, r *http.Request) {
 	if c, err := r.Cookie(sessionCookie); err == nil {
 		a.store.DeleteSession(c.Value)
 	}
-	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Path: "/", MaxAge: -1})
+	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Path: "/", MaxAge: -1, HttpOnly: true, Secure: isHTTPS(r), SameSite: http.SameSiteLaxMode})
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }
 
@@ -326,12 +326,12 @@ func (a *App) setup(w http.ResponseWriter, r *http.Request) {
 	if a.store.Setting("base_url", "") == "" {
 		a.store.SetSetting("base_url", requestOrigin(r))
 	}
-	a.startSession(w)
+	a.startSession(w, r)
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
 func (a *App) setLang(w http.ResponseWriter, r *http.Request) {
-	http.SetCookie(w, &http.Cookie{Name: "lang", Value: r.FormValue("lang"), Path: "/", MaxAge: 365 * 24 * 3600, SameSite: http.SameSiteLaxMode})
+	http.SetCookie(w, &http.Cookie{Name: "lang", Value: r.FormValue("lang"), Path: "/", MaxAge: 365 * 24 * 3600, HttpOnly: true, Secure: isHTTPS(r), SameSite: http.SameSiteLaxMode})
 	back := r.Referer()
 	if back == "" {
 		back = "/"
@@ -339,9 +339,16 @@ func (a *App) setLang(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, back, http.StatusSeeOther)
 }
 
+// isHTTPS reports whether the browser reached iowncloud over HTTPS, directly or through a TLS
+// proxy that sets X-Forwarded-Proto. Cookies are then marked Secure. Over plain HTTP on the home
+// network they can't be, or the browser would not send them back.
+func isHTTPS(r *http.Request) bool {
+	return r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https"
+}
+
 func requestOrigin(r *http.Request) string {
 	scheme := "http"
-	if r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https" {
+	if isHTTPS(r) {
 		scheme = "https"
 	}
 	return scheme + "://" + r.Host
