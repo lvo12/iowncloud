@@ -215,6 +215,32 @@ func TestE2EChargerOnly(t *testing.T) {
 	wantIn(t, "log", j.Log, "Battery at start: 45 %, charging")
 }
 
+// Switching the charger setting off while a backup waits for a charger starts it on battery.
+func TestE2EChargerOnlySwitchedOffWhileWaiting(t *testing.T) {
+	a, dev := newE2E(t)
+	a.debug.Store(true)
+	d, err := a.store.Device(e2eUDID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d.ChargerOnly = true
+	if err := a.store.UpdateDeviceSchedule(d); err != nil {
+		t.Fatal(err)
+	}
+	dev.set("present", "1")
+	id := startE2E(t, a)
+	waitPhase(t, a, PhaseCharger)
+	d.ChargerOnly = false
+	if err := a.store.UpdateDeviceSchedule(d); err != nil {
+		t.Fatal(err)
+	}
+	j := waitJob(t, a, id)
+	if j.Status != JobOK {
+		t.Fatalf("status %q, error %q", j.Status, j.Error)
+	}
+	wantIn(t, "log", j.Log, "Battery at start: 45 %, on battery", "setting changed: back up only on a charger = false")
+}
+
 func TestE2EDeviceNeverAppears(t *testing.T) {
 	a, _ := newE2E(t)
 	readyWait = 500 * time.Millisecond
